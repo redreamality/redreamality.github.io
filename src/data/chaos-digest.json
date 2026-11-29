@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T10:00:16+08:00",
+  "updatedAt": "2026-11-29T16:00:16+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -15,7 +15,7 @@
     "coding-tools": 1,
     "agents-oss": 1,
     "security": 1,
-    "research": 4,
+    "research": 0,
     "product-news": 0,
     "other": 2
   },
@@ -463,172 +463,6 @@
           "status": "inbox",
           "externalUrls": [
             "https://goodhartlabs.com/blog/fable-5-2-tries-less-on-some-hard-tasks-when-a-shortcut-is-available"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-11-26T16:00:00+08:00",
-      "label": {
-        "zh": "11月26日 16:00",
-        "en": "Nov 26 16:00",
-        "ja": "11月26日 16:00"
-      },
-      "items": [
-        {
-          "id": "t1020",
-          "theme": "research",
-          "title": {
-            "zh": "程序性逻辑题的标称证明深度会高估真正所需步骤；作者给出带独立可验证证书的无捷径数据",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.33303（Baptiste Juran、Dimitri Kachler、Damien Sileo；代码仓库 sileod/semforge）：程序性逻辑题常用「植入证明深度」来标定难度，但这只是诸多可能证明中的一条，标称深度会高估真正所需步骤。对八个数据集的审计显示：ProofWriter 与 Blocksworld 的深度是被迫的，FLDx2 中标为深度 5 的题目大约只强制两步特定规则应用，而 ZebraLogic 的答案甚至不依赖任何特定步骤。作者据此构造带独立可验证证书的无捷径数据；等量混合后，认证题型对 Qwen3（0.6B–8B）的迁移优于 FLDx2 式推导数据。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.33303（Baptiste Juran、Dimitri Kachler、Damien Sileo；代码仓库 sileod/semforge）：程序性逻辑题常用「植入证明深度」来标定难度，但这只是诸多可能证明中的一条，标称深度会高估真正所需步骤。对八个数据集的审计显示：ProofWriter 与 Blocksworld 的深度是被迫的，FLDx2 中标为深度 5 的题目大约只强制两步特定规则应用，而 ZebraLogic 的答案甚至不依赖任何特定步骤。作者据此构造带独立可验证证书的无捷径数据；等量混合后，认证题型对 Qwen3（0.6B–8B）的迁移优于 FLDx2 式推导数据。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.33303 (Baptiste Juran, Dimitri Kachler, Damien Sileo; code at sileod/semforge) argues that procedurally generated logic problems usually set difficulty by planting a proof of the desired depth, but a planted proof is only one possible proof, so the stated depth can overstate what solving the problem requires. Audits of eight datasets find depth that is forced (ProofWriter, Blocksworld), problems labelled depth 5 that require about two specific rule applications (FLDx2), and answers that need no particular step (ZebraLogic). The authors then construct shortcut-free problems whose every proof has a requested structure, each with a certificate an independent checker verifies. At equal size, mixtures of these certified problem types transfer better than FLDx2-style derivation data for Qwen3 models from 0.6B to 8B. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.33303",
-              "title": "Certify What You Plant: Shortcut-Free Proof Depth in Logical Reasoning Data",
-              "brief": {
-                "zh": "arXiv 2611.33303（Baptiste Juran、Dimitri Kachler、Damien Sileo；代码仓库 sileod/semforge）：程序性逻辑题常用「植入证明深度」来标定难度，但这只是诸多可能证明中的一条，标称深度会高估真正所需步骤。对八个数据集的审计显示：ProofWriter 与 Blocksworld 的深度是被迫的，FLDx2 中标为深度 5 的题目大约只强制两步特定规则应用，而 ZebraLogic 的答案甚至不依赖任何特定步骤。作者据此构造带独立可验证证书的无捷径数据；等量混合后，认证题型对 Qwen3（0.6B–8B）的迁移优于 FLDx2 式推导数据。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.33303 (Baptiste Juran, Dimitri Kachler, Damien Sileo; code at sileod/semforge) argues that procedurally generated logic problems usually set difficulty by planting a proof of the desired depth, but a planted proof is only one possible proof, so the stated depth can overstate what solving the problem requires. Audits of eight datasets find depth that is forced (ProofWriter, Blocksworld), problems labelled depth 5 that require about two specific rule applications (FLDx2), and answers that need no particular step (ZebraLogic). The authors then construct shortcut-free problems whose every proof has a requested structure, each with a certificate an independent checker verifies. At equal size, mixtures of these certified problem types transfer better than FLDx2-style derivation data for Qwen3 models from 0.6B to 8B. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.33303"
-          ]
-        },
-        {
-          "id": "t1021",
-          "theme": "research",
-          "title": {
-            "zh": "SkillsBench 源码级审计：被后来研究用来按任务增益门控技能的「平均提升约 16.6 个百分点」，很大一部分来自评分器依赖和噪声",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.33943（Haozhe Zhang、Zhen Long；代码仓库 rrrrr4788/skillsbench-lift-reanalysis）：SkillsBench 称人工技能平均可把通过率提高约 16.6 个百分点，并已被后来研究用来按任务增益门控或淘汰技能。源码级审计与 1,421 个配对单元格的再分析发现：两处评分器依赖与一处操作定义缺口上的平均增益达 74.6 个百分点，并把全量平均抬到 18.7；另有四项任务使用占位技能目录，某种执行框架还在多数运行中额外注入 48 个内置技能。经多重检验校正后，没有任何任务级下降具有统计显著性，且 58% 的单元格在算术上甚至不可能显示出下降；按无技能分数门控在日志里看似再升 2–3 个百分点，但打乱条件标签后仍有 4–7 个百分点的「提升」，在未参与拟合的保留运行上并不显著。数字均论文自报，未复现。这与同批 t1022（soft-prompt 技能组合失败）不是同一项工作。对照 t1022。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.33943（Haozhe Zhang、Zhen Long；代码仓库 rrrrr4788/skillsbench-lift-reanalysis）：SkillsBench 称人工技能平均可把通过率提高约 16.6 个百分点，并已被后来研究用来按任务增益门控或淘汰技能。源码级审计与 1,421 个配对单元格的再分析发现：两处评分器依赖与一处操作定义缺口上的平均增益达 74.6 个百分点，并把全量平均抬到 18.7；另有四项任务使用占位技能目录，某种执行框架还在多数运行中额外注入 48 个内置技能。经多重检验校正后，没有任何任务级下降具有统计显著性，且 58% 的单元格在算术上甚至不可能显示出下降；按无技能分数门控在日志里看似再升 2–3 个百分点，但打乱条件标签后仍有 4–7 个百分点的「提升」，在未参与拟合的保留运行上并不显著。数字均论文自报，未复现。这与同批 t1022（soft-prompt 技能组合失败）不是同一项工作。对照 t1022。仅 Chaos。",
-            "en": "arXiv 2611.33943 (Haozhe Zhang, Zhen Long; code at rrrrr4788/skillsbench-lift-reanalysis) audits SkillsBench, which reported that human-curated skills raise the passing rate by about 16.6 percentage points on average and has been used by later work to gate or drop skills by per-task gain. A source-code audit and a reanalysis of 1,421 paired cells find that two cases of grader dependence and one operational-definition gap show an average lift of 74.6 points and pull the overall average up to 18.7; four tasks used placeholder skill directories, and one harness injected 48 built-in skills in most runs. After multiple-testing correction, no task-level drop is statistically significant, and 58% of the cells could not arithmetically have shown a decrease. A gating rule based on the skill-free score appears to add 2–3 points in the logs, but still shows a 4–7 point “lift” after condition labels are shuffled, and is not significant on held-out runs. Figures are the paper’s own, not reproduced. This is not the same work as same-batch t1022 (soft-prompt skills failing to compose). Cross-reference t1022. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.33943",
-              "title": "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench",
-              "brief": {
-                "zh": "arXiv 2611.33943（Haozhe Zhang、Zhen Long；代码仓库 rrrrr4788/skillsbench-lift-reanalysis）：SkillsBench 称人工技能平均可把通过率提高约 16.6 个百分点，并已被后来研究用来按任务增益门控或淘汰技能。源码级审计与 1,421 个配对单元格的再分析发现：两处评分器依赖与一处操作定义缺口上的平均增益达 74.6 个百分点，并把全量平均抬到 18.7；另有四项任务使用占位技能目录，某种执行框架还在多数运行中额外注入 48 个内置技能。经多重检验校正后，没有任何任务级下降具有统计显著性，且 58% 的单元格在算术上甚至不可能显示出下降；按无技能分数门控在日志里看似再升 2–3 个百分点，但打乱条件标签后仍有 4–7 个百分点的「提升」，在未参与拟合的保留运行上并不显著。数字均论文自报，未复现。这与同批 t1022（soft-prompt 技能组合失败）不是同一项工作。对照 t1022。仅 Chaos。",
-                "en": "arXiv 2611.33943 (Haozhe Zhang, Zhen Long; code at rrrrr4788/skillsbench-lift-reanalysis) audits SkillsBench, which reported that human-curated skills raise the passing rate by about 16.6 percentage points on average and has been used by later work to gate or drop skills by per-task gain. A source-code audit and a reanalysis of 1,421 paired cells find that two cases of grader dependence and one operational-definition gap show an average lift of 74.6 points and pull the overall average up to 18.7; four tasks used placeholder skill directories, and one harness injected 48 built-in skills in most runs. After multiple-testing correction, no task-level drop is statistically significant, and 58% of the cells could not arithmetically have shown a decrease. A gating rule based on the skill-free score appears to add 2–3 points in the logs, but still shows a 4–7 point “lift” after condition labels are shuffled, and is not significant on held-out runs. Figures are the paper’s own, not reproduced. This is not the same work as same-batch t1022 (soft-prompt skills failing to compose). Cross-reference t1022. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.33943"
-          ]
-        },
-        {
-          "id": "t1022",
-          "theme": "research",
-          "title": {
-            "zh": "冻结模型上独立学到的 soft-prompt 技能很难组合：单次调用平均准确率最高只有 7.6%，拆成两次调用则可到 88.2%–100%",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.34398（Yan Lin、Zhongliang Guo、Jingyu Sun、Qiyan Zhao、Ruihong Zeng、Ying Chen、Zhengtao Yao、Yan Wen、Kunyu Peng、Yuxia Wang；代码仓库 YanLin-Quinne/SkillCompatibility）：在冻结语言模型上独立学到的 soft-prompt 技能，即便技能身份与执行顺序都已给定，单次调用的平均组合准确率最高只有 7.6%，而拆成两次调用并写出中间结果则可到 88.2%–100%。在两个 Qwen 基底上，用独立学得、单独准确率均不低于 90% 的同操作块替换原先搭档后，组合准确率中位数从 98.0% 与 95.3% 降到 12.7% 与 0.5%。修复组合可能损害原技能；作者未找到统一的失败机制，但提出要把兼容性、保持与迁移与习得一并评估。数字均论文自报，未复现。这与同批 t1021（SkillsBench 的 skill lift 审计）不是同一项工作。对照 t1021。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.34398（Yan Lin、Zhongliang Guo、Jingyu Sun、Qiyan Zhao、Ruihong Zeng、Ying Chen、Zhengtao Yao、Yan Wen、Kunyu Peng、Yuxia Wang；代码仓库 YanLin-Quinne/SkillCompatibility）：在冻结语言模型上独立学到的 soft-prompt 技能，即便技能身份与执行顺序都已给定，单次调用的平均组合准确率最高只有 7.6%，而拆成两次调用并写出中间结果则可到 88.2%–100%。在两个 Qwen 基底上，用独立学得、单独准确率均不低于 90% 的同操作块替换原先搭档后，组合准确率中位数从 98.0% 与 95.3% 降到 12.7% 与 0.5%。修复组合可能损害原技能；作者未找到统一的失败机制，但提出要把兼容性、保持与迁移与习得一并评估。数字均论文自报，未复现。这与同批 t1021（SkillsBench 的 skill lift 审计）不是同一项工作。对照 t1021。仅 Chaos。",
-            "en": "arXiv 2611.34398 (Yan Lin, Zhongliang Guo, Jingyu Sun, Qiyan Zhao, Ruihong Zeng, Ying Chen, Zhengtao Yao, Yan Wen, Kunyu Peng, Yuxia Wang; code at YanLin-Quinne/SkillCompatibility) studies independently learned soft-prompt skills on frozen language models, with skill identities and execution order supplied. Mean composition accuracy in one call is at most 7.6%, compared with 88.2% to 100% over two calls that write out an intermediate result. On two Qwen bases, replacing learned partners with independently trained blocks of the same operations — each at least 90% accurate alone — drops median composition accuracy from 98.0% and 95.3% to 12.7% and 0.5%. Repairing a composition can impair the original skill. The authors do not find a single failure mechanism, and argue that compatibility, retention and transfer should be evaluated alongside acquisition. Figures are the paper’s own, not reproduced. This is not the same work as same-batch t1021 (the SkillsBench lift audit). Cross-reference t1021. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.34398",
-              "title": "When Skills Fail to Compose: Compatibility and Retention in Language Models",
-              "brief": {
-                "zh": "arXiv 2611.34398（Yan Lin、Zhongliang Guo、Jingyu Sun、Qiyan Zhao、Ruihong Zeng、Ying Chen、Zhengtao Yao、Yan Wen、Kunyu Peng、Yuxia Wang；代码仓库 YanLin-Quinne/SkillCompatibility）：在冻结语言模型上独立学到的 soft-prompt 技能，即便技能身份与执行顺序都已给定，单次调用的平均组合准确率最高只有 7.6%，而拆成两次调用并写出中间结果则可到 88.2%–100%。在两个 Qwen 基底上，用独立学得、单独准确率均不低于 90% 的同操作块替换原先搭档后，组合准确率中位数从 98.0% 与 95.3% 降到 12.7% 与 0.5%。修复组合可能损害原技能；作者未找到统一的失败机制，但提出要把兼容性、保持与迁移与习得一并评估。数字均论文自报，未复现。这与同批 t1021（SkillsBench 的 skill lift 审计）不是同一项工作。对照 t1021。仅 Chaos。",
-                "en": "arXiv 2611.34398 (Yan Lin, Zhongliang Guo, Jingyu Sun, Qiyan Zhao, Ruihong Zeng, Ying Chen, Zhengtao Yao, Yan Wen, Kunyu Peng, Yuxia Wang; code at YanLin-Quinne/SkillCompatibility) studies independently learned soft-prompt skills on frozen language models, with skill identities and execution order supplied. Mean composition accuracy in one call is at most 7.6%, compared with 88.2% to 100% over two calls that write out an intermediate result. On two Qwen bases, replacing learned partners with independently trained blocks of the same operations — each at least 90% accurate alone — drops median composition accuracy from 98.0% and 95.3% to 12.7% and 0.5%. Repairing a composition can impair the original skill. The authors do not find a single failure mechanism, and argue that compatibility, retention and transfer should be evaluated alongside acquisition. Figures are the paper’s own, not reproduced. This is not the same work as same-batch t1021 (the SkillsBench lift audit). Cross-reference t1021. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.34398"
-          ]
-        },
-        {
-          "id": "t1023",
-          "theme": "research",
-          "title": {
-            "zh": "命题分解后「某候选是否属于原句」可以核验，但分解前「该句应拆成几条」很难预测：两条问题不在同一个表征空间",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.33668（Qingan Li、Tianxiao Wu、Xiling Cui）：命题分解后的「某候选命题是否属于原句」与分解前的「该句应拆成几条」，落在不同的表征空间。NLI 判别器核验准确率 92.8%、AUC 0.977，而向量几何无法核验：余弦相似度饱和，句向量也不是其命题向量的线性组合。预测条数时，词数、CPIDR 想法密度与新戴维森谓词数在控制词数后都只是长度代理；只有句向量上的线性 ridge 探测还保留真实计数信号，与人工计数的偏相关为 0.40–0.49，对等长句对的排序正确率 67–71%，接近标注者间一致性上限。该信号在 INT8 与 256 维截断下仍在，但对长句系统性拆得过少。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.33668（Qingan Li、Tianxiao Wu、Xiling Cui）：命题分解后的「某候选命题是否属于原句」与分解前的「该句应拆成几条」，落在不同的表征空间。NLI 判别器核验准确率 92.8%、AUC 0.977，而向量几何无法核验：余弦相似度饱和，句向量也不是其命题向量的线性组合。预测条数时，词数、CPIDR 想法密度与新戴维森谓词数在控制词数后都只是长度代理；只有句向量上的线性 ridge 探测还保留真实计数信号，与人工计数的偏相关为 0.40–0.49，对等长句对的排序正确率 67–71%，接近标注者间一致性上限。该信号在 INT8 与 256 维截断下仍在，但对长句系统性拆得过少。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.33668 (Qingan Li, Tianxiao Wu, Xiling Cui) asks two asymmetric questions about proposition decomposition: after the fact, does a candidate proposition belong to the sentence; beforehand, how many propositions should the sentence yield? On PropSegmEnt, the two questions live in different representational spaces. An NLI judge verifies membership with 92.8% accuracy and an AUC of 0.977, while vector geometry cannot verify: cosine similarity saturates, and a sentence embedding is not a linear combination of its propositions’ embeddings. For prediction, token count, CPIDR idea density and a Neo-Davidsonian predicate count all reduce to a length proxy once token count is controlled. A linear ridge probe on sentence embeddings is the only predictor that keeps genuine count signal, with a length-partialled correlation of 0.40–0.49 with human counts and 67–71% accuracy at ordering length-matched pairs, near the inter-annotator ceiling. The signal survives INT8 quantization and truncation to 256 dimensions, but systematically under-splits long sentences. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.33668",
-              "title": "Verifiable but Not Predictable: What Sentence Embeddings Know About Propositional Decomposition",
-              "brief": {
-                "zh": "arXiv 2611.33668（Qingan Li、Tianxiao Wu、Xiling Cui）：命题分解后的「某候选命题是否属于原句」与分解前的「该句应拆成几条」，落在不同的表征空间。NLI 判别器核验准确率 92.8%、AUC 0.977，而向量几何无法核验：余弦相似度饱和，句向量也不是其命题向量的线性组合。预测条数时，词数、CPIDR 想法密度与新戴维森谓词数在控制词数后都只是长度代理；只有句向量上的线性 ridge 探测还保留真实计数信号，与人工计数的偏相关为 0.40–0.49，对等长句对的排序正确率 67–71%，接近标注者间一致性上限。该信号在 INT8 与 256 维截断下仍在，但对长句系统性拆得过少。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.33668 (Qingan Li, Tianxiao Wu, Xiling Cui) asks two asymmetric questions about proposition decomposition: after the fact, does a candidate proposition belong to the sentence; beforehand, how many propositions should the sentence yield? On PropSegmEnt, the two questions live in different representational spaces. An NLI judge verifies membership with 92.8% accuracy and an AUC of 0.977, while vector geometry cannot verify: cosine similarity saturates, and a sentence embedding is not a linear combination of its propositions’ embeddings. For prediction, token count, CPIDR idea density and a Neo-Davidsonian predicate count all reduce to a length proxy once token count is controlled. A linear ridge probe on sentence embeddings is the only predictor that keeps genuine count signal, with a length-partialled correlation of 0.40–0.49 with human counts and 67–71% accuracy at ordering length-matched pairs, near the inter-annotator ceiling. The signal survives INT8 quantization and truncation to 256 dimensions, but systematically under-splits long sentences. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.33668"
           ]
         }
       ]
