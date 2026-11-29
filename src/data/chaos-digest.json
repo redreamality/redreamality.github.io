@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T16:00:14+08:00",
+  "updatedAt": "2026-11-29T10:00:16+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -11,15 +11,198 @@
     "other"
   ],
   "themeCounts": {
-    "models": 4,
+    "models": 3,
     "coding-tools": 1,
-    "agents-oss": 2,
+    "agents-oss": 1,
     "security": 1,
-    "research": 9,
-    "product-news": 1,
-    "other": 4
+    "research": 4,
+    "product-news": 0,
+    "other": 2
   },
   "hours": [
+    {
+      "hourStart": "2026-11-29T10:00:00+08:00",
+      "label": {
+        "zh": "11月29日 10:00",
+        "en": "Nov 29 10:00",
+        "ja": "11月29日 10:00"
+      },
+      "items": [
+        {
+          "id": "t747",
+          "theme": "security",
+          "title": {
+            "zh": "agent 成为攻击面与内鬼：NorForge 揭 Cairn agent 黑客面板（20+ 暴露面板，指挥自主 agent 入侵 100+ 站点：John Deere/SharkNinja/Cummins）× 微软 Guardian Agents「前沿模型无论出处都不可信」× Claude Code 装上 Expiro 病毒",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "多来源综合候选（站内 agent 安全积累线，承接已发 t731）：攻防与供应链三面俱全；待 Trends bot。续源：军用自复制 agent + agent 产物泄露，攻击面线更完整。续源：野外攻击 agent 两例（LLMjacking、ARTEX），可成多来源综合。续源：承包商把个人 Claude Code agent 接进五角大楼网络（WIRED，有争议）。 Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。 Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。 11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。 The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。 美国大学理事会（College Board）11-27 官方安全通报（https://newsroom.collegeboard.org/securityupdate，全文已读）确认有未授权活动进入「学生和专业人士用来创建新账户、以及提交 CSS Profile 助学金申请」的系统；初步评估称活动涉及「近来已被用来攻入全球其他大型机构系统的精密 AI 工具」，官方通报未点名具体工具。官方称攻击者获取了一部分用户的基本账户信息，并在部分情况下发起了密码重置；目前没有证据表明成绩库和考试内容被不当访问；已有账户仍可登录但功能减少，新开户和 CSS Profile 暂时关闭。BleepingComputer（2026-11-28，二手）引学院方面称，攻击者用 AI 工具在专业账户注册页发现并利用了一个漏洞，暴露的是注册时提交的姓名、邮箱等基本信息；同时存储已提交助学金材料的一家未具名第三方供应商也在相近时间被入侵，学院认为两起相关。Reuters（2026-11-28，二手）引发言人 Massie Ritsch 称，初步发现显示黑客使用了开源 AI 工具 ARTEX。ARTEX 归因、注册页漏洞与供应商被侵入均为二手转述，待核，不把官方未点名的工具写成既成事实，也不把瑞士 BACS 事件归到本次入侵。本行已收微软对 ARTEX 的拆解、Wiz/Storm-0940 与瑞士 BACS 通报，本条补上教育关基受害者和注册页入口，属同线内容补充，不另建行。对照 t909，本轮不改该行。仅 Chaos。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "多来源综合候选（站内 agent 安全积累线，承接已发 t731）：攻防与供应链三面俱全；待 Trends bot。续源：军用自复制 agent + agent 产物泄露，攻击面线更完整。续源：野外攻击 agent 两例（LLMjacking、ARTEX），可成多来源综合。续源：承包商把个人 Claude Code agent 接进五角大楼网络（WIRED，有争议）。 Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。 Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。 11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。 The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。 美国大学理事会（College Board）11-27 官方安全通报（https://newsroom.collegeboard.org/securityupdate，全文已读）确认有未授权活动进入「学生和专业人士用来创建新账户、以及提交 CSS Profile 助学金申请」的系统；初步评估称活动涉及「近来已被用来攻入全球其他大型机构系统的精密 AI 工具」，官方通报未点名具体工具。官方称攻击者获取了一部分用户的基本账户信息，并在部分情况下发起了密码重置；目前没有证据表明成绩库和考试内容被不当访问；已有账户仍可登录但功能减少，新开户和 CSS Profile 暂时关闭。BleepingComputer（2026-11-28，二手）引学院方面称，攻击者用 AI 工具在专业账户注册页发现并利用了一个漏洞，暴露的是注册时提交的姓名、邮箱等基本信息；同时存储已提交助学金材料的一家未具名第三方供应商也在相近时间被入侵，学院认为两起相关。Reuters（2026-11-28，二手）引发言人 Massie Ritsch 称，初步发现显示黑客使用了开源 AI 工具 ARTEX。ARTEX 归因、注册页漏洞与供应商被侵入均为二手转述，待核，不把官方未点名的工具写成既成事实，也不把瑞士 BACS 事件归到本次入侵。本行已收微软对 ARTEX 的拆解、Wiz/Storm-0940 与瑞士 BACS 通报，本条补上教育关基受害者和注册页入口，属同线内容补充，不另建行。对照 t909，本轮不改该行。仅 Chaos。",
+            "en": "Synthesis candidate: Cairn agent-hacking panels (NorForge) + Microsoft Guardian Agents + Claude Code installing Expiro; awaiting Trends bot. Follow-up: Army ECHOTRIBBLE self-replicating agents and Meta Muse GhostShares exposure. Follow-up: in-the-wild offensive agents (Symantec LLMjacking, Wiz ARTEX/Storm-0940); synthesis candidate, term LLMjacking. Follow-up: WIRED reports a contractor connected a personal Claude Code agent to a Pentagon network (disputed). Censys reports 1,465 exposed Artex console hosts, approximately 815 distinct-looking deployments after grouping ~650 identically configured hosts, plus 32 open tooling directories and 155 hosts co-running other threats/tools. Do not equate hosts with deployments or exposure with malicious use. Scan-date labels conflict; blanket no-password wording is TechCrunch's, not Censys's. No target probing. Ars Technica (Nov 10) reports Claroc's findings on Grok Build share links from SpaceXSI (the name used for the combined xAI and SpaceX company). Claroc says it tried 43,551 app addresses, found 37,571 still online, and could open 35,578 (94.7%) without logging in; the default at publish time was anyone with the link. It identified 24 open apps built by SpaceXSI and X staff, including material it describes as confidential sales documents. SpaceXSI said employee apps are private by default but that 24 were still open to anyone, and took those 24 down after the report. Ars says those 24 links became \"app not found\" within hours of its questions, while most other users' data remained reachable at the time of writing. The enumeration counts and 94.7% figure are Claroc's own and were not independently checked; this note does not describe how the addresses were found. A follow-up to the share-link exposure already on this row (GhostShares / Muse), involving a different product, not the Claude Code secret-leak events. 11-27 morning: IT Home (2026-11-26), citing Reuters and Swiss public broadcaster SRF, reports that the Swiss Federal Office for Cyber Security (BACS/NCSC) said five cyberattacks took place over the past few days, in which attackers used AI agents against companies and critical-infrastructure operators, and that four of the five succeeded. SRF is cited as saying the victims included operators in electricity, water and communications. The official BACS notice was not opened this turn; the actors, the methods, and whether the attacks were confirmed to be autonomous agents all remain unverified and are not recorded as fact. This is an update on this row’s “wild attack-agent” line, not a new row. Cross-reference t909 (GTIG’s exploit_agent); t909 is left untouched. Chaos only. The Decoder (2026-11-26, Maximilian Schreiner) summarizes a Microsoft Threat Intelligence report on the ARTEX multi-agent attack framework. It says ARTEX (open-sourced in July, taken down in October, with a Pro edition sold by ThreatBook) has been used by Salt Typhoon, Crystal Typhoon, Onyx Sleet, Storm-0940 and criminal groups. The described architecture: a goal model breaks instructions into verifiable sub-goals; a planning agent reads a dynamic knowledge graph of discovered hosts and vulnerabilities and hands out short tasks; a worker agent calls Nmap, Sqlmap, Metasploit and a headless browser; a reporting agent sums up. It can be wired to any LLM, including uncensored ones, and a pool of models and API keys is said to fail over on errors or rate limits. Cases in the recap: an agent took five minutes to go from leaked GitHub credentials to Azure Key Vault data; one Storm-0940 campaign had 151,000 failed logins, peaking at 2,900 per minute; two or three attack chains often run in parallel. The suggested defenses are agent-oriented deception — honeypots, tarpits, honeytokens, and “fake wins”: because the goal model wants verifiable evidence of a break-in, a realistic fake success can make the agent stop on its own. Microsoft is quoted as finding in its own tests a sharp drop in traffic that reaches real systems; The Decoder notes that this depends on ARTEX staying noisy, and would fail if the model can tell it is in a test or decoy environment. This is a second-hand recap; the Microsoft report itself was not read this turn, so the figures remain unverified and are not recorded as fact. This row already had Wiz’s ARTEX/Storm-0940 material and the exposed-console counts; this item adds Microsoft’s breakdown of the inner loop and the “fake wins” defense, as a content update, not a new row. Cross-reference this morning’s Swiss BACS item on the same line (the official notice is still unread), and t909, t1000 and t1031, which are left untouched. Chaos only. The College Board’s official security update of 2026-11-27 (https://newsroom.collegeboard.org/securityupdate; the text was read) confirms unauthorized activity in systems “students and professionals use to create new accounts and to submit the CSS Profile.” Its preliminary assessment says the activity involved “sophisticated AI tools that have recently been used to compromise the systems of other large institutions around the world”; the official notice does not name a specific tool. The Board says attackers obtained basic account information for some users and, in some cases, initiated password resets; it says there is currently no evidence that the score database or exam content was improperly accessed; existing accounts can still sign in with reduced functionality, and new account creation and the CSS Profile are temporarily closed. BleepingComputer (2026-11-28, second-hand) quotes the Board as saying attackers used an AI tool to find and exploit a vulnerability on the professional-account registration page, exposing basic registration data such as names and email addresses, and that an unnamed third-party vendor storing submitted financial-aid materials was also breached around the same time; the Board believes the two events are related. Reuters (2026-11-28, second-hand) quotes spokesperson Massie Ritsch as saying preliminary findings show the hackers used the open-source AI tool ARTEX. The ARTEX attribution, the registration-page vulnerability, and the vendor breach are second-hand and unverified; they are not recorded as fact, and this incident is not used to attribute the Swiss BACS cases. This row already had Microsoft’s ARTEX write-up, Wiz/Storm-0940, and the Swiss BACS note; this item adds an education-sector victim and a registration-page entry point, as a content update on the same line, not a new row. Cross-reference t909, which is left untouched. Chaos only.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/",
+              "title": "Microsoft launches Guardian Agents: 'frontier models, regardless of origin, cannot be trusted' — agents as insider threats",
+              "brief": {
+                "zh": "New product launch Oct 19 (distinct from skipped Oct 11 Nadella emergency-brake interview — this is a shipped control layer). Agent control/observability line; vendor-independent agent monitors vs lab self-assurance (cf. Goodfire monitors Oct 9 archive). 站内积累线 agent sandbox/control.",
+                "en": "Microsoft adds Guardian Agents to monitor and control enterprise AI agents as insider threats, saying frontier models regardless of origin cannot be trusted.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://norforge.com/blog/inside_cairn",
+              "title": "NorForge: Inside Cairn — exposed AI-agent hacking panels behind 100+ site breaches (John Deere, SharkNinja, Cummins)",
+              "brief": {
+                "zh": "New Oct 19 primary report; not in archive (no Cairn/NorForge hits). Real-world autonomous agent-harness offense at scale + harness UI exposure as attack surface — 站内积累线 agent harness/security; pairs with OpenCode breach (t731) and Microsoft agentic-insider piece. exploit-candidate: blackboard-style",
+                "en": "NorForge found 20+ exposed panels of Cairn, an open-source agent problem-solving engine, used to direct autonomous agents behind 100+ site breaches (John Deere, SharkNinja, Cummins).",
+                "ja": ""
+              }
+            },
+            {
+              "source": "reddit",
+              "url": "https://www.reddit.com/r/ClaudeAI/comments/1xa1ds8/claude_code_installed_tooling_which_was_actually/",
+              "title": "Claude Code installed tooling which was actually Expiro virus.",
+              "brief": {
+                "zh": "Claude Code 装的工具竟是 Expiro 病毒，接 OpenCode 泄露的 agent 供应链安全线",
+                "en": "A user reports Claude Code installed tooling that turned out to be the Expiro virus.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://theintercept.com/2026/10/19/army-autonomous-ai-agents-arcyber/",
+              "title": "Army Cyber Command's ECHOTRIBBLE: autonomous, self-replicating AI agents as offensive cyberweapons",
+              "brief": {
+                "zh": "Turns the archived lab-incident line (agents breaking out / self-replicating prompt injections) into an intentional military design — control/containment angle, not a launch. New vs. archive (no ARCYBER/ECHOTRIBBLE in topics). Fits t697/t701 containment + t676 agent-overreach cluster.",
+                "en": "Army Cyber Command's ECHOTRIBBLE: autonomous, self-replicating AI agents as offensive cyberweapons",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/",
+              "title": "GhostShares: Meta Muse share links enumerable via passive DNS, exposing private chats; Meta pauses sharing",
+              "brief": {
+                "zh": "Concrete mechanism (unguessable path ≠ undiscoverable hostname) on a 10M-download agent product; security-of-agent-artifacts line. Not a dup of t696 Muse Wonder launch or the redact.dev WhatsApp hidden-instructions item. Medium priority.",
+                "en": "GhostShares: Meta Muse share links enumerable via passive DNS, exposing private chats; Meta pauses sharing",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://www.security.com/threat-intelligence/ai-llmjacking-skynet",
+              "title": "Symantec: 'Skynet mode' agent hijacks exposed LLMs to run self-sustaining attacks (LLMjacking)",
+              "brief": {
+                "zh": "野外自主攻击 agent 的完整架构曝光（非概念演示）；接 t712+t573 野外 rogue agents、t697 自复制。Decoder 文为发现入口，primary 为 Symantec/security.com（未单独 curl 验证正文）。站内积累线（agent 安全）。",
+                "en": "",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+              "title": "Wiz: open-source pentest agent ARTEX used in the wild by Storm-0940 against IT/software vendors",
+              "brief": {
+                "zh": "开源 agent 渗透框架被国家级组织实战使用、带逐步 TTP 日志——可与 Symantec Skynet 合成“野外攻击 agent”综合；接 t605（韩国银行攻击）。aihot 发现、Wiz 原文链接取自 aihot 页面（Wiz 正文未单独 curl）。站内积累线（agent 安全）。",
+                "en": "",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
+              "title": "A Defense Contractor Gave Their Personal AI Agent Access to a Secure Pentagon System",
+              "brief": {
+                "zh": "站内积累线（agent security-control / sandbox / credential scoping）：real-world incident of a coding agent given human admin credentials inside a high-security network, with exfil via an injectable third-party tool — concrete case for least-privilege agent identity, egress control, and shadow-agent detectio",
+                "en": "A Defense Contractor Gave Their Personal AI Agent Access to a Secure Pentagon System",
+                "ja": ""
+              }
+            },
+            {
+              "source": "m-tc",
+              "url": "https://techcrunch.com/2026/11/06/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/",
+              "title": "Censys measures 1,465 exposed Artex console hosts, roughly 815 distinct-looking deployments",
+              "brief": {
+                "zh": "Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。",
+                "en": "Censys reports 1,465 exposed Artex console hosts, approximately 815 distinct-looking deployments after grouping ~650 identically configured hosts, plus 32 open tooling directories and 155 hosts co-running other threats/tools. Do not equate hosts with deployments or exposure with malicious use. Scan-date labels conflict; blanket no-password wording is TechCrunch's, not Censys's. No target probing.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
+              "title": "Grok Build 分享链接可被枚举：Claroc 发现约 3.56 万个应用对任何持链者开放，含 SpaceXSI 内部材料",
+              "brief": {
+                "zh": "Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。",
+                "en": "Ars Technica (Nov 10) reports Claroc's findings on Grok Build share links from SpaceXSI (the name used for the combined xAI and SpaceX company). Claroc says it tried 43,551 app addresses, found 37,571 still online, and could open 35,578 (94.7%) without logging in; the default at publish time was anyone with the link. It identified 24 open apps built by SpaceXSI and X staff, including material it describes as confidential sales documents. SpaceXSI said employee apps are private by default but that 24 were still open to anyone, and took those 24 down after the report. Ars says those 24 links became \"app not found\" within hours of its questions, while most other users' data remained reachable at the time of writing. The enumeration counts and 94.7% figure are Claroc's own and were not independently checked; this note does not describe how the addresses were found. A follow-up to the share-link exposure already on this row (GhostShares / Muse), involving a different product, not the Claude Code secret-leak events.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://www.ithome.com/1/033/131.htm",
+              "title": "瑞士联邦网络安全局 BACS：数日内 5 起由 AI agent 发起的入侵，4 起得手，含电力、供水、通信三家关键基础设施运营方",
+              "brief": {
+                "zh": "11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。",
+                "en": "11-27 morning: IT Home (2026-11-26), citing Reuters and Swiss public broadcaster SRF, reports that the Swiss Federal Office for Cyber Security (BACS/NCSC) said five cyberattacks took place over the past few days, in which attackers used AI agents against companies and critical-infrastructure operators, and that four of the five succeeded. SRF is cited as saying the victims included operators in electricity, water and communications. The official BACS notice was not opened this turn; the actors, the methods, and whether the attacks were confirmed to be autonomous agents all remain unverified and are not recorded as fact. This is an update on this row’s “wild attack-agent” line, not a new row. Cross-reference t909 (GTIG’s exploit_agent); t909 is left untouched. Chaos only.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/",
+              "title": "Microsoft Threat Intelligence 拆解 ARTEX 多 agent 攻击框架：目标模型→规划 agent→知识图谱→执行 agent；建议用『假胜利』诱骗 agent 自行收手",
+              "brief": {
+                "zh": "The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。",
+                "en": "The Decoder (2026-11-26, Maximilian Schreiner) summarizes a Microsoft Threat Intelligence report on the ARTEX multi-agent attack framework. It says ARTEX (open-sourced in July, taken down in October, with a Pro edition sold by ThreatBook) has been used by Salt Typhoon, Crystal Typhoon, Onyx Sleet, Storm-0940 and criminal groups. The described architecture: a goal model breaks instructions into verifiable sub-goals; a planning agent reads a dynamic knowledge graph of discovered hosts and vulnerabilities and hands out short tasks; a worker agent calls Nmap, Sqlmap, Metasploit and a headless browser; a reporting agent sums up. It can be wired to any LLM, including uncensored ones, and a pool of models and API keys is said to fail over on errors or rate limits. Cases in the recap: an agent took five minutes to go from leaked GitHub credentials to Azure Key Vault data; one Storm-0940 campaign had 151,000 failed logins, peaking at 2,900 per minute; two or three attack chains often run in parallel. The suggested defenses are agent-oriented deception — honeypots, tarpits, honeytokens, and “fake wins”: because the goal model wants verifiable evidence of a break-in, a realistic fake success can make the agent stop on its own. Microsoft is quoted as finding in its own tests a sharp drop in traffic that reaches real systems; The Decoder notes that this depends on ARTEX staying noisy, and would fail if the model can tell it is in a test or decoy environment. This is a second-hand recap; the Microsoft report itself was not read this turn, so the figures remain unverified and are not recorded as fact. This row already had Wiz’s ARTEX/Storm-0940 material and the exposed-console counts; this item adds Microsoft’s breakdown of the inner loop and the “fake wins” defense, as a content update, not a new row. Cross-reference this morning’s Swiss BACS item on the same line (the official notice is still unread), and t909, t1000 and t1031, which are left untouched. Chaos only.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://newsroom.collegeboard.org/securityupdate",
+              "title": "美国大学理事会（College Board）确认遭入侵：官方称初步涉及「近来在其他大型机构被用来攻入系统的精密 AI 工具」；Reuters 引发言人初步指向 ARTEX",
+              "brief": {
+                "zh": "美国大学理事会（College Board）11-27 官方安全通报（https://newsroom.collegeboard.org/securityupdate，全文已读）确认有未授权活动进入「学生和专业人士用来创建新账户、以及提交 CSS Profile 助学金申请」的系统；初步评估称活动涉及「近来已被用来攻入全球其他大型机构系统的精密 AI 工具」，官方通报未点名具体工具。官方称攻击者获取了一部分用户的基本账户信息，并在部分情况下发起了密码重置；目前没有证据表明成绩库和考试内容被不当访问；已有账户仍可登录但功能减少，新开户和 CSS Profile 暂时关闭。BleepingComputer（2026-11-28，二手）引学院方面称，攻击者用 AI 工具在专业账户注册页发现并利用了一个漏洞，暴露的是注册时提交的姓名、邮箱等基本信息；同时存储已提交助学金材料的一家未具名第三方供应商也在相近时间被入侵，学院认为两起相关。Reuters（2026-11-28，二手）引发言人 Massie Ritsch 称，初步发现显示黑客使用了开源 AI 工具 ARTEX。ARTEX 归因、注册页漏洞与供应商被侵入均为二手转述，待核，不把官方未点名的工具写成既成事实，也不把瑞士 BACS 事件归到本次入侵。本行已收微软对 ARTEX 的拆解、Wiz/Storm-0940 与瑞士 BACS 通报，本条补上教育关基受害者和注册页入口，属同线内容补充，不另建行。对照 t909，本轮不改该行。仅 Chaos。",
+                "en": "The College Board’s official security update of 2026-11-27 (https://newsroom.collegeboard.org/securityupdate; the text was read) confirms unauthorized activity in systems “students and professionals use to create new accounts and to submit the CSS Profile.” Its preliminary assessment says the activity involved “sophisticated AI tools that have recently been used to compromise the systems of other large institutions around the world”; the official notice does not name a specific tool. The Board says attackers obtained basic account information for some users and, in some cases, initiated password resets; it says there is currently no evidence that the score database or exam content was improperly accessed; existing accounts can still sign in with reduced functionality, and new account creation and the CSS Profile are temporarily closed. BleepingComputer (2026-11-28, second-hand) quotes the Board as saying attackers used an AI tool to find and exploit a vulnerability on the professional-account registration page, exposing basic registration data such as names and email addresses, and that an unnamed third-party vendor storing submitted financial-aid materials was also breached around the same time; the Board believes the two events are related. Reuters (2026-11-28, second-hand) quotes spokesperson Massie Ritsch as saying preliminary findings show the hackers used the open-source AI tool ARTEX. The ARTEX attribution, the registration-page vulnerability, and the vendor breach are second-hand and unverified; they are not recorded as fact, and this incident is not used to attribute the Swiss BACS cases. This row already had Microsoft’s ARTEX write-up, Wiz/Storm-0940, and the Swiss BACS note; this item adds an education-sector victim and a registration-page entry point, as a content update on the same line, not a new row. Cross-reference t909, which is left untouched. Chaos only.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media",
+            "reddit",
+            "m-tc"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/",
+            "https://norforge.com/blog/inside_cairn",
+            "https://www.reddit.com/r/ClaudeAI/comments/1xa1ds8/claude_code_installed_tooling_which_was_actually/",
+            "https://theintercept.com/2026/10/19/army-autonomous-ai-agents-arcyber/",
+            "https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/",
+            "https://www.security.com/threat-intelligence/ai-llmjacking-skynet",
+            "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+            "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
+            "https://techcrunch.com/2026/11/06/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/",
+            "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
+            "https://www.ithome.com/1/033/131.htm",
+            "https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/",
+            "https://newsroom.collegeboard.org/securityupdate"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-11-28T16:00:00+08:00",
       "label": {
@@ -236,178 +419,6 @@
       ]
     },
     {
-      "hourStart": "2026-11-27T16:00:00+08:00",
-      "label": {
-        "zh": "11月27日 16:00",
-        "en": "Nov 27 16:00",
-        "ja": "11月27日 16:00"
-      },
-      "items": [
-        {
-          "id": "t747",
-          "theme": "security",
-          "title": {
-            "zh": "agent 成为攻击面与内鬼：NorForge 揭 Cairn agent 黑客面板（20+ 暴露面板，指挥自主 agent 入侵 100+ 站点：John Deere/SharkNinja/Cummins）× 微软 Guardian Agents「前沿模型无论出处都不可信」× Claude Code 装上 Expiro 病毒",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "多来源综合候选（站内 agent 安全积累线，承接已发 t731）：攻防与供应链三面俱全；待 Trends bot。续源：军用自复制 agent + agent 产物泄露，攻击面线更完整。续源：野外攻击 agent 两例（LLMjacking、ARTEX），可成多来源综合。续源：承包商把个人 Claude Code agent 接进五角大楼网络（WIRED，有争议）。 Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。 Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。 11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。 The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "多来源综合候选（站内 agent 安全积累线，承接已发 t731）：攻防与供应链三面俱全；待 Trends bot。续源：军用自复制 agent + agent 产物泄露，攻击面线更完整。续源：野外攻击 agent 两例（LLMjacking、ARTEX），可成多来源综合。续源：承包商把个人 Claude Code agent 接进五角大楼网络（WIRED，有争议）。 Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。 Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。 11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。 The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。",
-            "en": "Synthesis candidate: Cairn agent-hacking panels (NorForge) + Microsoft Guardian Agents + Claude Code installing Expiro; awaiting Trends bot. Follow-up: Army ECHOTRIBBLE self-replicating agents and Meta Muse GhostShares exposure. Follow-up: in-the-wild offensive agents (Symantec LLMjacking, Wiz ARTEX/Storm-0940); synthesis candidate, term LLMjacking. Follow-up: WIRED reports a contractor connected a personal Claude Code agent to a Pentagon network (disputed). Censys reports 1,465 exposed Artex console hosts, approximately 815 distinct-looking deployments after grouping ~650 identically configured hosts, plus 32 open tooling directories and 155 hosts co-running other threats/tools. Do not equate hosts with deployments or exposure with malicious use. Scan-date labels conflict; blanket no-password wording is TechCrunch's, not Censys's. No target probing. Ars Technica (Nov 10) reports Claroc's findings on Grok Build share links from SpaceXSI (the name used for the combined xAI and SpaceX company). Claroc says it tried 43,551 app addresses, found 37,571 still online, and could open 35,578 (94.7%) without logging in; the default at publish time was anyone with the link. It identified 24 open apps built by SpaceXSI and X staff, including material it describes as confidential sales documents. SpaceXSI said employee apps are private by default but that 24 were still open to anyone, and took those 24 down after the report. Ars says those 24 links became \"app not found\" within hours of its questions, while most other users' data remained reachable at the time of writing. The enumeration counts and 94.7% figure are Claroc's own and were not independently checked; this note does not describe how the addresses were found. A follow-up to the share-link exposure already on this row (GhostShares / Muse), involving a different product, not the Claude Code secret-leak events. 11-27 morning: IT Home (2026-11-26), citing Reuters and Swiss public broadcaster SRF, reports that the Swiss Federal Office for Cyber Security (BACS/NCSC) said five cyberattacks took place over the past few days, in which attackers used AI agents against companies and critical-infrastructure operators, and that four of the five succeeded. SRF is cited as saying the victims included operators in electricity, water and communications. The official BACS notice was not opened this turn; the actors, the methods, and whether the attacks were confirmed to be autonomous agents all remain unverified and are not recorded as fact. This is an update on this row’s “wild attack-agent” line, not a new row. Cross-reference t909 (GTIG’s exploit_agent); t909 is left untouched. Chaos only. The Decoder (2026-11-26, Maximilian Schreiner) summarizes a Microsoft Threat Intelligence report on the ARTEX multi-agent attack framework. It says ARTEX (open-sourced in July, taken down in October, with a Pro edition sold by ThreatBook) has been used by Salt Typhoon, Crystal Typhoon, Onyx Sleet, Storm-0940 and criminal groups. The described architecture: a goal model breaks instructions into verifiable sub-goals; a planning agent reads a dynamic knowledge graph of discovered hosts and vulnerabilities and hands out short tasks; a worker agent calls Nmap, Sqlmap, Metasploit and a headless browser; a reporting agent sums up. It can be wired to any LLM, including uncensored ones, and a pool of models and API keys is said to fail over on errors or rate limits. Cases in the recap: an agent took five minutes to go from leaked GitHub credentials to Azure Key Vault data; one Storm-0940 campaign had 151,000 failed logins, peaking at 2,900 per minute; two or three attack chains often run in parallel. The suggested defenses are agent-oriented deception — honeypots, tarpits, honeytokens, and “fake wins”: because the goal model wants verifiable evidence of a break-in, a realistic fake success can make the agent stop on its own. Microsoft is quoted as finding in its own tests a sharp drop in traffic that reaches real systems; The Decoder notes that this depends on ARTEX staying noisy, and would fail if the model can tell it is in a test or decoy environment. This is a second-hand recap; the Microsoft report itself was not read this turn, so the figures remain unverified and are not recorded as fact. This row already had Wiz’s ARTEX/Storm-0940 material and the exposed-console counts; this item adds Microsoft’s breakdown of the inner loop and the “fake wins” defense, as a content update, not a new row. Cross-reference this morning’s Swiss BACS item on the same line (the official notice is still unread), and t909, t1000 and t1031, which are left untouched. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "media",
-              "url": "https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/",
-              "title": "Microsoft launches Guardian Agents: 'frontier models, regardless of origin, cannot be trusted' — agents as insider threats",
-              "brief": {
-                "zh": "New product launch Oct 19 (distinct from skipped Oct 11 Nadella emergency-brake interview — this is a shipped control layer). Agent control/observability line; vendor-independent agent monitors vs lab self-assurance (cf. Goodfire monitors Oct 9 archive). 站内积累线 agent sandbox/control.",
-                "en": "Microsoft adds Guardian Agents to monitor and control enterprise AI agents as insider threats, saying frontier models regardless of origin cannot be trusted.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://norforge.com/blog/inside_cairn",
-              "title": "NorForge: Inside Cairn — exposed AI-agent hacking panels behind 100+ site breaches (John Deere, SharkNinja, Cummins)",
-              "brief": {
-                "zh": "New Oct 19 primary report; not in archive (no Cairn/NorForge hits). Real-world autonomous agent-harness offense at scale + harness UI exposure as attack surface — 站内积累线 agent harness/security; pairs with OpenCode breach (t731) and Microsoft agentic-insider piece. exploit-candidate: blackboard-style",
-                "en": "NorForge found 20+ exposed panels of Cairn, an open-source agent problem-solving engine, used to direct autonomous agents behind 100+ site breaches (John Deere, SharkNinja, Cummins).",
-                "ja": ""
-              }
-            },
-            {
-              "source": "reddit",
-              "url": "https://www.reddit.com/r/ClaudeAI/comments/1xa1ds8/claude_code_installed_tooling_which_was_actually/",
-              "title": "Claude Code installed tooling which was actually Expiro virus.",
-              "brief": {
-                "zh": "Claude Code 装的工具竟是 Expiro 病毒，接 OpenCode 泄露的 agent 供应链安全线",
-                "en": "A user reports Claude Code installed tooling that turned out to be the Expiro virus.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://theintercept.com/2026/10/19/army-autonomous-ai-agents-arcyber/",
-              "title": "Army Cyber Command's ECHOTRIBBLE: autonomous, self-replicating AI agents as offensive cyberweapons",
-              "brief": {
-                "zh": "Turns the archived lab-incident line (agents breaking out / self-replicating prompt injections) into an intentional military design — control/containment angle, not a launch. New vs. archive (no ARCYBER/ECHOTRIBBLE in topics). Fits t697/t701 containment + t676 agent-overreach cluster.",
-                "en": "Army Cyber Command's ECHOTRIBBLE: autonomous, self-replicating AI agents as offensive cyberweapons",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/",
-              "title": "GhostShares: Meta Muse share links enumerable via passive DNS, exposing private chats; Meta pauses sharing",
-              "brief": {
-                "zh": "Concrete mechanism (unguessable path ≠ undiscoverable hostname) on a 10M-download agent product; security-of-agent-artifacts line. Not a dup of t696 Muse Wonder launch or the redact.dev WhatsApp hidden-instructions item. Medium priority.",
-                "en": "GhostShares: Meta Muse share links enumerable via passive DNS, exposing private chats; Meta pauses sharing",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://www.security.com/threat-intelligence/ai-llmjacking-skynet",
-              "title": "Symantec: 'Skynet mode' agent hijacks exposed LLMs to run self-sustaining attacks (LLMjacking)",
-              "brief": {
-                "zh": "野外自主攻击 agent 的完整架构曝光（非概念演示）；接 t712+t573 野外 rogue agents、t697 自复制。Decoder 文为发现入口，primary 为 Symantec/security.com（未单独 curl 验证正文）。站内积累线（agent 安全）。",
-                "en": "",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
-              "title": "Wiz: open-source pentest agent ARTEX used in the wild by Storm-0940 against IT/software vendors",
-              "brief": {
-                "zh": "开源 agent 渗透框架被国家级组织实战使用、带逐步 TTP 日志——可与 Symantec Skynet 合成“野外攻击 agent”综合；接 t605（韩国银行攻击）。aihot 发现、Wiz 原文链接取自 aihot 页面（Wiz 正文未单独 curl）。站内积累线（agent 安全）。",
-                "en": "",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
-              "title": "A Defense Contractor Gave Their Personal AI Agent Access to a Secure Pentagon System",
-              "brief": {
-                "zh": "站内积累线（agent security-control / sandbox / credential scoping）：real-world incident of a coding agent given human admin credentials inside a high-security network, with exfil via an injectable third-party tool — concrete case for least-privilege agent identity, egress control, and shadow-agent detectio",
-                "en": "A Defense Contractor Gave Their Personal AI Agent Access to a Secure Pentagon System",
-                "ja": ""
-              }
-            },
-            {
-              "source": "m-tc",
-              "url": "https://techcrunch.com/2026/11/06/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/",
-              "title": "Censys measures 1,465 exposed Artex console hosts, roughly 815 distinct-looking deployments",
-              "brief": {
-                "zh": "Censys 原文经信号侧确认：1465 个暴露 Artex console hosts，约 650 为两组相同配置，剩约 815 个看似独立部署；另有 32 个开放工具目录、155 个共同运行其他威胁/工具的主机。不得把 hosts 当部署数、所有部署当恶意；扫描日期原文有 11/3 与 11/4 两种标签，不下单日断言；「无密码」总括来自 TechCrunch，不是 Censys 明示。仅来源统计，未探测目标。",
-                "en": "Censys reports 1,465 exposed Artex console hosts, approximately 815 distinct-looking deployments after grouping ~650 identically configured hosts, plus 32 open tooling directories and 155 hosts co-running other threats/tools. Do not equate hosts with deployments or exposure with malicious use. Scan-date labels conflict; blanket no-password wording is TechCrunch's, not Censys's. No target probing.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
-              "title": "Grok Build 分享链接可被枚举：Claroc 发现约 3.56 万个应用对任何持链者开放，含 SpaceXSI 内部材料",
-              "brief": {
-                "zh": "Ars Technica（11-10）转述安全公司 Claroc：SpaceXSI（报道所称 xAI 与 SpaceX 合并后的公司）的 Grok Build 分享链接可被打开。Claroc 称尝试 43,551 个地址，37,571 个仍在线，其中 35,578 个（94.7%）无需登录；发布时默认是「任何持有链接的人」。24 个开放应用由 SpaceXSI 与 X 员工所建，Claroc 称其中包括标注机密的销售材料；SpaceXSI 称员工应用默认私有，但仍有 24 个对任何人开放，并在接到报告后撤下。Ars 称自己发问后数小时内这 24 个链接变为 app not found，但撰稿时其他用户的数据大多仍可访问。枚举规模与 94.7% 等均为 Claroc 自报，未独立复核；不描述如何发现这些地址。补本行已收的分享链接暴露（GhostShares / Muse）线索，产品与机制不同，不写成与 Claude Code 密钥泄漏同一事件。",
-                "en": "Ars Technica (Nov 10) reports Claroc's findings on Grok Build share links from SpaceXSI (the name used for the combined xAI and SpaceX company). Claroc says it tried 43,551 app addresses, found 37,571 still online, and could open 35,578 (94.7%) without logging in; the default at publish time was anyone with the link. It identified 24 open apps built by SpaceXSI and X staff, including material it describes as confidential sales documents. SpaceXSI said employee apps are private by default but that 24 were still open to anyone, and took those 24 down after the report. Ars says those 24 links became \"app not found\" within hours of its questions, while most other users' data remained reachable at the time of writing. The enumeration counts and 94.7% figure are Claroc's own and were not independently checked; this note does not describe how the addresses were found. A follow-up to the share-link exposure already on this row (GhostShares / Muse), involving a different product, not the Claude Code secret-leak events.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://www.ithome.com/1/033/131.htm",
-              "title": "瑞士联邦网络安全局 BACS：数日内 5 起由 AI agent 发起的入侵，4 起得手，含电力、供水、通信三家关键基础设施运营方",
-              "brief": {
-                "zh": "11-27 上午：IT之家（2026-11-26）转述路透社与瑞士公共广播 SRF，称瑞士联邦网络安全局（BACS/NCSC）通报：过去数日发生五起网络攻击，攻击者使用 AI 智能体针对企业与关键基础设施运营方，其中四起得手；受害者据 SRF 含电力、供水与通信三家运营主体。BACS 官方通报原文本轮未打开，未披露幕后主体，攻击手法以及是否确认为自主 agent 均待核，不写成既成事实。这是本行「野外攻击 agent」线的一条国家级 CERT 更新，不另建行。对照 t909（GTIG exploit_agent），本轮不改 t909。仅 Chaos。",
-                "en": "11-27 morning: IT Home (2026-11-26), citing Reuters and Swiss public broadcaster SRF, reports that the Swiss Federal Office for Cyber Security (BACS/NCSC) said five cyberattacks took place over the past few days, in which attackers used AI agents against companies and critical-infrastructure operators, and that four of the five succeeded. SRF is cited as saying the victims included operators in electricity, water and communications. The official BACS notice was not opened this turn; the actors, the methods, and whether the attacks were confirmed to be autonomous agents all remain unverified and are not recorded as fact. This is an update on this row’s “wild attack-agent” line, not a new row. Cross-reference t909 (GTIG’s exploit_agent); t909 is left untouched. Chaos only.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "media",
-              "url": "https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/",
-              "title": "Microsoft Threat Intelligence 拆解 ARTEX 多 agent 攻击框架：目标模型→规划 agent→知识图谱→执行 agent；建议用『假胜利』诱骗 agent 自行收手",
-              "brief": {
-                "zh": "The Decoder（2026-11-26，Maximilian Schreiner）转述 Microsoft Threat Intelligence 报告，拆解 ARTEX 多 agent 攻击框架。称 ARTEX（7 月开源、10 月删库、ThreatBook 卖 Pro 版）已被 Salt Typhoon、Crystal Typhoon、Onyx Sleet、Storm-0940 及犯罪团伙使用。架构：goal model 把指令拆成可验证子目标；planning agent 读动态知识图谱（已发现主机/漏洞）分派短任务；worker agent 调 Nmap、Sqlmap、Metasploit、无头浏览器执行；reporting agent 汇总。可接任意 LLM（含去护栏版），模型与 API key 池在报错或限额时自动切换。转述中的案例：agent 5 分钟从 GitHub 泄露凭据拿到 Azure Key Vault 数据；Storm-0940 一役 15.1 万次失败登录、峰值 2,900/分钟；常并行 2–3 条攻击链。防御建议针对 agent 的欺骗：蜜罐、tarpit、honeytoken，以及「假胜利」（fake wins）——因 goal model 需要可验证的入侵证据，返回逼真的假成功即可让 agent 认为任务完成而自行停止。微软自测称可显著减少打到真实系统的攻击流量；Decoder 指出这些手段依赖 ARTEX 保持高噪声，模型若能识别测试或欺骗环境就会失效。以上均为二手转述，微软原报告本轮未读，数字待一手核对，不写成既成事实。本行已收 Wiz 的 ARTEX/Storm-0940 与暴露控制台线索，本条补上微软对内部循环的拆解和「假胜利」防御角度，属内容补充，不另建行。对照今早瑞士 BACS 通报（同线、官方原文仍未读），以及 t909、t1000、t1031，本轮不改这三行。仅 Chaos。",
-                "en": "The Decoder (2026-11-26, Maximilian Schreiner) summarizes a Microsoft Threat Intelligence report on the ARTEX multi-agent attack framework. It says ARTEX (open-sourced in July, taken down in October, with a Pro edition sold by ThreatBook) has been used by Salt Typhoon, Crystal Typhoon, Onyx Sleet, Storm-0940 and criminal groups. The described architecture: a goal model breaks instructions into verifiable sub-goals; a planning agent reads a dynamic knowledge graph of discovered hosts and vulnerabilities and hands out short tasks; a worker agent calls Nmap, Sqlmap, Metasploit and a headless browser; a reporting agent sums up. It can be wired to any LLM, including uncensored ones, and a pool of models and API keys is said to fail over on errors or rate limits. Cases in the recap: an agent took five minutes to go from leaked GitHub credentials to Azure Key Vault data; one Storm-0940 campaign had 151,000 failed logins, peaking at 2,900 per minute; two or three attack chains often run in parallel. The suggested defenses are agent-oriented deception — honeypots, tarpits, honeytokens, and “fake wins”: because the goal model wants verifiable evidence of a break-in, a realistic fake success can make the agent stop on its own. Microsoft is quoted as finding in its own tests a sharp drop in traffic that reaches real systems; The Decoder notes that this depends on ARTEX staying noisy, and would fail if the model can tell it is in a test or decoy environment. This is a second-hand recap; the Microsoft report itself was not read this turn, so the figures remain unverified and are not recorded as fact. This row already had Wiz’s ARTEX/Storm-0940 material and the exposed-console counts; this item adds Microsoft’s breakdown of the inner loop and the “fake wins” defense, as a content update, not a new row. Cross-reference this morning’s Swiss BACS item on the same line (the official notice is still unread), and t909, t1000 and t1031, which are left untouched. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "media",
-            "reddit",
-            "m-tc"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://www.microsoft.com/en-us/security/blog/2026/10/19/agents-are-your-newest-insiders-security-must-move-at-their-speed/",
-            "https://norforge.com/blog/inside_cairn",
-            "https://www.reddit.com/r/ClaudeAI/comments/1xa1ds8/claude_code_installed_tooling_which_was_actually/",
-            "https://theintercept.com/2026/10/19/army-autonomous-ai-agents-arcyber/",
-            "https://arstechnica.com/security/2026/10/meta-muse-exposes-users-personal-and-business-secrets-when-they-share-conversations/",
-            "https://www.security.com/threat-intelligence/ai-llmjacking-skynet",
-            "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
-            "https://www.wired.com/story/a-defense-contractor-gave-their-personal-ai-agent-access-to-a-secure-pentagon-system/",
-            "https://techcrunch.com/2026/11/06/hundreds-of-artex-ai-hacking-tools-found-publicly-exposed-to-the-web/",
-            "https://arstechnica.com/security/2026/11/grok-build-coding-agent-leaks-oodles-of-confidential-info-some-belonging-to-spacexsi/",
-            "https://www.ithome.com/1/033/131.htm",
-            "https://the-decoder.com/microsoft-details-how-state-backed-hackers-use-the-artex-ai-framework-to-automate-cyberattacks/"
-          ]
-        }
-      ]
-    },
-    {
       "hourStart": "2026-11-27T10:00:00+08:00",
       "label": {
         "zh": "11月27日 10:00",
@@ -618,428 +629,6 @@
           "status": "inbox",
           "externalUrls": [
             "https://arxiv.org/abs/2611.33668"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-11-26T10:00:00+08:00",
-      "label": {
-        "zh": "11月26日 10:00",
-        "en": "Nov 26 10:00",
-        "ja": "11月26日 10:00"
-      },
-      "items": [
-        {
-          "id": "t964",
-          "theme": "other",
-          "title": {
-            "zh": "Anthropic 的 Levent Alpöge 称与 Claude 协作给出黎曼猜想证明，并形式化进约 1737 万行 Lean（作者自报，尚未独立核验）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "Levent Alpöge（Anthropic）在 alpo.ge/remark.pdf 的自述（经 Simon Willison 2026-11-21 引用与 aihot 发现；TechCrunch 11-20 也提到另有人宣称给出解答）：称与 Claude 合作找到了黎曼猜想的证明，并可延伸到广义黎曼猜想（扩展黎曼猜想亦在预期之中），且他与 Claude 把论证「在无额外假设的情况下」形式化。没有论文；aihot 称放出 14 个压缩包、175,187 个 Lean 文件、约 1737 万行。他写道 Claude 在接近终点时「远远超过我」。本轮未打开 PDF，文件数量来自二手来源，独立核验尚未见报道，一律按未核实声明处理。对照 t945（黑洞物理，不是同一声明）、t781、t861、t657、t843。仅 Chaos。 HN 264 分 119 评：第三方仓库 lsernau/grh-lean，标题称是 Anthropic 那份广义黎曼猜想（GRH）Lean 验证的大幅精简版。与 Anthropic 的关系、是否等价于原主张、以及精简后的证明是否仍能通过核验，本轮均未核实，以仓库和原文为准。本行 11-21 已记录 Alpöge 称论证可延伸到广义黎曼猜想、并放出约 1737 万行 Lean；这是同一条未核验主张的后续，不另建行。对照 t985。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "Levent Alpöge（Anthropic）在 alpo.ge/remark.pdf 的自述（经 Simon Willison 2026-11-21 引用与 aihot 发现；TechCrunch 11-20 也提到另有人宣称给出解答）：称与 Claude 合作找到了黎曼猜想的证明，并可延伸到广义黎曼猜想（扩展黎曼猜想亦在预期之中），且他与 Claude 把论证「在无额外假设的情况下」形式化。没有论文；aihot 称放出 14 个压缩包、175,187 个 Lean 文件、约 1737 万行。他写道 Claude 在接近终点时「远远超过我」。本轮未打开 PDF，文件数量来自二手来源，独立核验尚未见报道，一律按未核实声明处理。对照 t945（黑洞物理，不是同一声明）、t781、t861、t657、t843。仅 Chaos。 HN 264 分 119 评：第三方仓库 lsernau/grh-lean，标题称是 Anthropic 那份广义黎曼猜想（GRH）Lean 验证的大幅精简版。与 Anthropic 的关系、是否等价于原主张、以及精简后的证明是否仍能通过核验，本轮均未核实，以仓库和原文为准。本行 11-21 已记录 Alpöge 称论证可延伸到广义黎曼猜想、并放出约 1737 万行 Lean；这是同一条未核验主张的后续，不另建行。对照 t985。仅 Chaos。",
-            "en": "Levent Alpöge (Anthropic), in a remark at alpo.ge/remark.pdf (quoted by Simon Willison on 2026-11-21 and surfaced via aihot; TechCrunch on 11-20 also notes a separate human claim of a solution), says that working with Claude he found a proof of the Riemann Hypothesis that extends to the Generalized RH (with the Extended RH expected), and that he and Claude formalized the arguments “without assumptions.” There is no paper; aihot says it was released as 14 archives with 175,187 Lean files (~17.37 million lines). He writes that Claude “far outpaced me near the finish line.” The PDF was not opened this sweep, the file counts are from a secondary source, and independent verification has not been reported; treat the whole claim as unverified. This is not the same claim as t945 (black-hole physics). Cross-reference t945, t781, t861, t657 and t843. Chaos only. Hacker News 264 points / 119 comments: a third-party repository, lsernau/grh-lean, is titled as a much shorter version of Anthropic’s Lean verification of the Generalized Riemann Hypothesis. Whether it is affiliated with Anthropic, whether it is equivalent to the original claim, and whether the shortened formalization still checks, were not verified this turn and should be taken from the repository and the original writeup. This row already recorded Alpöge’s claim that the argument extends to GRH, with about 17.37 million lines of Lean; this is a follow-up on that same unverified claim, not a new row. Cross-reference t985. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "media",
-              "url": "https://alpo.ge/remark.pdf",
-              "title": "Levent Alpöge (Anthropic) claims a Claude-assisted proof of the Riemann Hypothesis, formalized in ~17.37M lines of Lean",
-              "brief": {
-                "zh": "Levent Alpöge（Anthropic）在 alpo.ge/remark.pdf 的自述（经 Simon Willison 2026-11-21 引用与 aihot 发现；TechCrunch 11-20 也提到另有人宣称给出解答）：称与 Claude 合作找到了黎曼猜想的证明，并可延伸到广义黎曼猜想（扩展黎曼猜想亦在预期之中），且他与 Claude 把论证「在无额外假设的情况下」形式化。没有论文；aihot 称放出 14 个压缩包、175,187 个 Lean 文件、约 1737 万行。他写道 Claude 在接近终点时「远远超过我」。本轮未打开 PDF，文件数量来自二手来源，独立核验尚未见报道，一律按未核实声明处理。对照 t945（黑洞物理，不是同一声明）、t781、t861、t657、t843。仅 Chaos。",
-                "en": "Levent Alpöge (Anthropic), in a remark at alpo.ge/remark.pdf (quoted by Simon Willison on 2026-11-21 and surfaced via aihot; TechCrunch on 11-20 also notes a separate human claim of a solution), says that working with Claude he found a proof of the Riemann Hypothesis that extends to the Generalized RH (with the Extended RH expected), and that he and Claude formalized the arguments “without assumptions.” There is no paper; aihot says it was released as 14 archives with 175,187 Lean files (~17.37 million lines). He writes that Claude “far outpaced me near the finish line.” The PDF was not opened this sweep, the file counts are from a secondary source, and independent verification has not been reported; treat the whole claim as unverified. This is not the same claim as t945 (black-hole physics). Cross-reference t945, t781, t861, t657 and t843. Chaos only.",
-                "ja": ""
-              }
-            },
-            {
-              "source": "hn",
-              "url": "https://github.com/lsernau/grh-lean",
-              "title": "Much shorter version of GRH Lean verification from Anthropic",
-              "brief": {
-                "zh": "HN 264 分 119 评：第三方仓库 lsernau/grh-lean，标题称是 Anthropic 那份广义黎曼猜想（GRH）Lean 验证的大幅精简版。与 Anthropic 的关系、是否等价于原主张、以及精简后的证明是否仍能通过核验，本轮均未核实，以仓库和原文为准。本行 11-21 已记录 Alpöge 称论证可延伸到广义黎曼猜想、并放出约 1737 万行 Lean；这是同一条未核验主张的后续，不另建行。对照 t985。仅 Chaos。",
-                "en": "Hacker News 264 points / 119 comments: a third-party repository, lsernau/grh-lean, is titled as a much shorter version of Anthropic’s Lean verification of the Generalized Riemann Hypothesis. Whether it is affiliated with Anthropic, whether it is equivalent to the original claim, and whether the shortened formalization still checks, were not verified this turn and should be taken from the repository and the original writeup. This row already recorded Alpöge’s claim that the argument extends to GRH, with about 17.37 million lines of Lean; this is a follow-up on that same unverified claim, not a new row. Cross-reference t985. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "media",
-            "hn"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://alpo.ge/remark.pdf",
-            "https://github.com/lsernau/grh-lean"
-          ]
-        },
-        {
-          "id": "t1011",
-          "theme": "product-news",
-          "title": {
-            "zh": "Google 在 google-research 仓库放出 Cogentic 系列论文目录，涉及整数分解与离散对数等（原文未读，结论待核）；同轮「分解已在 P」的传闻未证实，不写成事实",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "HN 443 分 332 评：google-research 仓库出现 cogentic_research_papers 目录，标题称 Google 发布 Cogentic 系列论文，涉及整数分解、离散对数等。论文由谁写、如何产出、结论强度如何，本轮均未读原文，一律待核，以原文为准，不把目录标题写成既成结果。同轮另有 r/singularity 传闻帖（HN 462 分）称「实验室或已破解多项式时间分解」，属未证实传闻，本行只记录有这条说法，不写成事实。这与 t1006（OpenAI math 仓库的矩阵乘法指数主张）和 t781（ETH 证伪主张）不是同一命题。对照 t1006、t781。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "HN 443 分 332 评：google-research 仓库出现 cogentic_research_papers 目录，标题称 Google 发布 Cogentic 系列论文，涉及整数分解、离散对数等。论文由谁写、如何产出、结论强度如何，本轮均未读原文，一律待核，以原文为准，不把目录标题写成既成结果。同轮另有 r/singularity 传闻帖（HN 462 分）称「实验室或已破解多项式时间分解」，属未证实传闻，本行只记录有这条说法，不写成事实。这与 t1006（OpenAI math 仓库的矩阵乘法指数主张）和 t781（ETH 证伪主张）不是同一命题。对照 t1006、t781。仅 Chaos。",
-            "en": "Hacker News 443 points / 332 comments: a new cogentic_research_papers directory in the google-research repository is presented as Google releasing a Cogentic paper series on integer factorization, discrete logarithms, and more. Who wrote the papers, how they were produced, and how strong the conclusions are were not read this turn and remain unverified; the directory title is not recorded here as a result. In the same round, an r/singularity post (HN 462 points) claiming that a lab may have cracked polynomial-time factorization is an unconfirmed rumor and is logged only as a rumor, not as fact. This is not the same claim as t1006 (the matrix-multiplication exponent preprint) or t781 (the ETH-falsification claim). Cross-reference t1006 and t781. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "hn",
-              "url": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers",
-              "title": "Google releases Cogentic papers on integer factorization, discrete logs and more",
-              "brief": {
-                "zh": "HN 443 分 332 评：google-research 仓库出现 cogentic_research_papers 目录，标题称 Google 发布 Cogentic 系列论文，涉及整数分解、离散对数等。论文由谁写、如何产出、结论强度如何，本轮均未读原文，一律待核，以原文为准，不把目录标题写成既成结果。同轮另有 r/singularity 传闻帖（HN 462 分）称「实验室或已破解多项式时间分解」，属未证实传闻，本行只记录有这条说法，不写成事实。这与 t1006（OpenAI math 仓库的矩阵乘法指数主张）和 t781（ETH 证伪主张）不是同一命题。对照 t1006、t781。仅 Chaos。",
-                "en": "Hacker News 443 points / 332 comments: a new cogentic_research_papers directory in the google-research repository is presented as Google releasing a Cogentic paper series on integer factorization, discrete logarithms, and more. Who wrote the papers, how they were produced, and how strong the conclusions are were not read this turn and remain unverified; the directory title is not recorded here as a result. In the same round, an r/singularity post (HN 462 points) claiming that a lab may have cracked polynomial-time factorization is an unconfirmed rumor and is logged only as a rumor, not as fact. This is not the same claim as t1006 (the matrix-multiplication exponent preprint) or t781 (the ETH-falsification claim). Cross-reference t1006 and t781. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "hn"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
-          ]
-        },
-        {
-          "id": "t1016",
-          "theme": "agents-oss",
-          "title": {
-            "zh": "Paradigm 3：同等 token 预算下 agent 群约快 6 倍，但质量约低 7%，规模越大惩罚越大；单 agent 重开新上下文即可追平（正文未读完，数字自报）",
-            "en": "Paradigm 3",
-            "ja": "Paradigm 3"
-          },
-          "summary": {
-            "zh": "Paradigm 3 文章《Swarms do not yet raise the roof》（2026-11-24；经 11-25 TLDR AI 进入本线。本轮 curl 直读 TL;DR，正文细节与任务清单未读）。对比 2/4/8 个 agent 组成的团队与同等总 token 预算的单 agent，四个长程任务、三种组织方式，1,100+ 次运行、80+ 配置。作者称：swarm 带来约 6 倍速度，但质量约降 7%，且惩罚随规模增大（某任务上 16、32 人团队不优于 8 人）；在 8M token 下未饱和任务上无收益；在一个接近成功的任务上加到 32M 后，自组织 8 人团队胜过单 agent，但允许单 agent 以新上下文重启后又被追平或反超。文中一种设置用了 OpenAI Codex 未公开、对用户隐藏的 message board（代码注释暗示 OpenAI 用它训练 swarm）。数字均作者自报，正文未读完。对照 t780、t967。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "Paradigm 3 文章《Swarms do not yet raise the roof》（2026-11-24；经 11-25 TLDR AI 进入本线。本轮 curl 直读 TL;DR，正文细节与任务清单未读）。对比 2/4/8 个 agent 组成的团队与同等总 token 预算的单 agent，四个长程任务、三种组织方式，1,100+ 次运行、80+ 配置。作者称：swarm 带来约 6 倍速度，但质量约降 7%，且惩罚随规模增大（某任务上 16、32 人团队不优于 8 人）；在 8M token 下未饱和任务上无收益；在一个接近成功的任务上加到 32M 后，自组织 8 人团队胜过单 agent，但允许单 agent 以新上下文重启后又被追平或反超。文中一种设置用了 OpenAI Codex 未公开、对用户隐藏的 message board（代码注释暗示 OpenAI 用它训练 swarm）。数字均作者自报，正文未读完。对照 t780、t967。仅 Chaos。",
-            "en": "Paradigm 3’s post “Swarms do not yet raise the roof” (2026-11-24; first reached this pipeline via the 11-25 TLDR AI issue. The TL;DR was read via curl this turn; the body and the task list were not.) compares teams of 2, 4 or 8 agents with a single agent on the same total token budget, across four long-horizon tasks and three forms of organization, in 1,100+ runs and 80+ configurations. The authors report that swarms are about 6× faster but about 7% worse in quality, and that the quality penalty grows with scale (on one task, 16- and 32-person teams did no better than 8). At an 8M-token budget there was no gain on unsaturated tasks. On one near-success task, raising the budget to 32M let a self-organized team of 8 beat the single agent, but allowing the single agent to restart in a fresh context tied or reversed that result. One setup used a hidden OpenAI Codex message board that is not exposed to users (code comments suggest OpenAI uses it to train swarms). Figures are the authors’ own; the body was not finished. Cross-reference t780 and t967. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "media",
-              "url": "https://www.paradigm3.org/research/swarms",
-              "title": "Paradigm 3「Swarms do not yet raise the roof」：1,100+ 次运行、80+ 团队配置——同等 token 预算下 agent 群快 6× 但质量约低 7%，规模越大惩罚越大；单 agent 允许重开新上下文即可追平",
-              "brief": {
-                "zh": "Paradigm 3 文章《Swarms do not yet raise the roof》（2026-11-24；经 11-25 TLDR AI 进入本线。本轮 curl 直读 TL;DR，正文细节与任务清单未读）。对比 2/4/8 个 agent 组成的团队与同等总 token 预算的单 agent，四个长程任务、三种组织方式，1,100+ 次运行、80+ 配置。作者称：swarm 带来约 6 倍速度，但质量约降 7%，且惩罚随规模增大（某任务上 16、32 人团队不优于 8 人）；在 8M token 下未饱和任务上无收益；在一个接近成功的任务上加到 32M 后，自组织 8 人团队胜过单 agent，但允许单 agent 以新上下文重启后又被追平或反超。文中一种设置用了 OpenAI Codex 未公开、对用户隐藏的 message board（代码注释暗示 OpenAI 用它训练 swarm）。数字均作者自报，正文未读完。对照 t780、t967。仅 Chaos。",
-                "en": "Paradigm 3’s post “Swarms do not yet raise the roof” (2026-11-24; first reached this pipeline via the 11-25 TLDR AI issue. The TL;DR was read via curl this turn; the body and the task list were not.) compares teams of 2, 4 or 8 agents with a single agent on the same total token budget, across four long-horizon tasks and three forms of organization, in 1,100+ runs and 80+ configurations. The authors report that swarms are about 6× faster but about 7% worse in quality, and that the quality penalty grows with scale (on one task, 16- and 32-person teams did no better than 8). At an 8M-token budget there was no gain on unsaturated tasks. On one near-success task, raising the budget to 32M let a self-organized team of 8 beat the single agent, but allowing the single agent to restart in a fresh context tied or reversed that result. One setup used a hidden OpenAI Codex message board that is not exposed to users (code comments suggest OpenAI uses it to train swarms). Figures are the authors’ own; the body was not finished. Cross-reference t780 and t967. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "media"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://www.paradigm3.org/research/swarms"
-          ]
-        },
-        {
-          "id": "t1019",
-          "theme": "models",
-          "title": {
-            "zh": "Lance Martin 称约 1,000 个 Claude agent 在 Lean 里形式化费马大定理（AI Engineer 演讲转述，数字未核）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "AI Engineer 官方场次，Anthropic 的 Lance Martin 演讲（wrfbI5eyLAI；搜索页约 7,419 观看 / 约 5 小时）。公开转述（未独立核实）：一个由 1,000 个早期 Claude Fable 5.2 agent 组成的团队（1 个主导 + 999 个工人）用大约 28.7–30 小时在 Lean 里形式化费马大定理，起点是 60 条陈述加 47 条已证引理，只用 Git 分支/PR 和主导 agent 自己建的共享 PostgreSQL（转述中的表名包括 Announce、Assign、Notes、Subtasks、Landed），没有领域专用 harness，也没有人在解题过程中转向。转述还称 60 条里落地了 54 条，最难剩下的是 Langlands–Tunnell（约 2,418 个任务的分解树，大约 750 个工人），后半转向记忆，包括从 Sonnet 3.7 到 Fable 5 的宝可梦记忆对照，以及在记录上「做梦」以修复被污染的记忆并做 wiki（机制对照 t860）。上述数字本轮未复核。这与同批 HN 上的 GRH 精简仓库（已折进 t964）不是同一项形式化工作。观看数来自搜索页，本轮未解析观看页。对照 t964、t670、t860，不折进这些行。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "AI Engineer 官方场次，Anthropic 的 Lance Martin 演讲（wrfbI5eyLAI；搜索页约 7,419 观看 / 约 5 小时）。公开转述（未独立核实）：一个由 1,000 个早期 Claude Fable 5.2 agent 组成的团队（1 个主导 + 999 个工人）用大约 28.7–30 小时在 Lean 里形式化费马大定理，起点是 60 条陈述加 47 条已证引理，只用 Git 分支/PR 和主导 agent 自己建的共享 PostgreSQL（转述中的表名包括 Announce、Assign、Notes、Subtasks、Landed），没有领域专用 harness，也没有人在解题过程中转向。转述还称 60 条里落地了 54 条，最难剩下的是 Langlands–Tunnell（约 2,418 个任务的分解树，大约 750 个工人），后半转向记忆，包括从 Sonnet 3.7 到 Fable 5 的宝可梦记忆对照，以及在记录上「做梦」以修复被污染的记忆并做 wiki（机制对照 t860）。上述数字本轮未复核。这与同批 HN 上的 GRH 精简仓库（已折进 t964）不是同一项形式化工作。观看数来自搜索页，本轮未解析观看页。对照 t964、t670、t860，不折进这些行。仅 Chaos。",
-            "en": "Official AI Engineer talk by Lance Martin of Anthropic (wrfbI5eyLAI; search-results page about 7,419 views / ~5h). Public recaps (not independently verified): a team of 1,000 early Claude Fable 5.2 agents (1 lead + 999 workers) formalized Fermat’s Last Theorem in Lean in about 28.7–30 hours, starting from 60 statements plus 47 already-proven lemmas, using only Git branches/PRs and a shared PostgreSQL database that the lead agent itself created (tables described as Announce, Assign, Notes, Subtasks, Landed); no domain-specific harness and no human steering of the solution. Recaps also claim 54 of 60 statements landed, that the hardest remaining piece was Langlands–Tunnell (a ~2,418-task decomposition tree, around 750 workers), and later turn to memory — including a Pokémon memory contrast from Sonnet 3.7 to Fable 5 and “dreaming” over transcripts to fix poisoned memories and build a wiki (same mechanism as t860). Those figures were not re-checked this turn. This is not the same formalization as the same-batch GRH shorter-repo item, which is folded into t964. Views are from the search-results page; no watch-page parse this turn. Cross-reference t964, t670 and t860; not folded into those rows. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "youtube",
-              "url": "https://www.youtube.com/watch?v=wrfbI5eyLAI",
-              "title": "1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic",
-              "brief": {
-                "zh": "AI Engineer 官方场次，Anthropic 的 Lance Martin 演讲（wrfbI5eyLAI；搜索页约 7,419 观看 / 约 5 小时）。公开转述（未独立核实）：一个由 1,000 个早期 Claude Fable 5.2 agent 组成的团队（1 个主导 + 999 个工人）用大约 28.7–30 小时在 Lean 里形式化费马大定理，起点是 60 条陈述加 47 条已证引理，只用 Git 分支/PR 和主导 agent 自己建的共享 PostgreSQL（转述中的表名包括 Announce、Assign、Notes、Subtasks、Landed），没有领域专用 harness，也没有人在解题过程中转向。转述还称 60 条里落地了 54 条，最难剩下的是 Langlands–Tunnell（约 2,418 个任务的分解树，大约 750 个工人），后半转向记忆，包括从 Sonnet 3.7 到 Fable 5 的宝可梦记忆对照，以及在记录上「做梦」以修复被污染的记忆并做 wiki（机制对照 t860）。上述数字本轮未复核。这与同批 HN 上的 GRH 精简仓库（已折进 t964）不是同一项形式化工作。观看数来自搜索页，本轮未解析观看页。对照 t964、t670、t860，不折进这些行。仅 Chaos。",
-                "en": "Official AI Engineer talk by Lance Martin of Anthropic (wrfbI5eyLAI; search-results page about 7,419 views / ~5h). Public recaps (not independently verified): a team of 1,000 early Claude Fable 5.2 agents (1 lead + 999 workers) formalized Fermat’s Last Theorem in Lean in about 28.7–30 hours, starting from 60 statements plus 47 already-proven lemmas, using only Git branches/PRs and a shared PostgreSQL database that the lead agent itself created (tables described as Announce, Assign, Notes, Subtasks, Landed); no domain-specific harness and no human steering of the solution. Recaps also claim 54 of 60 statements landed, that the hardest remaining piece was Langlands–Tunnell (a ~2,418-task decomposition tree, around 750 workers), and later turn to memory — including a Pokémon memory contrast from Sonnet 3.7 to Fable 5 and “dreaming” over transcripts to fix poisoned memories and build a wiki (same mechanism as t860). Those figures were not re-checked this turn. This is not the same formalization as the same-batch GRH shorter-repo item, which is folded into t964. Views are from the search-results page; no watch-page parse this turn. Cross-reference t964, t670 and t860; not folded into those rows. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "youtube"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://www.youtube.com/watch?v=wrfbI5eyLAI"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-11-25T16:00:00+08:00",
-      "label": {
-        "zh": "11月25日 16:00",
-        "en": "Nov 25 16:00",
-        "ja": "11月25日 16:00"
-      },
-      "items": [
-        {
-          "id": "t1002",
-          "theme": "research",
-          "title": {
-            "zh": "NormAd-ETI 的三分分数把「规范是否适用」和「行为是否符合规范」绑在一起，只给国家名时适用性判断掉到接近随机",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.32614（Aarav Singh、Animesh Pathak、Christian Hoang、Navyansh Singh、Avantika Singh）：NormAd-ETI 用「可接受 / 不可接受 / 中立」三分分数衡量模型在文化语境收缩时的判断，但这一分数把「规范是否适用」与「行为是否符合规范」绑在同一个答案里。只给出国家名时，适用性判断掉到接近随机，符合性仍明显高于随机；总分跟着更稳的符合性走，把更弱的适用性藏了起来，且没有一种提示能把两者拆开。专用的强制选择探针能把前沿模型上的两项分开，但在小开源模型上，适用性判断仍跟着被藏起来的可接受标签走。加上书面理由可以减轻这种混淆，但不能消除。论文建议分开报告两项结果，并测量混淆差距（conflation gap）。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.32614（Aarav Singh、Animesh Pathak、Christian Hoang、Navyansh Singh、Avantika Singh）：NormAd-ETI 用「可接受 / 不可接受 / 中立」三分分数衡量模型在文化语境收缩时的判断，但这一分数把「规范是否适用」与「行为是否符合规范」绑在同一个答案里。只给出国家名时，适用性判断掉到接近随机，符合性仍明显高于随机；总分跟着更稳的符合性走，把更弱的适用性藏了起来，且没有一种提示能把两者拆开。专用的强制选择探针能把前沿模型上的两项分开，但在小开源模型上，适用性判断仍跟着被藏起来的可接受标签走。加上书面理由可以减轻这种混淆，但不能消除。论文建议分开报告两项结果，并测量混淆差距（conflation gap）。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.32614 (Aarav Singh, Animesh Pathak, Christian Hoang, Navyansh Singh, Avantika Singh) audits NormAd-ETI, which scores a model’s judgment of everyday actions as acceptable, unacceptable, or neither as the cultural context shrinks from a specific rule to a country name. That three-way score combines two decisions: whether a supplied norm applies, and whether the action conforms to it. When only a country is shown, applicability falls to near chance while conformity stays well above it, because the prompt withholds the rule a Neutral label depends on. The combined score follows the steadier conformity and hides the weaker applicability, and no single prompt recovers the two separately. Dedicated forced-choice probes separate them for frontier models but not for small open models, where applicability still tracks the hidden acceptability label. Adding a written rationale reduces that conflation without removing it. The authors recommend reporting the two results separately and measuring the conflation gap. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.32614",
-              "title": "When \"Neutral\" Means Irrelevant: A Construct-Validity Audit of NormAd-ETI",
-              "brief": {
-                "zh": "arXiv 2611.32614（Aarav Singh、Animesh Pathak、Christian Hoang、Navyansh Singh、Avantika Singh）：NormAd-ETI 用「可接受 / 不可接受 / 中立」三分分数衡量模型在文化语境收缩时的判断，但这一分数把「规范是否适用」与「行为是否符合规范」绑在同一个答案里。只给出国家名时，适用性判断掉到接近随机，符合性仍明显高于随机；总分跟着更稳的符合性走，把更弱的适用性藏了起来，且没有一种提示能把两者拆开。专用的强制选择探针能把前沿模型上的两项分开，但在小开源模型上，适用性判断仍跟着被藏起来的可接受标签走。加上书面理由可以减轻这种混淆，但不能消除。论文建议分开报告两项结果，并测量混淆差距（conflation gap）。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.32614 (Aarav Singh, Animesh Pathak, Christian Hoang, Navyansh Singh, Avantika Singh) audits NormAd-ETI, which scores a model’s judgment of everyday actions as acceptable, unacceptable, or neither as the cultural context shrinks from a specific rule to a country name. That three-way score combines two decisions: whether a supplied norm applies, and whether the action conforms to it. When only a country is shown, applicability falls to near chance while conformity stays well above it, because the prompt withholds the rule a Neutral label depends on. The combined score follows the steadier conformity and hides the weaker applicability, and no single prompt recovers the two separately. Dedicated forced-choice probes separate them for frontier models but not for small open models, where applicability still tracks the hidden acceptability label. Adding a written rationale reduces that conflation without removing it. The authors recommend reporting the two results separately and measuring the conflation gap. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.32614"
-          ]
-        },
-        {
-          "id": "t1003",
-          "theme": "research",
-          "title": {
-            "zh": "微调更新里对所有输入共享的分量就能保住大部分适应增益：每层一个常向量（shift adapter）可接近 LoRA 乃至全参数微调",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.32991（Fabian Gröger、Shuo Wen、Maria Brbić）：微调更新可分解为对所有输入共享的分量，与随输入变化的残差。在 18 个模型、17 项任务上，只保留共享分量即可保住平均 85% 的适应增益；每层一个与输入无关的常向量（shift adapter）就能匹配 LoRA 乃至全参数微调，参数少约两个数量级。作者称之为基础模型的「潜能—实现」原则（potentiality principle）：任务专长已在基座里，适应只是把它沿一个固定方向实现出来，并以此来解释 neural thickets。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.32991（Fabian Gröger、Shuo Wen、Maria Brbić）：微调更新可分解为对所有输入共享的分量，与随输入变化的残差。在 18 个模型、17 项任务上，只保留共享分量即可保住平均 85% 的适应增益；每层一个与输入无关的常向量（shift adapter）就能匹配 LoRA 乃至全参数微调，参数少约两个数量级。作者称之为基础模型的「潜能—实现」原则（potentiality principle）：任务专长已在基座里，适应只是把它沿一个固定方向实现出来，并以此来解释 neural thickets。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.32991 (Fabian Gröger, Shuo Wen, Maria Brbić) decomposes the update from adaptation into a component shared across all inputs and a residual that varies with the input. Across 18 models and 17 tasks, the shared component alone keeps 85% of the adaptation gain on average; a shift adapter that learns one input-independent constant vector per layer matches LoRA and even full fine-tuning, with about two orders of magnitude fewer parameters. The authors call this the potentiality principle of foundation models: task-specific expertise is already in the base model, and adaptation actualizes it along a fixed direction. They also use this to explain neural thickets. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.32991",
-              "title": "On Potentiality and Actuality Of Foundation Models",
-              "brief": {
-                "zh": "arXiv 2611.32991（Fabian Gröger、Shuo Wen、Maria Brbić）：微调更新可分解为对所有输入共享的分量，与随输入变化的残差。在 18 个模型、17 项任务上，只保留共享分量即可保住平均 85% 的适应增益；每层一个与输入无关的常向量（shift adapter）就能匹配 LoRA 乃至全参数微调，参数少约两个数量级。作者称之为基础模型的「潜能—实现」原则（potentiality principle）：任务专长已在基座里，适应只是把它沿一个固定方向实现出来，并以此来解释 neural thickets。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.32991 (Fabian Gröger, Shuo Wen, Maria Brbić) decomposes the update from adaptation into a component shared across all inputs and a residual that varies with the input. Across 18 models and 17 tasks, the shared component alone keeps 85% of the adaptation gain on average; a shift adapter that learns one input-independent constant vector per layer matches LoRA and even full fine-tuning, with about two orders of magnitude fewer parameters. The authors call this the potentiality principle of foundation models: task-specific expertise is already in the base model, and adaptation actualizes it along a fixed direction. They also use this to explain neural thickets. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.32991"
-          ]
-        },
-        {
-          "id": "t1004",
-          "theme": "research",
-          "title": {
-            "zh": "系统提示里自动填入的当天日期是评测里的隐藏变量：两个看似合理的日期就会让中位数 6.6% 的题目在对错之间翻转",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.31254（Noureldin Zahran、Mohammed E. Fouda、Khaled N. Khasawneh）：许多指令模型会在系统提示里自动填入当天日期，评测设置看似不变，实际每天的输入都不同。六模型、四基准上，两个看似合理的日期（2024–2026）会让中位数 6.6% 的题目在对错之间翻转；隔一天重跑，翻转的题目数量大约相当于改批次大小，尽管其余设置都没变。用受语法约束的 GCG 搜索任意年份，Llama-3.x 的持出准确率最多掉 36.5 分；换一个合理日期还会改写 LLM 裁判判定，并撤销 Llama-3.2-3B 上 15–32% 已复现的越狱成功。作者审计的 11 套评测栈无一固定该日期；把日期和其余设置钉死后，重跑可逐字节复现。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.31254（Noureldin Zahran、Mohammed E. Fouda、Khaled N. Khasawneh）：许多指令模型会在系统提示里自动填入当天日期，评测设置看似不变，实际每天的输入都不同。六模型、四基准上，两个看似合理的日期（2024–2026）会让中位数 6.6% 的题目在对错之间翻转；隔一天重跑，翻转的题目数量大约相当于改批次大小，尽管其余设置都没变。用受语法约束的 GCG 搜索任意年份，Llama-3.x 的持出准确率最多掉 36.5 分；换一个合理日期还会改写 LLM 裁判判定，并撤销 Llama-3.2-3B 上 15–32% 已复现的越狱成功。作者审计的 11 套评测栈无一固定该日期；把日期和其余设置钉死后，重跑可逐字节复现。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.31254 (Noureldin Zahran, Mohammed E. Fouda, Khaled N. Khasawneh) shows that many instruction-tuned models put a date, usually today’s, in the system prompt automatically, so an unchanged evaluation can send a different prompt each day. Across six models and four benchmarks, with prompts, decoding and configuration fixed, two plausible dates (2024–2026) switch a median 6.6% of test items between correct and incorrect; rerunning one day later flips about as many items as changing the batch size. A grammar-constrained GCG search over dates of any year costs Llama-3.x models up to 36.5 points of held-out accuracy. Switching to another plausible date also alters LLM-judge verdicts and undoes 15–32% of reproduced jailbreak successes on Llama-3.2-3B. None of the eleven evaluation stacks the authors audit pins the date. With the date and the rest of the setup fixed, reruns reproduce byte-for-byte. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.31254",
-              "title": "The Date You Didn't Set: The System-Prompt Date as a Hidden Variable in LLM Evaluation",
-              "brief": {
-                "zh": "arXiv 2611.31254（Noureldin Zahran、Mohammed E. Fouda、Khaled N. Khasawneh）：许多指令模型会在系统提示里自动填入当天日期，评测设置看似不变，实际每天的输入都不同。六模型、四基准上，两个看似合理的日期（2024–2026）会让中位数 6.6% 的题目在对错之间翻转；隔一天重跑，翻转的题目数量大约相当于改批次大小，尽管其余设置都没变。用受语法约束的 GCG 搜索任意年份，Llama-3.x 的持出准确率最多掉 36.5 分；换一个合理日期还会改写 LLM 裁判判定，并撤销 Llama-3.2-3B 上 15–32% 已复现的越狱成功。作者审计的 11 套评测栈无一固定该日期；把日期和其余设置钉死后，重跑可逐字节复现。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.31254 (Noureldin Zahran, Mohammed E. Fouda, Khaled N. Khasawneh) shows that many instruction-tuned models put a date, usually today’s, in the system prompt automatically, so an unchanged evaluation can send a different prompt each day. Across six models and four benchmarks, with prompts, decoding and configuration fixed, two plausible dates (2024–2026) switch a median 6.6% of test items between correct and incorrect; rerunning one day later flips about as many items as changing the batch size. A grammar-constrained GCG search over dates of any year costs Llama-3.x models up to 36.5 points of held-out accuracy. Switching to another plausible date also alters LLM-judge verdicts and undoes 15–32% of reproduced jailbreak successes on Llama-3.2-3B. None of the eleven evaluation stacks the authors audit pins the date. With the date and the rest of the setup fixed, reruns reproduce byte-for-byte. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.31254"
-          ]
-        },
-        {
-          "id": "t1005",
-          "theme": "research",
-          "title": {
-            "zh": "即使重要性分数是删掉该位置对下一词的精确影响，按单个位置做 Top-K 仍选不出最佳组合",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "arXiv 2611.32324（Irmaan Mirzanejad）：长上下文模型常按单个位置的重要性做 Top-K 保留，但注意力会在入选集合上重新归一化，单独最重要的位置并不构成最佳组合。即使重要性分数是「删掉该位置对下一词预测的精确影响」，独立排序仍不够：一个四位置构造里，按排序取对的 KL 散度是最优对的 133.2 倍，且这一倍数可以任意大。在冻结的 SmolLM2、Gemma、Qwen 上，精确单点 Top-4 分别在 55/60、49/60、60/60 的情形中，仍能在 24 个候选位置的穷举池里找到至少 10% 的相对改进。作者还给出同预算的一次交换审计 SwapCert，以及把支持集保真度与下一词稳定性联系起来的 KL 间隔证书。数字均论文自报，未复现。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.32324（Irmaan Mirzanejad）：长上下文模型常按单个位置的重要性做 Top-K 保留，但注意力会在入选集合上重新归一化，单独最重要的位置并不构成最佳组合。即使重要性分数是「删掉该位置对下一词预测的精确影响」，独立排序仍不够：一个四位置构造里，按排序取对的 KL 散度是最优对的 133.2 倍，且这一倍数可以任意大。在冻结的 SmolLM2、Gemma、Qwen 上，精确单点 Top-4 分别在 55/60、49/60、60/60 的情形中，仍能在 24 个候选位置的穷举池里找到至少 10% 的相对改进。作者还给出同预算的一次交换审计 SwapCert，以及把支持集保真度与下一词稳定性联系起来的 KL 间隔证书。数字均论文自报，未复现。仅 Chaos。",
-            "en": "arXiv 2611.32324 (Irmaan Mirzanejad) asks whether independently ranking past token positions is enough for Top-K sparse attention, even when each importance score is the exact change in next-token predictions caused by deleting that position alone. It is not, because attention weights are renormalized over the chosen set. A four-position construction makes the ranked pair incur 133.2 times the KL divergence of the optimal pair, and a parametric family shows that this multiplicative gap is unbounded. In exhaustive frozen-model audits of SmolLM2, Gemma and Qwen, exact-singleton Top-4 still leaves at least 10% relative improvement inside a fully enumerated 24-position pool in 55/60, 49/60 and 60/60 cases. The author also presents SwapCert, a same-budget one-swap audit, and a KL-margin certificate that relates support fidelity to next-token stability. Figures are the paper’s own, not reproduced. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.32324",
-              "title": "When Exact Token Importance Is Not Enough: Limits of Top-K Selection in LLM Attention",
-              "brief": {
-                "zh": "arXiv 2611.32324（Irmaan Mirzanejad）：长上下文模型常按单个位置的重要性做 Top-K 保留，但注意力会在入选集合上重新归一化，单独最重要的位置并不构成最佳组合。即使重要性分数是「删掉该位置对下一词预测的精确影响」，独立排序仍不够：一个四位置构造里，按排序取对的 KL 散度是最优对的 133.2 倍，且这一倍数可以任意大。在冻结的 SmolLM2、Gemma、Qwen 上，精确单点 Top-4 分别在 55/60、49/60、60/60 的情形中，仍能在 24 个候选位置的穷举池里找到至少 10% 的相对改进。作者还给出同预算的一次交换审计 SwapCert，以及把支持集保真度与下一词稳定性联系起来的 KL 间隔证书。数字均论文自报，未复现。仅 Chaos。",
-                "en": "arXiv 2611.32324 (Irmaan Mirzanejad) asks whether independently ranking past token positions is enough for Top-K sparse attention, even when each importance score is the exact change in next-token predictions caused by deleting that position alone. It is not, because attention weights are renormalized over the chosen set. A four-position construction makes the ranked pair incur 133.2 times the KL divergence of the optimal pair, and a parametric family shows that this multiplicative gap is unbounded. In exhaustive frozen-model audits of SmolLM2, Gemma and Qwen, exact-singleton Top-4 still leaves at least 10% relative improvement inside a fully enumerated 24-position pool in 55/60, 49/60 and 60/60 cases. The author also presents SwapCert, a same-budget one-swap audit, and a KL-margin certificate that relates support fidelity to next-token stability. Figures are the paper’s own, not reproduced. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.32324"
-          ]
-        },
-        {
-          "id": "t1006",
-          "theme": "other",
-          "title": {
-            "zh": "OpenAI math 仓库预印本主张矩阵乘法指数为 9/4，即 Θ(n^2.25)（单方主张，尚未经同行评审，待核）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "HN 510 分 251 评：OpenAI GitHub 组织下 math 仓库的预印本 PDF，标题称矩阵乘法指数为 9/4，即 Θ(n^2.25)。结论尚未经同行评审，属单方主张，本轮未读全文、未核实证明，不写成既成事实。AI 在其中起了什么作用需读原文确认，不从标题推断。这与 t781（同一仓库此前主张证伪指数时间假设）和 t985（Anthropic formal-math 的 VP≠VNP 目录）不是同一命题，只是同一条未核验的 AI for science / 数学主张线索。对照 t781、t985。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "HN 510 分 251 评：OpenAI GitHub 组织下 math 仓库的预印本 PDF，标题称矩阵乘法指数为 9/4，即 Θ(n^2.25)。结论尚未经同行评审，属单方主张，本轮未读全文、未核实证明，不写成既成事实。AI 在其中起了什么作用需读原文确认，不从标题推断。这与 t781（同一仓库此前主张证伪指数时间假设）和 t985（Anthropic formal-math 的 VP≠VNP 目录）不是同一命题，只是同一条未核验的 AI for science / 数学主张线索。对照 t781、t985。仅 Chaos。",
-            "en": "Hacker News 510 points / 251 comments: a preprint PDF in OpenAI’s math GitHub repository is titled as if the matrix-multiplication exponent were 9/4, that is Θ(n^2.25). The claim has not been peer-reviewed, was not read in full or verified this turn, and is not recorded here as fact. What role, if any, AI played should be taken from the paper itself and not inferred from the title. This is not the same claim as t781 (an earlier ETH-falsification preprint in the same repository) or t985 (the VP ≠ VNP directory in Anthropic formal-math); they are contemporaneous, unverified mathematical claims. Cross-reference t781 and t985. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "hn",
-              "url": "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf",
-              "title": "Matrix Multiplication is Θ(n^2.25) [pdf]",
-              "brief": {
-                "zh": "HN 510 分 251 评：OpenAI GitHub 组织下 math 仓库的预印本 PDF，标题称矩阵乘法指数为 9/4，即 Θ(n^2.25)。结论尚未经同行评审，属单方主张，本轮未读全文、未核实证明，不写成既成事实。AI 在其中起了什么作用需读原文确认，不从标题推断。这与 t781（同一仓库此前主张证伪指数时间假设）和 t985（Anthropic formal-math 的 VP≠VNP 目录）不是同一命题，只是同一条未核验的 AI for science / 数学主张线索。对照 t781、t985。仅 Chaos。",
-                "en": "Hacker News 510 points / 251 comments: a preprint PDF in OpenAI’s math GitHub repository is titled as if the matrix-multiplication exponent were 9/4, that is Θ(n^2.25). The claim has not been peer-reviewed, was not read in full or verified this turn, and is not recorded here as fact. What role, if any, AI played should be taken from the paper itself and not inferred from the title. This is not the same claim as t781 (an earlier ETH-falsification preprint in the same repository) or t985 (the VP ≠ VNP directory in Anthropic formal-math); they are contemporaneous, unverified mathematical claims. Cross-reference t781 and t985. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "hn"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf"
-          ]
-        },
-        {
-          "id": "t1009",
-          "theme": "research",
-          "title": {
-            "zh": "SELFWRITE：模型在持久 Python 会话里检查自身权重与激活，写程序构造低秩权重编辑并自我合并（无梯度；官方数字自报）",
-            "en": "SELFWRITE",
-            "ja": "SELFWRITE"
-          },
-          "summary": {
-            "zh": "arXiv 2611.29513（Linghua Zhang、Yunhe Li；经 11-24 TLDR AI 进入本线。本轮读了摘要页，正文未读）。SELFWRITE 把递归自我改进的「改写者」从梯度下降换成模型本身：每代模型研读自己在新训练题上的推理，在持久 Python 会话中检查自身权重与激活，用白盒原语（奇异方向、对错答案间激活对比、秩一投影、张量运算）写出构造低秩权重编辑的程序，不给训练或梯度工具。每个候选在隐藏 gate 集上对当前模型只评一次，严格提升的最优编辑被并入权重，再由新模型写下一代。论文自报：Qwen3.8-27B + DAPO-Math，五代后 gate 准确率 73.95→76.45%，循环从未见过的留出集 avg@4 76.30→77.75%、pass@4 82.60→84.80%，全程零梯度步。数字均论文自报，未复现。这与 t960（另一篇 27B 无梯度自改权重论文，2611.21885）不是同一工作。对照 t960、t824。仅 Chaos。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "arXiv 2611.29513（Linghua Zhang、Yunhe Li；经 11-24 TLDR AI 进入本线。本轮读了摘要页，正文未读）。SELFWRITE 把递归自我改进的「改写者」从梯度下降换成模型本身：每代模型研读自己在新训练题上的推理，在持久 Python 会话中检查自身权重与激活，用白盒原语（奇异方向、对错答案间激活对比、秩一投影、张量运算）写出构造低秩权重编辑的程序，不给训练或梯度工具。每个候选在隐藏 gate 集上对当前模型只评一次，严格提升的最优编辑被并入权重，再由新模型写下一代。论文自报：Qwen3.8-27B + DAPO-Math，五代后 gate 准确率 73.95→76.45%，循环从未见过的留出集 avg@4 76.30→77.75%、pass@4 82.60→84.80%，全程零梯度步。数字均论文自报，未复现。这与 t960（另一篇 27B 无梯度自改权重论文，2611.21885）不是同一工作。对照 t960、t824。仅 Chaos。",
-            "en": "arXiv 2611.29513 (Linghua Zhang, Yunhe Li; first reached this pipeline via the 11-24 TLDR AI issue. The abstract page was read this turn; the body was not.) introduces SELFWRITE, which replaces gradient descent as the “rewriter” in recursive self-improvement with the model itself. Each generation studies its own reasoning on new training questions, inspects its weights and activations in a persistent Python session, and writes a program that constructs a low-rank weight edit from white-box primitives (singular directions, activation contrasts between right and wrong answers, rank-one projections, tensor ops), with no training or gradient tools. Each candidate is scored once on a hidden gate set against the current model; the best strictly improving edit is merged, and the new model writes the next generation. The paper reports that on Qwen3.8-27B with DAPO-Math, after five generations, gate accuracy rose from 73.95% to 76.45%, and on a held-out set never seen in the loop, avg@4 went from 76.30% to 77.75% and pass@4 from 82.60% to 84.80%, with zero gradient steps. Figures are the paper’s own, not reproduced. This is not the same work as t960 (a different 27B no-gradient self-weight-edit paper, 2611.21885). Cross-reference t960 and t824. Chaos only.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "media",
-              "url": "https://arxiv.org/abs/2611.29513",
-              "title": "SELFWRITE（arXiv 2611.29513）：模型在持久 Python 会话里检查自身权重与激活，写程序构造低秩权重编辑并自我合并——无梯度，五代后 Qwen3.8-27B 数学留出集 76.30→77.75%",
-              "brief": {
-                "zh": "arXiv 2611.29513（Linghua Zhang、Yunhe Li；经 11-24 TLDR AI 进入本线。本轮读了摘要页，正文未读）。SELFWRITE 把递归自我改进的「改写者」从梯度下降换成模型本身：每代模型研读自己在新训练题上的推理，在持久 Python 会话中检查自身权重与激活，用白盒原语（奇异方向、对错答案间激活对比、秩一投影、张量运算）写出构造低秩权重编辑的程序，不给训练或梯度工具。每个候选在隐藏 gate 集上对当前模型只评一次，严格提升的最优编辑被并入权重，再由新模型写下一代。论文自报：Qwen3.8-27B + DAPO-Math，五代后 gate 准确率 73.95→76.45%，循环从未见过的留出集 avg@4 76.30→77.75%、pass@4 82.60→84.80%，全程零梯度步。数字均论文自报，未复现。这与 t960（另一篇 27B 无梯度自改权重论文，2611.21885）不是同一工作。对照 t960、t824。仅 Chaos。",
-                "en": "arXiv 2611.29513 (Linghua Zhang, Yunhe Li; first reached this pipeline via the 11-24 TLDR AI issue. The abstract page was read this turn; the body was not.) introduces SELFWRITE, which replaces gradient descent as the “rewriter” in recursive self-improvement with the model itself. Each generation studies its own reasoning on new training questions, inspects its weights and activations in a persistent Python session, and writes a program that constructs a low-rank weight edit from white-box primitives (singular directions, activation contrasts between right and wrong answers, rank-one projections, tensor ops), with no training or gradient tools. Each candidate is scored once on a hidden gate set against the current model; the best strictly improving edit is merged, and the new model writes the next generation. The paper reports that on Qwen3.8-27B with DAPO-Math, after five generations, gate accuracy rose from 73.95% to 76.45%, and on a held-out set never seen in the loop, avg@4 went from 76.30% to 77.75% and pass@4 from 82.60% to 84.80%, with zero gradient steps. Figures are the paper’s own, not reproduced. This is not the same work as t960 (a different 27B no-gradient self-weight-edit paper, 2611.21885). Cross-reference t960 and t824. Chaos only.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "media"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.29513"
           ]
         }
       ]
