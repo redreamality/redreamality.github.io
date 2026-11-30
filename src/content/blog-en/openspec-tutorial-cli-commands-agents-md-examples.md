@@ -15,6 +15,8 @@ On November 13, 2026, the [npm registry](https://registry.npmjs.org/@fission-ai/
 
 The November 23, 2026 report, [OpenSpec 2.1 hands-on: /opsx commands are gone, skills move to .agents and global, and how to upgrade a 1.x project](/blog/openspec-2-1-hands-on-upgrade/), tests 2.1.1 and documents the removal of `/opsx` and the upgrade steps. On November 26, 2026, the [npm registry](https://registry.npmjs.org/@fission-ai/openspec/latest) lists 2.2.0 as `latest`, requiring Node.js ≥22.20.0 for the npm package. The report's migration tests cover 2.1.1.
 
+The November 30, 2026 [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/) records the `/openspec` router skill added in 2.2.0.
+
 For Windows PowerShell, the official standalone installer is:
 
 ```powershell
@@ -95,6 +97,8 @@ These are terminal commands for 1.15.0. Run them in the intended project; replac
 `/opsx:propose` and `/opsx:apply` belong in an assistant chat, not PowerShell or Bash. Invocation spelling depends on the integration; Codex uses skills such as `$openspec-propose`. Use the files generated for your tool rather than assuming every host accepts the same slash command. See the [1.15.0 CLI reference](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md).
 
 From 2.0 on, these entry points became skills such as `/openspec-propose`. See [OpenSpec 2.1 hands-on](/blog/openspec-2-1-hands-on-upgrade/).
+
+From 2.2 on, you can also just type `/openspec` and let it route to the matching skill. See [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/).
 
 For shared specifications across code repositories, use the [Stores and multi-repo workflow](/blog/openspec-1-5-stores-beta-update-guide/#multi-repo-practice). Stores ship in 1.15.0 but remain Beta. The npm `beta` tag is a separate distribution tag, not a requirement for using Stores.
 

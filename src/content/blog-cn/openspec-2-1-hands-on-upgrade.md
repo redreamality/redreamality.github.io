@@ -29,6 +29,8 @@ series: openspec
 
 这是 OpenSpec 专题系列的第一期。没用过 OpenSpec 的话，先看 [OpenSpec 教程：CLI 安装、命令、AGENTS.md 与示例](/cn/blog/openspec-tutorial-cli-commands-agents-md-examples/)；多仓库共享规范看 [OpenSpec Stores 多仓库实战](/cn/blog/openspec-1-5-stores-beta-update-guide/)；想知道它和 BMAD、Spec Kit 有什么区别，看 [规格驱动开发框架对比](/cn/blog/-sddbmad-vs-spec-kit-vs-openspec-vs-promptx/)。这几篇写于 1.15.0，安装和斜杠命令部分以本文为准。
 
+2.2.0（11 月 24 日）新增 `/openspec` 路由 skill，升级只加文件，见 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。
+
 ## 六个版本里，要动手的只有三个
 
 本站上一篇写到 1.15.0（10 月 24 日）。之后三周多，npm 上依次出了 1.16.0、1.16.1、1.17.0、2.0.0、2.1.0、2.1.1。大部分是修复，真正需要你做点什么的是三处：1.16.0 把 npm 安装的 Node 下限提到 22，2.0.0 改了 skill 的存放方式，2.1.0 又加了全局安装并改了 `init` 的默认值。

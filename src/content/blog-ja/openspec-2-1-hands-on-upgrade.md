@@ -30,6 +30,8 @@ series: openspec
 
 本記事は OpenSpec シリーズの第 1 回だ。OpenSpec が初めてなら [OpenSpec チュートリアル：CLI の導入、コマンド、AGENTS.md、実践例](/ja/blog/openspec-tutorial-cli-commands-agents-md-examples/) から。複数リポジトリで仕様を共有するなら [OpenSpec Stores のマルチリポジトリ実践](/ja/blog/openspec-1-5-stores-beta-update-guide/)、BMAD や Spec Kit との違いは [仕様駆動開発フレームワークの比較](/ja/blog/-sddbmad-vs-spec-kit-vs-openspec-vs-promptx/) を参照してほしい。これらは 1.15.0 時点の内容なので、導入方法とスラッシュコマンドについては本記事を優先してほしい。
 
+2.2.0（11 月 24 日）で `/openspec` ルーター skill が追加された。アップグレードで増えるのはファイルだけだ。詳しくは[OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/)を参照。
+
 ## 6 つのリリースのうち、対応が要るのは 3 つ
 
 前回の確認は 1.15.0（10 月 24 日）だった。それから 3 週間あまりで、npm には 1.16.0、1.16.1、1.17.0、2.0.0、2.1.0、2.1.1 が並んだ。大半は修正で、利用者が何かする必要があるのは 3 つ。1.16.0 で npm 版の Node 下限が 22 に上がったこと、2.0.0 で skill の置き場所が変わったこと、2.1.0 でグローバル導入が加わり `init` の既定が変わったことだ。

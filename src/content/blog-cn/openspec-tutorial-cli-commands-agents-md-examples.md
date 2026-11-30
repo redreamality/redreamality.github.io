@@ -17,6 +17,8 @@ translatedFrom: 'openspec-tutorial-cli-commands-agents-md-examples'
 
 2026 年 11 月 23 日发布的[OpenSpec 2.1 实测：/opsx 命令取消，skill 改放 .agents 和全局，1.x 项目怎么升级](/cn/blog/openspec-2-1-hands-on-upgrade/)实测了 2.1.1，并说明 `/opsx` 的取消和升级步骤。2026 年 11 月 26 日，[npm registry](https://registry.npmjs.org/@fission-ai/openspec/latest) 的 `latest` 是 2.2.0，其 npm 包需要 Node.js ≥22.20.0；该文的迁移实测仍对应 2.1.1。
 
+2026 年 11 月 30 日的 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/) 记录了 2.2.0 新增的 `/openspec` 路由 skill。
+
 Windows PowerShell 使用官方独立程序安装脚本：
 
 ```powershell
@@ -97,6 +99,8 @@ which -a openspec
 `/opsx:propose`、`/opsx:apply` 应输入助手聊天框，不是 PowerShell 或 Bash。调用形式因集成而异，例如 Codex 使用 `$openspec-propose` 这样的技能名；以实际生成的文件为准，不要假设所有工具使用同一套斜杠命令。完整选项见[1.15.0 CLI 参考](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md)。
 
 从 2.0 起，这些入口改成了 `/openspec-propose` 等 skill，详见[OpenSpec 2.1 实测](/cn/blog/openspec-2-1-hands-on-upgrade/)。
+
+2.2 起也可以只打 `/openspec`，由它分派到对应 skill，详见[OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。
 
 多个代码仓库共享规范时，接着看[Stores 双仓库流程](/cn/blog/openspec-1-5-stores-beta-update-guide/#multi-repo-practice)。1.15.0 发布包包含 Stores，但功能仍标为 Beta；npm 的 `beta` 标签是另一条分发渠道，使用 Stores 不需要安装它。
 

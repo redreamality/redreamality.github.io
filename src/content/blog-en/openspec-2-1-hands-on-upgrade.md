@@ -30,6 +30,8 @@ series: openspec
 
 This is the first post in our OpenSpec series. If you're new to the tool, start with the [OpenSpec tutorial: CLI install, commands, AGENTS.md and examples](/blog/openspec-tutorial-cli-commands-agents-md-examples/). For shared specs across repos, see the [OpenSpec Stores multi-repo guide](/blog/openspec-1-5-stores-beta-update-guide/), and for how OpenSpec compares with BMAD and Spec Kit, see the [spec-driven development framework comparison](/blog/-sddbmad-vs-spec-kit-vs-openspec-vs-promptx/). Those were checked against 1.15.0; for installation and slash commands, this post supersedes them.
 
+2.2.0 (November 24) added an `/openspec` router skill. The upgrade only adds files. See [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/).
+
 ## Six releases, three that need action
 
 Our last check was 1.15.0 (October 24). In the three and a half weeks since, npm got 1.16.0, 1.16.1, 1.17.0, 2.0.0, 2.1.0 and 2.1.1. Most of that is fixes. Three releases ask something of you: 1.16.0 raised the Node floor for npm installs to 22, 2.0.0 changed where skills live, and 2.1.0 added global installs and changed what `init` does by default.

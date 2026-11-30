@@ -17,6 +17,8 @@ translatedFrom: 'openspec-tutorial-cli-commands-agents-md-examples'
 
 2026 年 11 月 23 日公開の[OpenSpec 2.1 実地検証：/opsx コマンドは廃止、skill は .agents とグローバルへ。1.x プロジェクトの移行手順](/ja/blog/openspec-2-1-hands-on-upgrade/)は 2.1.1 を検証し、`/opsx` の廃止と移行手順を説明しています。2026 年 11 月 26 日の [npm registry](https://registry.npmjs.org/@fission-ai/openspec/latest) の `latest` は 2.2.0 で、npm パッケージには Node.js ≥22.20.0 が必要です。同記事の移行検証は 2.1.1 が対象です。
 
+2026 年 11 月 30 日の[OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/)は、2.2.0 で新たに加わった `/openspec` ルーター skill を記録している。
+
 Windows PowerShell では公式の単体版インストーラーを使います。
 
 ```powershell
@@ -97,6 +99,8 @@ pnpm 版の削除は `pnpm remove -g @fission-ai/openspec` です。単体版で
 `/opsx:propose` と `/opsx:apply` は助手のチャットに入力します。PowerShell や Bash のコマンドではありません。呼び出し方は連携ごとに異なり、Codex は `$openspec-propose` などのスキル名を使います。生成されたファイルを確認し、全ツールが同じ表記を受け付けると考えないでください。詳細は[1.15.0 CLI リファレンス](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md)を参照してください。
 
 2.0 以降、これらの入口は `/openspec-propose` などの skill に変わった。詳しくは[OpenSpec 2.1 実地検証](/ja/blog/openspec-2-1-hands-on-upgrade/)を参照。
+
+2.2 以降は `/openspec` とだけ打ってもよく、対応する skill へ振り分ける。詳しくは[OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/)を参照。
 
 複数のコードリポジトリで仕様を共有する場合は、[Stores の二つのリポジトリを使う例](/ja/blog/openspec-1-5-stores-beta-update-guide/#multi-repo-practice)へ進みます。Stores は 1.15.0 に含まれますが、機能は Beta 扱いです。npm の `beta` タグは別の配布タグであり、Stores を使うために必要な版ではありません。
 
