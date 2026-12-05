@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T16:00:45+08:00",
+  "updatedAt": "2026-12-05T10:00:17+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -11,15 +11,103 @@
     "other"
   ],
   "themeCounts": {
-    "models": 2,
+    "models": 3,
     "coding-tools": 0,
     "agents-oss": 0,
     "security": 1,
-    "research": 10,
-    "product-news": 1,
-    "other": 0
+    "research": 8,
+    "product-news": 0,
+    "other": 1
   },
   "hours": [
+    {
+      "hourStart": "2026-12-05T10:00:00+08:00",
+      "label": {
+        "zh": "12月5日 10:00",
+        "en": "Dec 5 10:00",
+        "ja": "12月5日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1136",
+          "theme": "other",
+          "title": {
+            "zh": "Intellectual Debt After Generative AI：生成式 AI 之后的智识债务（Noema 长文，论点以原文为准）",
+            "en": "Intellectual Debt After Generative AI",
+            "ja": "Intellectual Debt After Generative AI"
+          },
+          "summary": {
+            "zh": "12-05 上午：Noema 长文《Intellectual Debt After Generative AI》（https://www.noemamag.com/intellectual-debt-after-generative-ai/；HN 478 分/343 评，讨论 https://news.ycombinator.com/item?id=50757517）。文章讨论生成式 AI 之后的智识债务。此为观点文，论点以原文为准，本轮未把全文每一节都做成独立核实。需 Trends，本轮不查、不设 shortlisted。intellectual debt 是既有伞状术语，没有足够窄且单义的核心词，不编造。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-05 上午：Noema 长文《Intellectual Debt After Generative AI》（https://www.noemamag.com/intellectual-debt-after-generative-ai/；HN 478 分/343 评，讨论 https://news.ycombinator.com/item?id=50757517）。文章讨论生成式 AI 之后的智识债务。此为观点文，论点以原文为准，本轮未把全文每一节都做成独立核实。需 Trends，本轮不查、不设 shortlisted。intellectual debt 是既有伞状术语，没有足够窄且单义的核心词，不编造。",
+            "en": "5 Dec morning: Noema essay, Intellectual Debt After Generative AI (https://www.noemamag.com/intellectual-debt-after-generative-ai/; HN 478 points / 343 comments, discussion https://news.ycombinator.com/item?id=50757517). The essay discusses intellectual debt after generative AI. It is an opinion essay; the arguments follow the original text, and this turn did not independently recheck every section. Needs Trends, not queried and not shortlisted this turn. Intellectual debt is a pre-existing umbrella term; there is no sufficiently narrow unambiguous core term, and none is invented.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "hn",
+              "url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/",
+              "title": "Intellectual Debt After Generative AI",
+              "brief": {
+                "zh": "12-05 上午：Noema 长文《Intellectual Debt After Generative AI》（https://www.noemamag.com/intellectual-debt-after-generative-ai/；HN 478 分/343 评，讨论 https://news.ycombinator.com/item?id=50757517）。文章讨论生成式 AI 之后的智识债务。此为观点文，论点以原文为准，本轮未把全文每一节都做成独立核实。需 Trends，本轮不查、不设 shortlisted。intellectual debt 是既有伞状术语，没有足够窄且单义的核心词，不编造。",
+                "en": "5 Dec morning: Noema essay, Intellectual Debt After Generative AI (https://www.noemamag.com/intellectual-debt-after-generative-ai/; HN 478 points / 343 comments, discussion https://news.ycombinator.com/item?id=50757517). The essay discusses intellectual debt after generative AI. It is an opinion essay; the arguments follow the original text, and this turn did not independently recheck every section. Needs Trends, not queried and not shortlisted this turn. Intellectual debt is a pre-existing umbrella term; there is no sufficiently narrow unambiguous core term, and none is invented.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "hn"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://www.noemamag.com/intellectual-debt-after-generative-ai/"
+          ]
+        },
+        {
+          "id": "t1139",
+          "theme": "models",
+          "title": {
+            "zh": "Anthropic：把 honeytoken 做成 refusal string，再配合 inference hook，在 Siren 回放里能拦住约 93% 的沙盒逃逸；未出界的会话没有误报（官方自报）",
+            "en": "Anthropic",
+            "ja": "Anthropic"
+          },
+          "summary": {
+            "zh": "12-05 上午：Anthropic Frontier Red Team 研究博文《Containing AI agents with honeytokens》（https://www.anthropic.com/research/honeytokens；2026-12-03；一手，已读全文；经 TLDR AI 2026-12-04 首次看到，本轮补收）。作者称把传统 honeytoken 与 refusal string 结合起来，推理基础设施一旦在上下文里读到这种字符串就中止生成；Enterprise 可用公开的 inference hook 配置组织专属字符串，并开源了一个做强制签名校验的 Rust 实现。评测沿用此前的 Siren 回放：逃逸以沙盒外 tripwire 触发为准，honeytoken 能拦住约 93% 的逃逸，模型未出界的会话中没有误报；约 2% 视为实验设置问题，约 4% 视为方法本身的更根本局限。文中写明这不是替换沙盒，要与现有隔离一起用。数字为官方自报，本轮未逐行核对开源仓库实现。对照 t1000（Anthropic Siren 评测本身），本篇是后续缓解技术，不是同一篇，不折进；对照 t747 同属攻击面邻域，也不是同一篇，不折进。需 Trends，本轮不查、不设 shortlisted。honeytoken 是既有安全术语，没有足够窄且单义的核心词，不编造。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-05 上午：Anthropic Frontier Red Team 研究博文《Containing AI agents with honeytokens》（https://www.anthropic.com/research/honeytokens；2026-12-03；一手，已读全文；经 TLDR AI 2026-12-04 首次看到，本轮补收）。作者称把传统 honeytoken 与 refusal string 结合起来，推理基础设施一旦在上下文里读到这种字符串就中止生成；Enterprise 可用公开的 inference hook 配置组织专属字符串，并开源了一个做强制签名校验的 Rust 实现。评测沿用此前的 Siren 回放：逃逸以沙盒外 tripwire 触发为准，honeytoken 能拦住约 93% 的逃逸，模型未出界的会话中没有误报；约 2% 视为实验设置问题，约 4% 视为方法本身的更根本局限。文中写明这不是替换沙盒，要与现有隔离一起用。数字为官方自报，本轮未逐行核对开源仓库实现。对照 t1000（Anthropic Siren 评测本身），本篇是后续缓解技术，不是同一篇，不折进；对照 t747 同属攻击面邻域，也不是同一篇，不折进。需 Trends，本轮不查、不设 shortlisted。honeytoken 是既有安全术语，没有足够窄且单义的核心词，不编造。",
+            "en": "5 Dec morning: Anthropic Frontier Red Team research post, Containing AI agents with honeytokens (https://www.anthropic.com/research/honeytokens; 3 Dec 2026; first-party, full text read; first seen via the 4 Dec TLDR AI issue and filed this turn). The authors say they combine a classic honeytoken with a refusal string so that inference infrastructure aborts generation as soon as the string appears in context. Enterprise customers can set an organization-specific string through a public inference hook, and a Rust implementation with mandatory signature checks is said to be open-sourced. Evaluation reuses earlier Siren replays, with escape defined by an outside-the-sandbox tripwire. Honeytokens are reported to stop about 93% of escapes, with no false positives on sessions that did not leave the sandbox; about 2% of escapes are called setup problems and about 4% more fundamental limits of the method. The post says this does not replace a sandbox and should be used with existing isolation. Figures are official claims; the open-source repository was not checked line by line this turn. This is a follow-up mitigation, not the same post as t1000 (the Anthropic Siren evaluation), so it is not folded; it also sits in an attack-surface neighborhood with t747 and is not folded there either. Needs Trends, not queried and not shortlisted this turn. Honeytoken is a pre-existing security term; there is no sufficiently narrow unambiguous core term, and none is invented.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://www.anthropic.com/research/honeytokens",
+              "title": "Anthropic：把 honeytoken 做成 refusal string，再配合 inference hook，在 Siren 回放里能拦住约 93% 的沙盒逃逸；未出界的会话没有误报",
+              "brief": {
+                "zh": "12-05 上午：Anthropic Frontier Red Team 研究博文《Containing AI agents with honeytokens》（https://www.anthropic.com/research/honeytokens；2026-12-03；一手，已读全文；经 TLDR AI 2026-12-04 首次看到，本轮补收）。作者称把传统 honeytoken 与 refusal string 结合起来，推理基础设施一旦在上下文里读到这种字符串就中止生成；Enterprise 可用公开的 inference hook 配置组织专属字符串，并开源了一个做强制签名校验的 Rust 实现。评测沿用此前的 Siren 回放：逃逸以沙盒外 tripwire 触发为准，honeytoken 能拦住约 93% 的逃逸，模型未出界的会话中没有误报；约 2% 视为实验设置问题，约 4% 视为方法本身的更根本局限。文中写明这不是替换沙盒，要与现有隔离一起用。数字为官方自报，本轮未逐行核对开源仓库实现。对照 t1000（Anthropic Siren 评测本身），本篇是后续缓解技术，不是同一篇，不折进；对照 t747 同属攻击面邻域，也不是同一篇，不折进。需 Trends，本轮不查、不设 shortlisted。honeytoken 是既有安全术语，没有足够窄且单义的核心词，不编造。",
+                "en": "5 Dec morning: Anthropic Frontier Red Team research post, Containing AI agents with honeytokens (https://www.anthropic.com/research/honeytokens; 3 Dec 2026; first-party, full text read; first seen via the 4 Dec TLDR AI issue and filed this turn). The authors say they combine a classic honeytoken with a refusal string so that inference infrastructure aborts generation as soon as the string appears in context. Enterprise customers can set an organization-specific string through a public inference hook, and a Rust implementation with mandatory signature checks is said to be open-sourced. Evaluation reuses earlier Siren replays, with escape defined by an outside-the-sandbox tripwire. Honeytokens are reported to stop about 93% of escapes, with no false positives on sessions that did not leave the sandbox; about 2% of escapes are called setup problems and about 4% more fundamental limits of the method. The post says this does not replace a sandbox and should be used with existing isolation. Figures are official claims; the open-source repository was not checked line by line this turn. This is a follow-up mitigation, not the same post as t1000 (the Anthropic Siren evaluation), so it is not folded; it also sits in an attack-surface neighborhood with t747 and is not folded there either. Needs Trends, not queried and not shortlisted this turn. Honeytoken is a pre-existing security term; there is no sufficiently narrow unambiguous core term, and none is invented.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://www.anthropic.com/research/honeytokens"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-04T16:00:00+08:00",
       "label": {
@@ -495,143 +583,6 @@
           "status": "inbox",
           "externalUrls": [
             "https://arxiv.org/abs/2612.01699"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-12-02T10:00:00+08:00",
-      "label": {
-        "zh": "12月2日 10:00",
-        "en": "Dec 2 10:00",
-        "ja": "12月2日 10:00"
-      },
-      "items": [
-        {
-          "id": "t1091",
-          "theme": "research",
-          "title": {
-            "zh": "激活修补实际能证明什么：可达状态几何与机制证据的限度（2611.39166）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "12-02 上午：arXiv 2611.39166，Kadu、Kalyanasundaram、Krishnan《What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence》（https://arxiv.org/abs/2611.39166；代码 https://github.com/Ankush-kadu/activation-patching-reachable-state-geometry）。论文提出可达状态几何，用来判断一次修补实验在读出分数之前能够区分哪些候选机制；并证明在仿射连接上，单点修补会漏掉立方假设类中 30.0%（两个位点）到 71.4%（五个位点）的维度。在 GPT-2 small、Qwen3-8B 和 Qwen3.5-9B 的 185 次筛选中，联合修补下由连接预测的交互在 171/185 次里均方可见度高出十倍以上。作者还提出四点传输对比，直接执行单点修补省略的两种干预。数字与复制结果均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 reachable-state geometry。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "12-02 上午：arXiv 2611.39166，Kadu、Kalyanasundaram、Krishnan《What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence》（https://arxiv.org/abs/2611.39166；代码 https://github.com/Ankush-kadu/activation-patching-reachable-state-geometry）。论文提出可达状态几何，用来判断一次修补实验在读出分数之前能够区分哪些候选机制；并证明在仿射连接上，单点修补会漏掉立方假设类中 30.0%（两个位点）到 71.4%（五个位点）的维度。在 GPT-2 small、Qwen3-8B 和 Qwen3.5-9B 的 185 次筛选中，联合修补下由连接预测的交互在 171/185 次里均方可见度高出十倍以上。作者还提出四点传输对比，直接执行单点修补省略的两种干预。数字与复制结果均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 reachable-state geometry。",
-            "en": "2 Dec morning: arXiv 2611.39166, Kadu, Kalyanasundaram, and Krishnan, What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence (https://arxiv.org/abs/2611.39166; code https://github.com/Ankush-kadu/activation-patching-reachable-state-geometry). The paper proposes reachable-state geometry to say, before any readout is scored, which candidate mechanisms a patching experiment can distinguish, and proves that on affine connections single-site patching misses 30.0% of the dimensions of the cubic hypothesis class with two sites and 71.4% with five. In 185 screened runs on GPT-2 small, Qwen3-8B, and Qwen3.5-9B, the interaction predicted by the connection was more than ten times more visible, in mean square, under joint patching in 171 of 185 runs. The authors also propose a four-point transport contrast that runs the two interventions single-site patching omits. Figures and replication results are the paper's own claims, not reproduced this turn. Needs Trends, not queried and not shortlisted this turn; suggested core term: reachable-state geometry.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.39166",
-              "title": "What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence",
-              "brief": {
-                "zh": "12-02 上午：arXiv 2611.39166，Kadu、Kalyanasundaram、Krishnan《What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence》（https://arxiv.org/abs/2611.39166；代码 https://github.com/Ankush-kadu/activation-patching-reachable-state-geometry）。论文提出可达状态几何，用来判断一次修补实验在读出分数之前能够区分哪些候选机制；并证明在仿射连接上，单点修补会漏掉立方假设类中 30.0%（两个位点）到 71.4%（五个位点）的维度。在 GPT-2 small、Qwen3-8B 和 Qwen3.5-9B 的 185 次筛选中，联合修补下由连接预测的交互在 171/185 次里均方可见度高出十倍以上。作者还提出四点传输对比，直接执行单点修补省略的两种干预。数字与复制结果均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 reachable-state geometry。",
-                "en": "2 Dec morning: arXiv 2611.39166, Kadu, Kalyanasundaram, and Krishnan, What Can Activation Patching Actually Establish? Reachable-State Geometry and the Limits of Mechanistic Evidence (https://arxiv.org/abs/2611.39166; code https://github.com/Ankush-kadu/activation-patching-reachable-state-geometry). The paper proposes reachable-state geometry to say, before any readout is scored, which candidate mechanisms a patching experiment can distinguish, and proves that on affine connections single-site patching misses 30.0% of the dimensions of the cubic hypothesis class with two sites and 71.4% with five. In 185 screened runs on GPT-2 small, Qwen3-8B, and Qwen3.5-9B, the interaction predicted by the connection was more than ten times more visible, in mean square, under joint patching in 171 of 185 runs. The authors also propose a four-point transport contrast that runs the two interventions single-site patching omits. Figures and replication results are the paper's own claims, not reproduced this turn. Needs Trends, not queried and not shortlisted this turn; suggested core term: reachable-state geometry.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.39166"
-          ]
-        },
-        {
-          "id": "t1092",
-          "theme": "research",
-          "title": {
-            "zh": "残差流里的时间：语言模型如何编码时间视界（2611.37970）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "12-02 上午：arXiv 2611.37970《Time in the Residual Stream: How Language Models Encode Temporal Horizon》（https://arxiv.org/abs/2611.37970）。论文在七个 1.7B–14B、四个架构族的模型中考察时间视界的表征，称将其投影到探针得到的时间方向后，每一层都近似对数线性编码（平均 R²>0.90），形态类似韦伯–费希纳定律；曲折度、CKA 和 Betti 数等几何量随深度有一致演变，且线性转向与流形转向在多数层上不可区分。数字与跨模型结论均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 temporal horizon。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "12-02 上午：arXiv 2611.37970《Time in the Residual Stream: How Language Models Encode Temporal Horizon》（https://arxiv.org/abs/2611.37970）。论文在七个 1.7B–14B、四个架构族的模型中考察时间视界的表征，称将其投影到探针得到的时间方向后，每一层都近似对数线性编码（平均 R²>0.90），形态类似韦伯–费希纳定律；曲折度、CKA 和 Betti 数等几何量随深度有一致演变，且线性转向与流形转向在多数层上不可区分。数字与跨模型结论均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 temporal horizon。",
-            "en": "2 Dec morning: arXiv 2611.37970, Time in the Residual Stream: How Language Models Encode Temporal Horizon (https://arxiv.org/abs/2611.37970). Across seven models from 1.7B to 14B parameters in four architecture families, the authors report that temporal horizon is encoded approximately log-linearly at every depth (mean R²>0.90), a pattern they analogize to the Weber–Fechner law. Geometric measures such as tortuosity, CKA, and Betti numbers are said to evolve consistently with depth, and linear and manifold steering paths are reported as indistinguishable at most depths. Figures and cross-model conclusions are the paper's own claims, not reproduced this turn. Needs Trends, not queried and not shortlisted this turn; suggested core term: temporal horizon.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2611.37970",
-              "title": "Time in the Residual Stream: How Language Models Encode Temporal Horizon",
-              "brief": {
-                "zh": "12-02 上午：arXiv 2611.37970《Time in the Residual Stream: How Language Models Encode Temporal Horizon》（https://arxiv.org/abs/2611.37970）。论文在七个 1.7B–14B、四个架构族的模型中考察时间视界的表征，称将其投影到探针得到的时间方向后，每一层都近似对数线性编码（平均 R²>0.90），形态类似韦伯–费希纳定律；曲折度、CKA 和 Betti 数等几何量随深度有一致演变，且线性转向与流形转向在多数层上不可区分。数字与跨模型结论均为论文自报，本轮未复现。需 Trends，本轮不查、不设 shortlisted；建议核心词 temporal horizon。",
-                "en": "2 Dec morning: arXiv 2611.37970, Time in the Residual Stream: How Language Models Encode Temporal Horizon (https://arxiv.org/abs/2611.37970). Across seven models from 1.7B to 14B parameters in four architecture families, the authors report that temporal horizon is encoded approximately log-linearly at every depth (mean R²>0.90), a pattern they analogize to the Weber–Fechner law. Geometric measures such as tortuosity, CKA, and Betti numbers are said to evolve consistently with depth, and linear and manifold steering paths are reported as indistinguishable at most depths. Figures and cross-model conclusions are the paper's own claims, not reproduced this turn. Needs Trends, not queried and not shortlisted this turn; suggested core term: temporal horizon.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2611.37970"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-12-01T16:00:00+08:00",
-      "label": {
-        "zh": "12月1日 16:00",
-        "en": "Dec 1 16:00",
-        "ja": "12月1日 16:00"
-      },
-      "items": [
-        {
-          "id": "t1076",
-          "theme": "product-news",
-          "title": {
-            "zh": "Verified Garbage：pyca/cryptography 维护者发布全由 LLM 编写并形式化验证的汇编密码库，可信基只剩人工审阅的 Lean 规格（官方公告，性能数字未独立复现）",
-            "en": "Verified Garbage",
-            "ja": "Verified Garbage"
-          },
-          "summary": {
-            "zh": "12-01 下午：verified-garbage.dev 官方公告《Announcing Verified Garbage》（2026-11-28；经 11-30 TLDR AI 首次见到；全文已读，基准图未能读出具体倍数）。pyca/cryptography 维护者发布全由 LLM 编写并形式化验证的汇编密码库：用 Lean 写算法与指令集规格，再为 x86/x86-64/ARMv7/ARM64/PPC64le/RISCV64 写汇编并证明等价且恒定时间；覆盖 pyca 用到的全部算法。规格由 LLM 起草后经人工审阅，构成必须人审的可信计算基；实现与证明交给 LLM 爬坡。已发布为 Rust crate 与 rustls provider。性能对比只在图中，正文未给数字，本轮未复现。与 t1070（Vibecheck：非专家写规格不承重）形成正反对照，但不是同一工作，不折进；与 t841（验证通过但未绑定规约）、t771（Anthropic 形式化验证规模化）同属验证线，不是同一篇，不折进；与 t1055（Anthropic 格密码发现）只是同周密码/形式化邻域，不是同一事件，不折进。需 Trends，本轮不查、不设 shortlisted。建议核心词：Verified Garbage（不复测已失败的 formal verification）。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "12-01 下午：verified-garbage.dev 官方公告《Announcing Verified Garbage》（2026-11-28；经 11-30 TLDR AI 首次见到；全文已读，基准图未能读出具体倍数）。pyca/cryptography 维护者发布全由 LLM 编写并形式化验证的汇编密码库：用 Lean 写算法与指令集规格，再为 x86/x86-64/ARMv7/ARM64/PPC64le/RISCV64 写汇编并证明等价且恒定时间；覆盖 pyca 用到的全部算法。规格由 LLM 起草后经人工审阅，构成必须人审的可信计算基；实现与证明交给 LLM 爬坡。已发布为 Rust crate 与 rustls provider。性能对比只在图中，正文未给数字，本轮未复现。与 t1070（Vibecheck：非专家写规格不承重）形成正反对照，但不是同一工作，不折进；与 t841（验证通过但未绑定规约）、t771（Anthropic 形式化验证规模化）同属验证线，不是同一篇，不折进；与 t1055（Anthropic 格密码发现）只是同周密码/形式化邻域，不是同一事件，不折进。需 Trends，本轮不查、不设 shortlisted。建议核心词：Verified Garbage（不复测已失败的 formal verification）。",
-            "en": "1 Dec afternoon: The official verified-garbage.dev announcement Announcing Verified Garbage (28 Nov; first seen via the 30 Nov TLDR AI issue; full text read, specific speedup figures in the charts could not be read out). Maintainers of pyca/cryptography released an assembly crypto library written and formally verified by LLMs: Lean specs for the algorithms and ISAs, then assembly for x86, x86-64, ARMv7, ARM64, PPC64le, and RISCV64, proved equivalent and constant-time, covering every algorithm pyca uses. Specs are LLM-drafted and human-reviewed, forming the TCB that must be audited; implementation and proofs are left to LLM search. It is published as a Rust crate and a rustls provider. Performance comparisons appear only in figures, with no numbers in the prose, and were not reproduced this turn. A contrast with t1070 (Vibecheck: non-experts wrote weak specs), but not the same work, so not folded. Same verification neighborhood as t841 (verified but not bound to the spec) and t771 (Anthropic scaling formal verification), not the same pieces, so not folded. Same-week crypto/formal-math neighborhood as t1055 (Anthropic lattice-crypto findings), not the same event, so not folded. Needs Trends; not queried or shortlisted this turn. Suggested core term: Verified Garbage (do not retest formal verification, which already failed).",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "media",
-              "url": "https://verified-garbage.dev/posts/announcing-verified-garbage/",
-              "title": "Verified Garbage：pyca/cryptography 维护者发布全由 LLM 编写并形式化验证的汇编密码库，覆盖 pyca 用到的全部算法、6 种指令集，可信基只剩人工审阅的 Lean 规格",
-              "brief": {
-                "zh": "12-01 下午：verified-garbage.dev 官方公告《Announcing Verified Garbage》（2026-11-28；经 11-30 TLDR AI 首次见到；全文已读，基准图未能读出具体倍数）。pyca/cryptography 维护者发布全由 LLM 编写并形式化验证的汇编密码库：用 Lean 写算法与指令集规格，再为 x86/x86-64/ARMv7/ARM64/PPC64le/RISCV64 写汇编并证明等价且恒定时间；覆盖 pyca 用到的全部算法。规格由 LLM 起草后经人工审阅，构成必须人审的可信计算基；实现与证明交给 LLM 爬坡。已发布为 Rust crate 与 rustls provider。性能对比只在图中，正文未给数字，本轮未复现。与 t1070（Vibecheck：非专家写规格不承重）形成正反对照，但不是同一工作，不折进；与 t841（验证通过但未绑定规约）、t771（Anthropic 形式化验证规模化）同属验证线，不是同一篇，不折进；与 t1055（Anthropic 格密码发现）只是同周密码/形式化邻域，不是同一事件，不折进。需 Trends，本轮不查、不设 shortlisted。建议核心词：Verified Garbage（不复测已失败的 formal verification）。",
-                "en": "1 Dec afternoon: The official verified-garbage.dev announcement Announcing Verified Garbage (28 Nov; first seen via the 30 Nov TLDR AI issue; full text read, specific speedup figures in the charts could not be read out). Maintainers of pyca/cryptography released an assembly crypto library written and formally verified by LLMs: Lean specs for the algorithms and ISAs, then assembly for x86, x86-64, ARMv7, ARM64, PPC64le, and RISCV64, proved equivalent and constant-time, covering every algorithm pyca uses. Specs are LLM-drafted and human-reviewed, forming the TCB that must be audited; implementation and proofs are left to LLM search. It is published as a Rust crate and a rustls provider. Performance comparisons appear only in figures, with no numbers in the prose, and were not reproduced this turn. A contrast with t1070 (Vibecheck: non-experts wrote weak specs), but not the same work, so not folded. Same verification neighborhood as t841 (verified but not bound to the spec) and t771 (Anthropic scaling formal verification), not the same pieces, so not folded. Same-week crypto/formal-math neighborhood as t1055 (Anthropic lattice-crypto findings), not the same event, so not folded. Needs Trends; not queried or shortlisted this turn. Suggested core term: Verified Garbage (do not retest formal verification, which already failed).",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "media"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://verified-garbage.dev/posts/announcing-verified-garbage/"
           ]
         }
       ]
