@@ -179,6 +179,8 @@ ELITE is an interesting existence proof. Without evaluation in the loop, it brin
 
 Next week this series will check whether the Resolution Hypothesis data and code are out, whether ELITE is open-sourced, and whether anyone has re-run SAGE, GEPA, or similar methods under repaired evaluations.
 
+Latest: [Where self-evolving skills stall](/blog/self-evolving-skills-stall-sealed-judge/), where a 718,848-run ledger independently reproduces the LiveMath shortcut and SealedLoop adds a judge the improver cannot see.
+
 ## Sources
 
 1. Zeng et al., *The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements*, arXiv:2611.23068, 2026-11-17: <https://arxiv.org/abs/2611.23068>. Project page: <https://lineshogan.github.io/resolution-hypothesis/>

@@ -88,6 +88,8 @@ G-theory 把评测条件当成测量的**侧面**（facet），把分数变异�
 
 自进化环里的同一问题，见[自进化 agent 卡在验收](/cn/blog/agent-evolution-resolution-hypothesis-elite/)。
 
+温度 0 下重复三次仍有 6.8–11.2% 题目分数变化，见[自进化 skill 卡在哪](/cn/blog/self-evolving-skills-stall-sealed-judge/)。
+
 ## 稀疏榜上仍脆的主张
 
 方法正面承认：排行榜稀疏、不平衡、只部分交叉是常态。贝叶斯正则与部分汇合能稳住方差估计、传播不确定，但**不能**凭空给断开的分量制造经验可识别性；连通与可估性诊断必须看。单基准内 scaffold 往往太少，scaffold 相关分量要靠跨基准共享与汇合来借力——因此「每个基准上 scaffold 方差有多准」仍然偏弱；稳健性检查更多是在局部化稀疏的代价，而不是证明稀疏无害。[1]

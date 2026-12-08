@@ -97,6 +97,8 @@ So measuring self-evolution takes at least three things: test on held-out tasks 
 
 Latest: [the Resolution Hypothesis and ELITE](/blog/agent-evolution-resolution-hypothesis-elite/), where selection is close to a coin flip and repaired graders cut the median gain from 17.6 to 0.8 pp.
 
+Latest: [Where self-evolving skills stall](/blog/self-evolving-skills-stall-sealed-judge/): a sealed judge blocks noise and in-loop misjudgment, but not shortcuts in the pool.
+
 ## Four bottlenecks
 
 ### Reward hacking: if you can't change the task, change the judge

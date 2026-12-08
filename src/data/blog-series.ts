@@ -15,6 +15,7 @@ export const BLOG_SERIES = {
   'agent-harness': {
     title: { zh: 'Agent Harness 动态', en: 'Agent Harness Updates', ja: 'Agent Harness 動向' },
   },
+  // pstack 系列已于 2026-11-26 并入 hot-skill。保留此键以免旧引用导致构建失败，不再给新文使用。
   pstack: {
     title: { zh: 'pstack 实测', en: 'pstack Hands-on', ja: 'pstack 実地検証' },
   },
@@ -26,6 +27,9 @@ export const BLOG_SERIES = {
   },
   rsi: {
     title: { zh: '递归自我改进（RSI）动态', en: 'Recursive Self-Improvement Updates', ja: '再帰的自己改善（RSI）動向' },
+  },
+  'personal-agent': {
+    title: { zh: 'Personal Agent 开源项目', en: 'Open-source Personal Agents', ja: 'オープンソースの Personal Agent' },
   },
 } satisfies Record<string, BlogSeriesConfig>;
 

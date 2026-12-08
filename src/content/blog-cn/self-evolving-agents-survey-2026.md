@@ -96,6 +96,8 @@ EvoPathBench 冻结每个检查点的产物，在留出任务上追踪单项能�
 
 最新进展见[自进化 agent 卡在验收](/cn/blog/agent-evolution-resolution-hypothesis-elite/)：一篇审计发现选择器选对率约等于抛硬币，修好评分器后涨分中位数从 17.6 降到 0.8 pp。
 
+最新进展见[自进化 skill 卡在哪](/cn/blog/self-evolving-skills-stall-sealed-judge/)：密封裁判能挡住噪声和环内误判，挡不住评测池里的捷径。
+
 ## 四个瓶颈
 
 ### Reward hacking：改不动任务，就改裁判

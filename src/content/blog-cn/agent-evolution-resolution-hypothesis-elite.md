@@ -178,6 +178,8 @@ ELITE 更像一个有意思的存在性证明：不在环里评测，也能把 c
 
 下周这个系列继续跟：Resolution Hypothesis 的数据和代码是否放出，ELITE 是否开源，以及有没有人在修好的评测下重跑 SAGE、GEPA 这类方法。
 
+最新进展见[自进化 skill 卡在哪](/cn/blog/self-evolving-skills-stall-sealed-judge/)：另一组用 71.9 万条执行记录独立复现了 LiveMath 捷径，SealedLoop 给出了改进者看不见的密封裁判。
+
 ## 参考来源
 
 1. Zeng et al., *The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements*, arXiv:2611.23068，2026-11-17：<https://arxiv.org/abs/2611.23068>；项目页：<https://lineshogan.github.io/resolution-hypothesis/>

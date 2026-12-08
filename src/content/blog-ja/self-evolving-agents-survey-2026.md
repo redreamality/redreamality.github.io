@@ -97,6 +97,8 @@ EvoPathBench は各チェックポイントの成果物を凍結し、ホール�
 
 最新の動向は[自己進化エージェントは受け入れ判定で止まっている](/ja/blog/agent-evolution-resolution-hypothesis-elite/)を参照。
 
+最新の動向は[自己進化 skill はどこで止まるか](/ja/blog/self-evolving-skills-stall-sealed-judge/)を参照。
+
 ## 四つのボトルネック
 
 ### Reward hacking：タスクを変えられないなら、審査を変える

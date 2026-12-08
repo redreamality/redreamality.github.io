@@ -179,6 +179,8 @@ ELITE は興味深い存在証明だ。ループの中で評価しなくても�
 
 来週このシリーズでは、Resolution Hypothesis のデータとコードが公開されたか、ELITE がオープンソース化されたか、そして修理した評価の下で SAGE や GEPA のような手法を走らせ直した人がいるかを追う。
 
+最新の動向は[自己進化 skill はどこで止まるか](/ja/blog/self-evolving-skills-stall-sealed-judge/)を参照。
+
 ## 参考文献
 
 1. Zeng et al., *The Resolution Hypothesis: Agent Evolution's Key Is Identifying Improvements*, arXiv:2611.23068, 2026-11-17：<https://arxiv.org/abs/2611.23068>。プロジェクトページ：<https://lineshogan.github.io/resolution-hypothesis/>
