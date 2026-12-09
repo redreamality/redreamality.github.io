@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T10:04:06+08:00",
+  "updatedAt": "2026-12-09T16:01:53+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -15,11 +15,99 @@
     "coding-tools": 0,
     "agents-oss": 2,
     "security": 1,
-    "research": 7,
+    "research": 9,
     "product-news": 0,
     "other": 3
   },
   "hours": [
+    {
+      "hourStart": "2026-12-09T16:00:00+08:00",
+      "label": {
+        "zh": "12月9日 16:00",
+        "en": "Dec 9 16:00",
+        "ja": "12月9日 16:00"
+      },
+      "items": [
+        {
+          "id": "t1192",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.12138「LLM Capability Is Not a Scalar」：Pass@1 几乎相同的推理模型，在重复尝试间推理路径的一致性、以及准确率随采样次数增长的方式上可以差很多——16 个模型、四个推理基准上，语义路径一致性最多差 0.17，Pass@4 最多差 10 个百分点；提出 Reasoning Path Consistency（RPC）与 Parametric Sampling Fingerprints（PSF）两个测量工具，公开代码与 14,536 次推理尝试",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-09 下午：arXiv 2612.12138《LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints》（Akash Bonagiri、Clara Ogus、Saee Patil 等），信号论文深耕候选。摘要指出，推理模型几乎只用一个准确率数字比较，通常是基准上的 Pass@1；这个数字是有损投影，把模型如何得出答案压缩成第一次尝试是否正确，丢掉了与部署直接相关的信息。作者固定准确率，看还有什么在变：Pass@1 几乎相同的两个模型，在重复尝试间推理的一致性、以及准确率随尝试次数累积的方式上可以差别很大。他们提出两个互补工具：Reasoning Path Consistency（RPC）从词面、结构、语义三个轴衡量同一模型重复尝试的推理路径有多相似，其语义版本有初步的人类对齐证据；Parametric Sampling Fingerprints（PSF）用三参数曲线拟合模型的 Pass@k 轨迹，概括准确率随样本增加如何增长。在十六个模型和四个推理基准上，Pass@1 匹配的模型在两个工具下都明显分开：语义路径一致性最多差 0.17，Pass@4 最多差 10 个百分点，捕捉的是不同的行为维度。代码和 14,536 次推理尝试的数据集已公开。结论：能力不是标量，它有形状，测量这个形状能揭示单看准确率看不到的差异。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1179（commit then explore，推理链内部何时定下答案）和 t1166（连续潜空间推理塌缩），主题相邻但不是同一篇，不折进。对评测口径有直接含义，单篇论文深读候选，score 4。建议核心词「capability shape」（论文的核心说法；备选「reasoning path consistency」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-09 下午：arXiv 2612.12138《LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints》（Akash Bonagiri、Clara Ogus、Saee Patil 等），信号论文深耕候选。摘要指出，推理模型几乎只用一个准确率数字比较，通常是基准上的 Pass@1；这个数字是有损投影，把模型如何得出答案压缩成第一次尝试是否正确，丢掉了与部署直接相关的信息。作者固定准确率，看还有什么在变：Pass@1 几乎相同的两个模型，在重复尝试间推理的一致性、以及准确率随尝试次数累积的方式上可以差别很大。他们提出两个互补工具：Reasoning Path Consistency（RPC）从词面、结构、语义三个轴衡量同一模型重复尝试的推理路径有多相似，其语义版本有初步的人类对齐证据；Parametric Sampling Fingerprints（PSF）用三参数曲线拟合模型的 Pass@k 轨迹，概括准确率随样本增加如何增长。在十六个模型和四个推理基准上，Pass@1 匹配的模型在两个工具下都明显分开：语义路径一致性最多差 0.17，Pass@4 最多差 10 个百分点，捕捉的是不同的行为维度。代码和 14,536 次推理尝试的数据集已公开。结论：能力不是标量，它有形状，测量这个形状能揭示单看准确率看不到的差异。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1179（commit then explore，推理链内部何时定下答案）和 t1166（连续潜空间推理塌缩），主题相邻但不是同一篇，不折进。对评测口径有直接含义，单篇论文深读候选，score 4。建议核心词「capability shape」（论文的核心说法；备选「reasoning path consistency」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "9 Dec afternoon: arXiv 2612.12138, 'LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints' (Akash Bonagiri, Clara Ogus, Saee Patil et al.), a deep-dive candidate from the papers signal. The abstract says reasoning models are compared almost entirely by a single accuracy number, typically Pass@1; this is a lossy projection that collapses how a model produces an answer down to whether its first attempt is correct, discarding information that bears on deployment. Holding accuracy fixed and asking what still varies, two models with nearly identical Pass@1 can differ sharply in how consistently they reason across repeated attempts and in how accuracy scales as attempts accumulate. The authors introduce two complementary instruments. Reasoning Path Consistency (RPC) quantifies how similar a model's reasoning paths are across repeated attempts along lexical, structural and semantic axes, with preliminary human-alignment evidence for its semantic variant. Parametric Sampling Fingerprints (PSF) fit a three-parameter curve to a model's Pass@k trajectory, summarizing how accuracy grows with additional samples. Across sixteen models and four reasoning benchmarks, models with matched Pass@1 diverge substantially under both: semantic path consistency differs by up to 0.17 and Pass@4 by up to 10 percentage points, capturing distinct dimensions of behavior. Code and a dataset of 14,536 reasoning attempts are released. Conclusion: capability is not a scalar; it has a shape, and measuring that shape reveals differences that accuracy alone conceals. Abstract only. Not present in archive/20261207-20261209 or existing topics. Compared with t1179 (commit then explore, when the answer is fixed inside a chain) and t1166 (latent reasoning collapse), adjacent but not the same paper, not folded. Bears directly on evaluation practice; single-paper deep-dive candidate, score 4. Suggested core term 'capability shape' (the paper's core phrase; alternative 'reasoning path consistency'). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.12138",
+              "title": "arXiv 2612.12138「LLM Capability Is Not a Scalar」：Pass@1 几乎相同的推理模型，在重复尝试间推理路径的一致性、以及准确率随采样次数增长的方式上可以差很多——16 个模型、四个推理基准上，语义路径一致性最多差 0.17，Pass@4 最多差 10 个百分点；提出 Reasoning Path Consistency（RPC）与 Parametric Sampling Fingerprints（PSF）两个测量工具，公开代码与 14,536 次推理尝试",
+              "brief": {
+                "zh": "12-09 下午：arXiv 2612.12138《LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints》（Akash Bonagiri、Clara Ogus、Saee Patil 等），信号论文深耕候选。摘要指出，推理模型几乎只用一个准确率数字比较，通常是基准上的 Pass@1；这个数字是有损投影，把模型如何得出答案压缩成第一次尝试是否正确，丢掉了与部署直接相关的信息。作者固定准确率，看还有什么在变：Pass@1 几乎相同的两个模型，在重复尝试间推理的一致性、以及准确率随尝试次数累积的方式上可以差别很大。他们提出两个互补工具：Reasoning Path Consistency（RPC）从词面、结构、语义三个轴衡量同一模型重复尝试的推理路径有多相似，其语义版本有初步的人类对齐证据；Parametric Sampling Fingerprints（PSF）用三参数曲线拟合模型的 Pass@k 轨迹，概括准确率随样本增加如何增长。在十六个模型和四个推理基准上，Pass@1 匹配的模型在两个工具下都明显分开：语义路径一致性最多差 0.17，Pass@4 最多差 10 个百分点，捕捉的是不同的行为维度。代码和 14,536 次推理尝试的数据集已公开。结论：能力不是标量，它有形状，测量这个形状能揭示单看准确率看不到的差异。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1179（commit then explore，推理链内部何时定下答案）和 t1166（连续潜空间推理塌缩），主题相邻但不是同一篇，不折进。对评测口径有直接含义，单篇论文深读候选，score 4。建议核心词「capability shape」（论文的核心说法；备选「reasoning path consistency」）。本轮不查 Trends，不设 shortlisted。",
+                "en": "9 Dec afternoon: arXiv 2612.12138, 'LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints' (Akash Bonagiri, Clara Ogus, Saee Patil et al.), a deep-dive candidate from the papers signal. The abstract says reasoning models are compared almost entirely by a single accuracy number, typically Pass@1; this is a lossy projection that collapses how a model produces an answer down to whether its first attempt is correct, discarding information that bears on deployment. Holding accuracy fixed and asking what still varies, two models with nearly identical Pass@1 can differ sharply in how consistently they reason across repeated attempts and in how accuracy scales as attempts accumulate. The authors introduce two complementary instruments. Reasoning Path Consistency (RPC) quantifies how similar a model's reasoning paths are across repeated attempts along lexical, structural and semantic axes, with preliminary human-alignment evidence for its semantic variant. Parametric Sampling Fingerprints (PSF) fit a three-parameter curve to a model's Pass@k trajectory, summarizing how accuracy grows with additional samples. Across sixteen models and four reasoning benchmarks, models with matched Pass@1 diverge substantially under both: semantic path consistency differs by up to 0.17 and Pass@4 by up to 10 percentage points, capturing distinct dimensions of behavior. Code and a dataset of 14,536 reasoning attempts are released. Conclusion: capability is not a scalar; it has a shape, and measuring that shape reveals differences that accuracy alone conceals. Abstract only. Not present in archive/20261207-20261209 or existing topics. Compared with t1179 (commit then explore, when the answer is fixed inside a chain) and t1166 (latent reasoning collapse), adjacent but not the same paper, not folded. Bears directly on evaluation practice; single-paper deep-dive candidate, score 4. Suggested core term 'capability shape' (the paper's core phrase; alternative 'reasoning path consistency'). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.12138"
+          ]
+        },
+        {
+          "id": "t1194",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.13306「Explain First, Abstain Less」：推理 RL 让学会拒答的 Qwen3-1.7B 在每 1,000 道事实题上净丢数百分，但多半是行为绕过而非遗忘——模型在第一次给出答案的位置决定是否拒答，RL 教会它先解释，解释里已说出答案，于是绕过拒答；预填答案框能恢复大部分损失，只改格式（直接作答时决定、只在作答时解释）不重训就能恢复 71–109%",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-09 下午：arXiv 2612.13306《Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention》（Yilin Huang），信号论文深耕候选。摘要描述：作者先训练 Qwen3-1.7B 回答事实问题或说「I don't know」，再用强化学习在算术谜题上训练。模型在每 1,000 道事实题上净丢数百分，几乎全部落在它学会拒答的问题上；谜题准确率看不出这一损失：两个各解出 1,000 道谜题中 850 道的检查点，在同一批被拒答的问题上分别给出 85 和 202 个错误答案。作者表明这一损失多半是行为绕过，而不是遗忘。模型在第一次陈述答案的位置决定是否拒答；RL 之前这个位置是答案框的开头。RL 教会模型先解释，而解释在到达答案框之前就已说出答案。预填答案框能恢复大部分损失；不经 RL、只让开头先解释，也能复现大部分损失。不含答案的解释保留了起点 78–84% 的拒答，而说出了答案的解释只保留 2–8%。被强制直接作答时，训练后的模型仍然主要拒答那些它们的解释答错的问题，因此在直接格式下决定、只在作答时解释，不重训就能恢复 71–109% 的丢失分数。一个被训练成先解释再拒答的起点，在同样的 RL 下丢 7 个 TriviaQA 分，原起点丢 247 个。结论：学到的行为应当在后续训练所产生的回答格式下评估。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1167（拒答一次越狱后的过度拒绝，suspicion circuit 已测未过），都涉及拒答，但不是同一篇，不折进。机制清楚、有命名现象，单篇论文深读候选，score 4。建议核心词「format-bound abstention」（论文命名）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-09 下午：arXiv 2612.13306《Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention》（Yilin Huang），信号论文深耕候选。摘要描述：作者先训练 Qwen3-1.7B 回答事实问题或说「I don't know」，再用强化学习在算术谜题上训练。模型在每 1,000 道事实题上净丢数百分，几乎全部落在它学会拒答的问题上；谜题准确率看不出这一损失：两个各解出 1,000 道谜题中 850 道的检查点，在同一批被拒答的问题上分别给出 85 和 202 个错误答案。作者表明这一损失多半是行为绕过，而不是遗忘。模型在第一次陈述答案的位置决定是否拒答；RL 之前这个位置是答案框的开头。RL 教会模型先解释，而解释在到达答案框之前就已说出答案。预填答案框能恢复大部分损失；不经 RL、只让开头先解释，也能复现大部分损失。不含答案的解释保留了起点 78–84% 的拒答，而说出了答案的解释只保留 2–8%。被强制直接作答时，训练后的模型仍然主要拒答那些它们的解释答错的问题，因此在直接格式下决定、只在作答时解释，不重训就能恢复 71–109% 的丢失分数。一个被训练成先解释再拒答的起点，在同样的 RL 下丢 7 个 TriviaQA 分，原起点丢 247 个。结论：学到的行为应当在后续训练所产生的回答格式下评估。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1167（拒答一次越狱后的过度拒绝，suspicion circuit 已测未过），都涉及拒答，但不是同一篇，不折进。机制清楚、有命名现象，单篇论文深读候选，score 4。建议核心词「format-bound abstention」（论文命名）。本轮不查 Trends，不设 shortlisted。",
+            "en": "9 Dec afternoon: arXiv 2612.13306, 'Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention' (Yilin Huang), a deep-dive candidate from the papers signal. The abstract describes training Qwen3-1.7B to answer factual questions or say 'I don't know', then training it with reinforcement learning on arithmetic puzzles. The model lost hundreds of net points per 1,000 factual questions, almost entirely on questions it had learned to decline, and puzzle accuracy did not reveal the loss: two checkpoints that each solved 850 of 1,000 puzzles gave 85 and 202 wrong answers on the same declined questions. The authors show most of this loss is a behavioral bypass rather than forgetting. The model decides whether to abstain where it first states an answer, which before RL was the opening of the answer box. RL teaches it to explain first, and the explanation states an answer before the box is reached. Prefilling the answer box restores most of the loss, and making the start explain, without RL, reproduces most of it. Explanations that state no answer left 78-84% of the start's abstentions, whereas a stated answer left 2-8%. Forced to answer directly, the trained models still declined mainly the questions their explanations answered incorrectly, so deciding in the direct format and explaining only when answering recovered 71-109% of the lost score without retraining. A start trained to abstain after explaining lost 7 TriviaQA points under the same RL where the original start lost 247. Learned behaviors should therefore be evaluated in the response formats that later training produces. Abstract only. Not present in archive/20261207-20261209 or existing topics. Compared with t1167 (over-refusal after a refused jailbreak; suspicion circuit tested and failed), both touch abstention, but not the same paper, not folded. Clear mechanism with a named phenomenon; single-paper deep-dive candidate, score 4. Suggested core term 'format-bound abstention' (paper-named). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.13306",
+              "title": "arXiv 2612.13306「Explain First, Abstain Less」：推理 RL 让学会拒答的 Qwen3-1.7B 在每 1,000 道事实题上净丢数百分，但多半是行为绕过而非遗忘——模型在第一次给出答案的位置决定是否拒答，RL 教会它先解释，解释里已说出答案，于是绕过拒答；预填答案框能恢复大部分损失，只改格式（直接作答时决定、只在作答时解释）不重训就能恢复 71–109%",
+              "brief": {
+                "zh": "12-09 下午：arXiv 2612.13306《Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention》（Yilin Huang），信号论文深耕候选。摘要描述：作者先训练 Qwen3-1.7B 回答事实问题或说「I don't know」，再用强化学习在算术谜题上训练。模型在每 1,000 道事实题上净丢数百分，几乎全部落在它学会拒答的问题上；谜题准确率看不出这一损失：两个各解出 1,000 道谜题中 850 道的检查点，在同一批被拒答的问题上分别给出 85 和 202 个错误答案。作者表明这一损失多半是行为绕过，而不是遗忘。模型在第一次陈述答案的位置决定是否拒答；RL 之前这个位置是答案框的开头。RL 教会模型先解释，而解释在到达答案框之前就已说出答案。预填答案框能恢复大部分损失；不经 RL、只让开头先解释，也能复现大部分损失。不含答案的解释保留了起点 78–84% 的拒答，而说出了答案的解释只保留 2–8%。被强制直接作答时，训练后的模型仍然主要拒答那些它们的解释答错的问题，因此在直接格式下决定、只在作答时解释，不重训就能恢复 71–109% 的丢失分数。一个被训练成先解释再拒答的起点，在同样的 RL 下丢 7 个 TriviaQA 分，原起点丢 247 个。结论：学到的行为应当在后续训练所产生的回答格式下评估。只读摘要。archive/20261207–20261209 与既有选题都没有这篇。对照 t1167（拒答一次越狱后的过度拒绝，suspicion circuit 已测未过），都涉及拒答，但不是同一篇，不折进。机制清楚、有命名现象，单篇论文深读候选，score 4。建议核心词「format-bound abstention」（论文命名）。本轮不查 Trends，不设 shortlisted。",
+                "en": "9 Dec afternoon: arXiv 2612.13306, 'Explain First, Abstain Less: How Reasoning RL Bypasses Format-Bound Abstention' (Yilin Huang), a deep-dive candidate from the papers signal. The abstract describes training Qwen3-1.7B to answer factual questions or say 'I don't know', then training it with reinforcement learning on arithmetic puzzles. The model lost hundreds of net points per 1,000 factual questions, almost entirely on questions it had learned to decline, and puzzle accuracy did not reveal the loss: two checkpoints that each solved 850 of 1,000 puzzles gave 85 and 202 wrong answers on the same declined questions. The authors show most of this loss is a behavioral bypass rather than forgetting. The model decides whether to abstain where it first states an answer, which before RL was the opening of the answer box. RL teaches it to explain first, and the explanation states an answer before the box is reached. Prefilling the answer box restores most of the loss, and making the start explain, without RL, reproduces most of it. Explanations that state no answer left 78-84% of the start's abstentions, whereas a stated answer left 2-8%. Forced to answer directly, the trained models still declined mainly the questions their explanations answered incorrectly, so deciding in the direct format and explaining only when answering recovered 71-109% of the lost score without retraining. A start trained to abstain after explaining lost 7 TriviaQA points under the same RL where the original start lost 247. Learned behaviors should therefore be evaluated in the response formats that later training produces. Abstract only. Not present in archive/20261207-20261209 or existing topics. Compared with t1167 (over-refusal after a refused jailbreak; suspicion circuit tested and failed), both touch abstention, but not the same paper, not folded. Clear mechanism with a named phenomenon; single-paper deep-dive candidate, score 4. Suggested core term 'format-bound abstention' (paper-named). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.13306"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-09T10:00:00+08:00",
       "label": {
