@@ -170,6 +170,8 @@ Not tested:
 - Creating a shell automation over HTTP under an `ask` rule.
 - Anything in Amp; Gemini CLI and Qwen Code handshakes in a real session; automations in the Codex App.
 
+Latest: [Hermes Agent 1.0 tested: unattended turns can't push to main, subagents lose the 250-step cap, Gemini and the MCP catalog leave core](/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/).
+
 ## References
 
 1. OpenCode v2.4.0 changelog: <https://opencode.ai/changelog/v2.4.0>, GitHub release: <https://github.com/anomalyco/opencode/releases/tag/v2.4.0>

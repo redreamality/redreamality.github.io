@@ -242,6 +242,8 @@ Docker MCP Gateway 的 Dynamic MCP 是一个具体样子：客户端连上网关
 
 下次准备再接一个 MCP server 之前，先问两个问题：它的工具定义要占多少 token，和现有工具里有没有名字或功能相近、容易混淆的。
 
+最新进展见[开源 Personal Agent 实测：CowAgent、QwenPaw、ZeroClaw、nanobot 接微信飞书要多少功夫，常驻要多少资源](/cn/blog/cowagent-qwenpaw-zeroclaw-nanobot-wechat-feishu-deploy-cost/)。
+
 ## 参考
 
 1. Zhenlong Dai 等（浙江大学、蚂蚁集团），《ToolSearcher: Optimizing Tool Selection at Scale via Reinforcement Learning》，arXiv:2609.30906，2026-09-25，NeurIPS 2026：<https://arxiv.org/abs/2609.30906>

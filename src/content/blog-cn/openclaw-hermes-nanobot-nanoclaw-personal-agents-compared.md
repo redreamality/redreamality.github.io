@@ -18,7 +18,7 @@ series: personal-agent
 | 你的情况 | 选哪个 | 装完第一件事 |
 | --- | --- | --- |
 | 要接很多聊天软件，想要现成的浏览器、子 agent、仪表盘 | OpenClaw | `openclaw approvals get` 看一眼，默认是 `security=full ask=off`，按需改成要确认，或开 Docker sandbox |
-| 希望它越用越懂你，记忆别无限膨胀 | Hermes Agent | 无人值守跑（`hermes -z`、cron）时危险命令会自动放行，配好 `approvals.cron_mode` 或换容器后端 |
+| 希望它越用越懂你，记忆别无限膨胀 | Hermes Agent | 无人值守跑（`hermes -z`）时危险命令会自动放行，配好 `approvals.cron_mode` 或换容器后端 |
 | 资源有限、想自己改代码、国内渠道多 | nanobot | `tools.restrictToWorkspace: true`，或 `tools.exec.sandbox: "bwrap"`；否则内置的命令黑名单不生效 |
 | 不信任 agent 碰宿主机 | NanoClaw | 先确认机器能跑 Docker；默认运行时是 Claude Agent SDK，要 Claude 凭证，或用 `/add-opencode` 等 skill 换运行时 |
 
@@ -195,6 +195,10 @@ NanoClaw 的回答是另一种：命令都在容器里跑，项目根目录从�
 - 任何真实聊天渠道。没有注册账号，也没有对外发消息，所以渠道接入只按各自的渠道列表和文档描述。
 - NanoClaw 的容器运行、记忆注入和定时任务：箱子上没有 Docker。
 - OpenClaw 和 Hermes 的 Docker 沙箱、Hermes 的 skill 自动生成（需要真实模型来判断）。
+
+最新进展见[开源 Personal Agent 实测：CowAgent、QwenPaw、ZeroClaw、nanobot 接微信飞书要多少功夫，常驻要多少资源](/cn/blog/cowagent-qwenpaw-zeroclaw-nanobot-wechat-feishu-deploy-cost/)。
+
+最新进展见[Hermes Agent 1.0 实测：无人值守的轮次推不了 main，子 agent 不再限 250 步，Gemini 和 MCP 目录搬出核心](/cn/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)。
 
 ## 参考来源
 

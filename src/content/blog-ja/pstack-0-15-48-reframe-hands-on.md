@@ -236,6 +236,8 @@ CI と同じチェックを Linux で走らせた。
 
 私の結論は、更新する価値があり、`/reframe` は仕事の始め方に組み込む価値がある、だ。セッションあたり約 50 トークン、1 回の使用で約 270 トークンと安い。コードには一切触れず、欲しいものを正確に言えるようにするだけだが、それがタスクで一番難しい部分であることは多い。0.15.48 の候補ステップはほぼ毎回発動するものの、挙がる別の読み方はたいてい一度見ておく価値がある。ルールファイルを保存している人は、`/setup-pstack` を一度再実行し、どの Gemini エントリが Neon に置き換わったかを確かめておこう。
 
+最新の動向は[pstack 0.15.51 実機検証：/no-prose は AGENTS.md のルールを lint とテストに書き換える](/ja/blog/pstack-0-15-51-no-prose-hands-on/)を参照。
+
 ## 参考資料
 
 1. cursor/plugins PR #1324, feat(pstack): add /reframe to learn the expert words for what you're building：<https://github.com/cursor/plugins/pull/1324>

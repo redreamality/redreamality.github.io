@@ -83,6 +83,8 @@ This is the hardest public example of **AI outputs compounding into AI infrastru
 
 FunSearch is the narrower precursor; AlphaEvolve’s step is evolving richer codebases and landing in production stacks.[1][2]
 
+Latest: [Is evolution worth its tokens? On the same budget, refining one program beat archive-based evolution](/blog/evolution-vs-refinement-token-budget/). Under a matched token budget, refining one program beats archive evolution on ALE-Bench; this does not refute AlphaEvolve at much larger budgets and stronger starting programs.
+
 ## Open-source entry points
 
 | Project | Entry | What you can actually reproduce |

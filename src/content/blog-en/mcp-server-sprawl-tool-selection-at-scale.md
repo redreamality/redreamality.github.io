@@ -242,6 +242,8 @@ You pay for an MCP server not at hookup but on every later turn: more definition
 
 Before connecting the next MCP server, ask: how many tokens do its definitions cost, and could any of its tools be confused with existing ones?
 
+Latest: [Open-source personal agents on WeChat and Feishu: setup effort and running cost of CowAgent, QwenPaw, ZeroClaw and nanobot](/blog/cowagent-qwenpaw-zeroclaw-nanobot-wechat-feishu-deploy-cost/).
+
 ## References
 
 1. Zhenlong Dai et al. (Zhejiang University, Ant Group), "ToolSearcher: Optimizing Tool Selection at Scale via Reinforcement Learning," arXiv:2609.30906, 2026-09-25, NeurIPS 2026: <https://arxiv.org/abs/2609.30906>

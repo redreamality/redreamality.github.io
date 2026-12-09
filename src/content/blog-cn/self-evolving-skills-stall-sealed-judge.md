@@ -186,6 +186,8 @@ Which Failure 的价值不在某个结论，而在那本账。718,848 次执行�
 
 [^1]: 论文摘要写的是「近 90 万条轨迹」，公开账本是 718,848 行执行记录，其中 Default 预算 449,280 行，H4 诊断档 89,856 行。论文说按账本重算的 3,456 个重复级数值和源矩阵完全一致。
 
+最新进展见[进化搜索值不值它的 token：同一笔预算下，反复改一个程序赢了带档案的进化](/cn/blog/evolution-vs-refinement-token-budget/)：BranchCert 用随时有效的证书，只读约两成分数表就做出与全量打分相同的判决；它同样挡不住评测池里的捷径。
+
 ## 参考来源
 
 1. Jin et al., *Which Failure Does an Intervention Repair? When Agent Interventions Help, and Where Self-Evolving Skills Stall*, arXiv:2611.29290，2026-11-22：<https://arxiv.org/abs/2611.29290>；代码：<https://github.com/Zihan-Zoe/same-skill-different-harness>；账本：<https://huggingface.co/datasets/Zihan-Zoe/same-skill-different-harness>

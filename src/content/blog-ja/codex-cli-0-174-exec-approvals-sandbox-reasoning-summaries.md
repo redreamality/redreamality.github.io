@@ -203,6 +203,8 @@ approval_policy = "never"          # サンドボックス内だけで自動実�
 - HTTPS ゲートウェイでの `/models` の検出（HTTPS の base URL でだけ働く）、リモートプラグインの署名検証、サブエージェントの非同期メッセージ。
 - Windows の junction の修正、`codex fork` での継承。
 
+最新の動向は[Hermes Agent 1.0 実測：無人のターンは main に push できず、サブエージェントの 250 ステップ上限が消え、Gemini と MCP カタログがコア外へ](/ja/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)を参照。
+
 ## 参考資料
 
 1. Codex rust-v0.174.0 リリースノート：<https://github.com/openai/codex/releases/tag/rust-v0.174.0>

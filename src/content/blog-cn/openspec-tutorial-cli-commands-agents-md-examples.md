@@ -19,6 +19,8 @@ translatedFrom: 'openspec-tutorial-cli-commands-agents-md-examples'
 
 2026 年 11 月 30 日的 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/) 记录了 2.2.0 新增的 `/openspec` 路由 skill。
 
+2026 年 12 月 7 日的 [OpenSpec 2.3 实测：lifecycle actions 怎么配、什么时候触发，以及 update 不再动全局 skill](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/) 记录了 2.3.0 的 lifecycle actions，以及项目内 update 不再改全局 skill 的修复。
+
 Windows PowerShell 使用官方独立程序安装脚本：
 
 ```powershell

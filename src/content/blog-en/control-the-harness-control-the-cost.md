@@ -175,6 +175,8 @@ An enterprise AI bill is priced in two places: the model’s price sheet and the
 
 The action order is short: measure aggregate tokens and session shape → ship the short bundle and a one-hour cache → gateway + session-start / subagent-launch routing + a bring-your-own taxonomy → read pin-vs-route counterfactuals → then decide whether to climb to Owned. Control the harness, and you control the cost; the control plane can grow from within before you own the whole product.
 
+Latest: [Hermes Agent 1.0 tested: unattended turns can't push to main, subagents lose the 250-step cap, Gemini and the MCP catalog leave core](/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/).
+
 ## References
 
 [1] Arian Abbasi, Alan Aqrawi, Ted Kwartler. *Control the Harness, Control the Cost: Routing and Governing AI Coding Agents in the Enterprise*. arXiv:2609.28919, 24 September 2026. [abs](https://arxiv.org/abs/2609.28919) · [html](https://arxiv.org/html/2609.28919). Spend, populations, and savings in the paper come from public list prices, public session corpora, the authors’ own sessions, and an emulated enterprise; **they do not represent Accenture’s internal figures** (paper Disclaimer).

@@ -170,6 +170,8 @@ OpenCode 2.4.1 はどちらのハンドシェイクでもイベント拡張を�
 - `ask` ルールのもとで HTTP から shell automation を作った場合の挙動。
 - Amp の機能全般、Gemini CLI と Qwen Code の実セッションでのハンドシェイク、Codex App の automation。
 
+最新の動向は[Hermes Agent 1.0 実測：無人のターンは main に push できず、サブエージェントの 250 ステップ上限が消え、Gemini と MCP カタログがコア外へ](/ja/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)を参照。
+
 ## 参考資料
 
 1. OpenCode v2.4.0 changelog：<https://opencode.ai/changelog/v2.4.0>、GitHub release：<https://github.com/anomalyco/opencode/releases/tag/v2.4.0>

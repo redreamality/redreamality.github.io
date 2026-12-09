@@ -128,6 +128,8 @@ If you take only one design question from this piece, accept your harness with t
 
 Original: [Is sandboxing sufficient to contain rogue agents?](https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/) (Matthew Green, 2026-09-30).[1]
 
+Latest: [Hermes Agent 1.0 tested: unattended turns can't push to main, subagents lose the 250-step cap, Gemini and the MCP catalog leave core](/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/).
+
 ## References
 
 [1] Matthew Green. *Is sandboxing sufficient to contain rogue agents?* A Few Thoughts on Cryptographic Engineering, 2026-09-30. https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/

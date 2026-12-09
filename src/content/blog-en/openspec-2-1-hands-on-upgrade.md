@@ -32,6 +32,8 @@ This is the first post in our OpenSpec series. If you're new to the tool, start 
 
 2.2.0 (November 24) added an `/openspec` router skill. The upgrade only adds files. See [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/).
 
+2.3.0 (December 2) added lifecycle actions. If you have both global and project skills installed, upgrading means running `update` once inside the project and once outside it. See [OpenSpec 2.3 hands-on: how lifecycle actions are configured and when they fire, plus update no longer touching global skills](/blog/openspec-2-3-lifecycle-actions-hands-on/).
+
 ## Six releases, three that need action
 
 Our last check was 1.15.0 (October 24). In the three and a half weeks since, npm got 1.16.0, 1.16.1, 1.17.0, 2.0.0, 2.1.0 and 2.1.1. Most of that is fixes. Three releases ask something of you: 1.16.0 raised the Node floor for npm installs to 22, 2.0.0 changed where skills live, and 2.1.0 added global installs and changed what `init` does by default.

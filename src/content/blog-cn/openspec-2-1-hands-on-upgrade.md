@@ -31,6 +31,8 @@ series: openspec
 
 2.2.0（11 月 24 日）新增 `/openspec` 路由 skill，升级只加文件，见 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。
 
+2.3.0（12 月 2 日）新增 lifecycle actions；同时装了全局和项目 skill 的人，升级要在项目内外各跑一次 update，见 [OpenSpec 2.3 实测：lifecycle actions 怎么配、什么时候触发，以及 update 不再动全局 skill](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
+
 ## 六个版本里，要动手的只有三个
 
 本站上一篇写到 1.15.0（10 月 24 日）。之后三周多，npm 上依次出了 1.16.0、1.16.1、1.17.0、2.0.0、2.1.0、2.1.1。大部分是修复，真正需要你做点什么的是三处：1.16.0 把 npm 安装的 Node 下限提到 22，2.0.0 改了 skill 的存放方式，2.1.0 又加了全局安装并改了 `init` 的默认值。

@@ -524,6 +524,8 @@ HumanLayer 建议博客 AGENTS.md **< 60 行**；共识上限 < 300 行。
 
 共同内容放 AGENTS.md，Claude 专用内容放 CLAUDE.md。更新客户端、增加个人设置或换到另一个 worktree 后，再检查一次加载情况。维护指令时，也要考虑真正执行它的环境。
 
+最新进展见[pstack 0.15.51 实测：/no-prose 把 AGENTS.md 里的规则改写成 lint 和测试](/cn/blog/pstack-0-15-51-no-prose-hands-on/)。
+
 ---
 
 ## 参考资料

@@ -16,6 +16,8 @@ The installation guidance was checked on October 26, 2026 against [official psta
 
 Latest: [pstack 0.15.48 hands-on: /reframe teaches you what your problem is called](/blog/pstack-0-15-48-reframe-hands-on/).
 
+Latest: [pstack 0.15.51 hands-on: /no-prose turns the rules in your AGENTS.md into lints and tests](/blog/pstack-0-15-51-no-prose-hands-on/).
+
 <a id="host-compatibility"></a>
 
 ## Check your host before installing
@@ -202,6 +204,8 @@ The mapping below is this note's own arrangement by what each skill does. It isn
 `/correct` is close to the talk's ordering turned into a skill. It first reads recent commits, reverts, review comments, agent instruction files, and comments that explain workarounds, and it groups mistakes into classes. A class counts once it has happened twice. Then each class gets fixed at the highest level that works. First it tries architecture: give each piece of state one owner, give each task one supported way, hide internals so the wrong import fails outright, and delete old patterns agents would copy. If that doesn't work, it uses types. If bad code still compiles, it adds a lint or CI check whose error says which file, type, or function to use instead. Failing that, it writes a test. Docs and agent rules come last and are reserved for judgment calls, because nothing fails when an agent skips a rule.
 
 It also requires every new check to prove it fails on a real past mistake, and it keeps a table in the agent instruction file pairing each rule with whatever enforces it. If nothing enforces a rule and the mistake happens again, that counts as a repeat, and it gets fixed at a higher level in the same change. The guide adds one more line: human review isn't on this list, because a person having to catch the same mistake on every PR is exactly the problem this solves.
+
+Latest: [pstack 0.15.51 hands-on: /no-prose turns the rules in your AGENTS.md into lints and tests](/blog/pstack-0-15-51-no-prose-hands-on/).
 
 ### no-comments: comments get reviewed by someone who didn't write them
 

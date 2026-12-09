@@ -187,6 +187,8 @@ Next week: SealedLoop's training scripts, sealed tests applied to skill or harne
 
 [^1]: The abstract says "nearly 0.9 million trajectories"; the public ledger has 718,848 execution rows, of which 449,280 are Default-budget and 89,856 are the diagnostic H4 level. The paper states that all 3,456 repeat-level values recomputed from the ledger match its source matrix exactly.
 
+Latest: [Is evolution worth its tokens? On the same budget, refining one program beat archive-based evolution](/blog/evolution-vs-refinement-token-budget/), where BranchCert matches full-evaluation verdicts from about a fifth of the score table, and still cannot block shortcuts in the task pool.
+
 ## Sources
 
 1. Jin et al., *Which Failure Does an Intervention Repair? When Agent Interventions Help, and Where Self-Evolving Skills Stall*, arXiv:2611.29290, 2026-11-22: <https://arxiv.org/abs/2611.29290>; code: <https://github.com/Zihan-Zoe/same-skill-different-harness>; ledger: <https://huggingface.co/datasets/Zihan-Zoe/same-skill-different-harness>

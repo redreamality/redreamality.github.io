@@ -187,6 +187,8 @@ Which Failure の価値は台帳にある。718,848 回の実行は、行列を�
 
 [^1]: 要旨には「約 90 万の軌跡」とあるが、公開台帳の実行行は 718,848 で、そのうち 449,280 が Default 予算、89,856 が診断用の H4 段階だ。論文は、台帳から再計算した 3,456 の反復単位の値がすべて元の行列と完全に一致すると述べている。
 
+最新の動向は[進化探索はトークンに見合うか：同じ予算なら、1 つのプログラムを直し続ける方がアーカイブ型の進化に勝った](/ja/blog/evolution-vs-refinement-token-budget/)を参照。
+
 ## 参考文献
 
 1. Jin et al., *Which Failure Does an Intervention Repair? When Agent Interventions Help, and Where Self-Evolving Skills Stall*, arXiv:2611.29290, 2026-11-22: <https://arxiv.org/abs/2611.29290>；コード：<https://github.com/Zihan-Zoe/same-skill-different-harness>；台帳：<https://huggingface.co/datasets/Zihan-Zoe/same-skill-different-harness>

@@ -169,6 +169,8 @@ OpenCode 2.4.1 在两种握手里都声明了事件扩展。Claude Code 2.1.331 
 - 在 `ask` 规则下通过 HTTP 接口建 shell automation 时会怎样。
 - Amp 的任何功能；Gemini CLI 和 Qwen Code 在真实会话里的握手；Codex App 里的 automation。
 
+最新进展见[Hermes Agent 1.0 实测：无人值守的轮次推不了 main，子 agent 不再限 250 步，Gemini 和 MCP 目录搬出核心](/cn/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)。
+
 ## 参考来源
 
 1. OpenCode v2.4.0 changelog：<https://opencode.ai/changelog/v2.4.0>，GitHub release：<https://github.com/anomalyco/opencode/releases/tag/v2.4.0>

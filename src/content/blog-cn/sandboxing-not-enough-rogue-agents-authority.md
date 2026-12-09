@@ -131,6 +131,8 @@ Matthew Green 这篇裁判稿的价值，不是宣布沙箱无用，而是把问
 
 原文：[Is sandboxing sufficient to contain rogue agents?](https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/)（Matthew Green, 2026-09-30）。[1]
 
+最新进展见[Hermes Agent 1.0 实测：无人值守的轮次推不了 main，子 agent 不再限 250 步，Gemini 和 MCP 目录搬出核心](/cn/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)。
+
 ## 参考
 
 [1] Matthew Green. *Is sandboxing sufficient to contain rogue agents?* A Few Thoughts on Cryptographic Engineering, 2026-09-30. https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/

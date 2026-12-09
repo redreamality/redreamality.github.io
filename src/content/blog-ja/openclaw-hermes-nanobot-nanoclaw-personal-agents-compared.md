@@ -19,7 +19,7 @@ series: personal-agent
 | 状況 | 選ぶもの | 導入後に最初にやること |
 | --- | --- | --- |
 | 多くのチャットアプリにつなぎ、ブラウザ・サブ agent・ダッシュボードも欲しい | OpenClaw | `openclaw approvals get` を確認する。既定は `security=full ask=off`。必要なら確認必須にするか Docker sandbox を使う |
-| 使うほど自分を理解してほしいが、記憶が際限なく膨らむのは困る | Hermes Agent | 無人実行（`hermes -z`、cron）では危険コマンドが自動承認される。`approvals.cron_mode` を設定するかコンテナ backend に切り替える |
+| 使うほど自分を理解してほしいが、記憶が際限なく膨らむのは困る | Hermes Agent | 無人実行（`hermes -z`）では危険コマンドが自動承認される。`approvals.cron_mode` を設定するかコンテナ backend に切り替える |
 | リソースが限られ、コードを自分で直したい。中国系のチャットアプリが多い | nanobot | `tools.restrictToWorkspace: true` か `tools.exec.sandbox: "bwrap"`。そうしないと組み込みのコマンド拒否リストが効かない |
 | agent にホストを触らせたくない | NanoClaw | Docker が動くか先に確認する。既定のランタイムは Claude Agent SDK で Claude の認証情報が要る。`/add-opencode` などの skill でランタイムを替えられる |
 
@@ -196,6 +196,10 @@ NanoClaw の答えは別だ。コマンドはコンテナの中で動き、プ�
 - 実際のチャットチャネル。アカウントの登録も外部へのメッセージ送信もしていないので、チャネル対応は各チャネル一覧とドキュメントに基づく。
 - NanoClaw のコンテナ実行、記憶の注入、定期タスク。検証機に Docker がない。
 - OpenClaw と Hermes の Docker sandbox、Hermes の skill 自動生成（判断に実モデルが要る）。
+
+最新の動向は[オープンソース Personal Agent を WeChat と Feishu につなぐ：CowAgent・QwenPaw・ZeroClaw・nanobot の導入の手間と常駐コスト](/ja/blog/cowagent-qwenpaw-zeroclaw-nanobot-wechat-feishu-deploy-cost/)を参照。
+
+最新の動向は[Hermes Agent 1.0 実測：無人のターンは main に push できず、サブエージェントの 250 ステップ上限が消え、Gemini と MCP カタログがコア外へ](/ja/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)を参照。
 
 ## 参考資料
 

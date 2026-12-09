@@ -55,6 +55,8 @@ OpenSpec シリーズの 2 本目。前回の [OpenSpec 2.1 実地検証](/ja/bl
 - `answers.md`（35 行）：使い方や設定を聞かれたときに読むコマンド早見表。フラグに頼る前に `openspec <command> --help` で確認するよう agent に念を押している。
 - `without-skills.md`（38 行）：skill が入っていないときに読む。skill ごとに同等の CLI 手順が書いてある。apply なら `openspec instructions apply --json` が挙げるコンテキストファイルを読み、タスクを順にこなし、終わるたびに `- [ ]` を `- [x]` にする。archive ならタスクが全部終わっているか確かめ、終わっていないものがあればユーザーに聞いてから `openspec archive "<name>" --yes` を実行する。sync に対応するコマンドはないので、手でマージするかアーカイブするかのどちらかになる。
 
+2.3.0 以降、`without-skills.md` は削除された。必要な skill がないとき、ルーターはそのステップで止まり、インストールするよう案内する。詳しくは[OpenSpec 2.3 実地検証：lifecycle actions の書き方と発火タイミング、update がグローバル skill に触れなくなった件](/ja/blog/openspec-2-3-lifecycle-actions-hands-on/)を参照。
+
 「本体は短く、詳細は必要なときに読む」というこの形が、release の言う references だ。agent はもともと SKILL.md を先に読み、指示があれば別のファイルを開く。OpenSpec はそのファイルを skill と一緒にインストール・更新するようになった。[1]
 
 ## アップグレード：どちらの導入方法でもファイルが増えるだけ
@@ -144,6 +146,8 @@ agent は `without-skills.md` の verify の節に従い、タスクと spec を
 もっと注目したいのはメンテナー自身の方向性だ。PR #2298 は未マージの設計案で、どの skill も単独で仕事を終えられるようにしようと提案している。12 個のワークフローを 10 個にまとめて全部を既定で入れ、`openspec config profile` を廃止し、ルーターの `without-skills.md` もなくす。理由は、skill が任意だとどの skill もほかの skill があるかどうか分からないから、というものだ。[10] この案が実現すれば、本稿で試した CLI への切り替えは過渡的な設計だったということになるかもしれない。
 
 もう 1 つ、main にはマージ済みだがまだリリースされていないものがある。lifecycle actions（#2305、#2306、#2307、11 月 27〜29 日にマージ）だ。`openspec/config.yaml` の `lifecycle:` に名前付きの agent 向け指示を宣言して `change.create.before` や `change.apply.before` などのチェックポイントに結び付けると、propose、apply、archive の各 skill が適切なタイミングで実行する。`openspec lifecycle actions` コマンドも加わる。リリース待ちのバージョン PR（#2309）ではこれが 2.3.0 として並んでいる。[11] いずれもまだ npm には出ておらず、本稿では試していない。リリースされてから改めて書く。
+
+2.3.0（12 月 2 日）で lifecycle actions が正式にリリースされた。詳しくは[OpenSpec 2.3 実地検証：lifecycle actions の書き方と発火タイミング、update がグローバル skill に触れなくなった件](/ja/blog/openspec-2-3-lifecycle-actions-hands-on/)を参照。
 
 ## 試せなかったこと
 

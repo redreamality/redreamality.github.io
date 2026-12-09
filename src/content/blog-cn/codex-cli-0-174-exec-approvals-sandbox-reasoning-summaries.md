@@ -202,6 +202,8 @@ approval_policy = "never"          # 只在沙箱内自动执行
 - HTTPS 网关的 `/models` 发现（只对 HTTPS base URL 生效）、远程插件签名校验、子 agent 异步消息。
 - Windows 沙箱的 junction 修复，以及 `codex fork` 的继承。
 
+最新进展见[Hermes Agent 1.0 实测：无人值守的轮次推不了 main，子 agent 不再限 250 步，Gemini 和 MCP 目录搬出核心](/cn/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)。
+
 ## 参考来源
 
 1. Codex rust-v0.174.0 release notes：<https://github.com/openai/codex/releases/tag/rust-v0.174.0>

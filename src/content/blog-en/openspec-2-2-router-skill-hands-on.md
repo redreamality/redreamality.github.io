@@ -55,6 +55,8 @@ The three files in `references/` are opened only when SKILL.md says the task nee
 - `answers.md` (35 lines): read when the user asks how OpenSpec works or how to set something up. It's a command cheat sheet, and it tells the agent to check a flag against `openspec <command> --help` before relying on it.
 - `without-skills.md` (38 lines): read when a skill isn't installed. It gives the CLI equivalent of each skill. For apply, read the context files listed by `openspec instructions apply --json`, do the tasks in order, and change `- [ ]` to `- [x]` as each one is done. For archive, check that every task is finished, ask the user if anything isn't, then run `openspec archive "<name>" --yes`. Sync has no matching command, so it's either a manual merge or an archive.
 
+From 2.3.0, `without-skills.md` has been removed. When a needed skill is missing, the router now stops and tells you to install it. See [OpenSpec 2.3 hands-on: how lifecycle actions are configured and when they fire, plus update no longer touching global skills](/blog/openspec-2-3-lifecycle-actions-hands-on/).
+
 This "short main file, details on demand" layout is what the release calls references. Agents already read SKILL.md first and open other files when it points to them; OpenSpec now installs and updates those files along with the skill.[1]
 
 ## Upgrading: both install modes just add files
@@ -144,6 +146,8 @@ There were no router bug reports in the OpenSpec repo over the past week. The on
 The maintainers' own direction matters more. PR #2298 is an unmerged design brief proposing that every skill can finish its job on its own: 12 workflows become 10, all installed by default, `openspec config profile` goes away, and so does the router's `without-skills.md`. The stated reason is that optional skills mean no skill ever knows which others are installed.[10] If that brief lands, the CLI fallback tested here may turn out to be a transitional design.
 
 One more thing is already merged into main but not released: lifecycle actions (#2305, #2306, #2307, merged November 27 to 29). They let you declare named agent instructions under `lifecycle:` in `openspec/config.yaml` and attach them to checkpoints such as `change.create.before` and `change.apply.before`, which the propose, apply and archive skills then run at the right moment. There's also a new `openspec lifecycle actions` command. The pending release PR (#2309) lists this as 2.3.0.[11] None of it is on npm yet, so I haven't tested it. That's for a later post, after the release.
+
+2.3.0 (December 2) officially released lifecycle actions. See [OpenSpec 2.3 hands-on: how lifecycle actions are configured and when they fire, plus update no longer touching global skills](/blog/openspec-2-3-lifecycle-actions-hands-on/).
 
 ## What I didn't test
 

@@ -235,6 +235,8 @@ Claude Code 用户可以跳过这一节。Claude Code 的适配文档把默认�
 
 我的结论是：值得升级，而且 `/reframe` 值得放进你的日常流程。它便宜，每个会话只多约 50 token，用一次约 270 token。它也不碰你的代码，只帮你把需求说准，而需求说准往往是一个任务最难的那一步。0.15.48 加的候选问题步骤几乎每次都会触发，好在它说出来的另外两种读法通常都值得看一眼。存过规则文件的人，记得重跑一次 `/setup-pstack`，看它把哪些 Gemini 条目换成了 Neon。
 
+最新进展见[pstack 0.15.51 实测：/no-prose 把 AGENTS.md 里的规则改写成 lint 和测试](/cn/blog/pstack-0-15-51-no-prose-hands-on/)。
+
 ## 参考来源
 
 1. cursor/plugins PR #1324，feat(pstack): add /reframe to learn the expert words for what you're building：<https://github.com/cursor/plugins/pull/1324>

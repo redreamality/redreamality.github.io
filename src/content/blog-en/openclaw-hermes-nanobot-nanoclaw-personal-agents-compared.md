@@ -19,7 +19,7 @@ series: personal-agent
 | Your situation | Pick | First thing to do after install |
 | --- | --- | --- |
 | Many chat apps, plus a ready-made browser, subagents and dashboard | OpenClaw | Run `openclaw approvals get`. The default is `security=full ask=off`. Require approval, or turn on the Docker sandbox |
-| You want it to learn you over time without memory growing forever | Hermes Agent | Unattended runs (`hermes -z`, cron) auto-approve risky commands. Set `approvals.cron_mode` or use a container backend |
+| You want it to learn you over time without memory growing forever | Hermes Agent | Unattended runs (`hermes -z`) auto-approve risky commands. Set `approvals.cron_mode` or use a container backend |
 | Limited hardware, you want to edit the code, many Chinese chat apps | nanobot | Set `tools.restrictToWorkspace: true` or `tools.exec.sandbox: "bwrap"`. Otherwise the built-in command deny list is not applied |
 | You do not trust an agent on the host | NanoClaw | Check that the machine can run Docker. The default runtime is the Claude Agent SDK, which needs Claude credentials, or switch runtime with a skill such as `/add-opencode` |
 
@@ -196,6 +196,10 @@ Not tested:
 - Any real chat channel. No accounts were registered and no messages were sent out, so channel support is described from each channel list and the documentation.
 - NanoClaw's container runs, memory injection and scheduled tasks, because this machine has no Docker.
 - The Docker sandboxes in OpenClaw and Hermes, and automatic skill creation in Hermes, which needs a real model to decide.
+
+Latest: [Open-source personal agents on WeChat and Feishu: setup effort and running cost of CowAgent, QwenPaw, ZeroClaw and nanobot](/blog/cowagent-qwenpaw-zeroclaw-nanobot-wechat-feishu-deploy-cost/).
+
+Latest: [Hermes Agent 1.0 tested: unattended turns can't push to main, subagents lose the 250-step cap, Gemini and the MCP catalog leave core](/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/).
 
 ## References
 

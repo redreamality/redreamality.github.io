@@ -203,6 +203,8 @@ Not tested:
 - `/models` discovery on HTTPS gateways (it only applies to HTTPS base URLs), remote plugin signature checks, and async messages from subagents.
 - The Windows junction fix, and inheritance through `codex fork`.
 
+Latest: [Hermes Agent 1.0 tested: unattended turns can't push to main, subagents lose the 250-step cap, Gemini and the MCP catalog leave core](/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/).
+
 ## References
 
 1. Codex rust-v0.174.0 release notes: <https://github.com/openai/codex/releases/tag/rust-v0.174.0>

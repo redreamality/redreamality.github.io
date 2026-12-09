@@ -175,6 +175,8 @@ Table 4 一次只动一个假设时：
 
 可带走的动作顺序很短：先量聚合 token 与会话形状 → 配短包与一小时缓存 → 网关 + 会话起点/子代理启动路由 + 自带分类法 → 用反事实会计看「钉死 vs 路由」→ 再决定要不要爬到 Owned。控制 harness，才谈得上控制成本；控制面可以先从内部长出来，不必一上来自建整个产品。
 
+最新进展见[Hermes Agent 1.0 实测：无人值守的轮次推不了 main，子 agent 不再限 250 步，Gemini 和 MCP 目录搬出核心](/cn/blog/hermes-agent-1-0-unattended-guard-subagents-mcp/)。
+
 ## 参考文献
 
 [1] Arian Abbasi, Alan Aqrawi, Ted Kwartler. *Control the Harness, Control the Cost: Routing and Governing AI Coding Agents in the Enterprise*. arXiv:2609.28919, 2026-09-24. [abs](https://arxiv.org/abs/2609.28919) · [html](https://arxiv.org/html/2609.28919). 文中花费、人口与节约来自公开列表价、公开会话语料、作者自有会话与仿真企业；**不代表 Accenture 内部数字**（论文 Disclaimer）。

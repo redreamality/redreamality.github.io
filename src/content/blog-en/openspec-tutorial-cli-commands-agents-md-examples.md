@@ -17,6 +17,8 @@ The November 23, 2026 report, [OpenSpec 2.1 hands-on: /opsx commands are gone, s
 
 The November 30, 2026 [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/) records the `/openspec` router skill added in 2.2.0.
 
+The December 7, 2026 [OpenSpec 2.3 hands-on: how lifecycle actions are configured and when they fire, plus update no longer touching global skills](/blog/openspec-2-3-lifecycle-actions-hands-on/) covers the lifecycle actions in 2.3.0 and the fix that stops `update` inside a project from changing global skills.
+
 For Windows PowerShell, the official standalone installer is:
 
 ```powershell

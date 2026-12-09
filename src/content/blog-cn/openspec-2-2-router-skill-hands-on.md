@@ -54,6 +54,8 @@ series: openspec
 - `answers.md`（35 行）：用户问怎么用、怎么配置时读，是一份命令速查，还特别交代 agent 依赖某个参数前先用 `openspec <command> --help` 核对。
 - `without-skills.md`（38 行）：某个 skill 没装时读，按 skill 逐条写了等价的 CLI 做法。比如 apply 是读 `openspec instructions apply --json` 列出的上下文文件、按顺序做任务、每做完一项就把 `- [ ]` 改成 `- [x]`；archive 是先确认任务都完成，有没做完的先问用户，再跑 `openspec archive "<name>" --yes`。sync 没有对应命令，只能手动合并，或者干脆归档。
 
+2.3.0 起 `without-skills.md` 已删除，缺 skill 时 router 改为停下并提示安装，见 [OpenSpec 2.3 实测：lifecycle actions 怎么配、什么时候触发，以及 update 不再动全局 skill](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
+
 这种「主文件短、细节按需读」的写法，就是官方说的 references 机制。agent 本来就是先读 SKILL.md、再按指引打开其他文件，OpenSpec 只是把这些文件纳入了安装和更新。[1]
 
 ## 升级：全局和项目两种安装都只是加文件
@@ -143,6 +145,8 @@ verify 部分和第二次一样。到了归档，agent 先看了 `openspec archi
 更值得关注的是维护者自己的方向。PR #2298 是一份还没合并的设计简报，提议让每个 skill 都能独立完成自己的工作：12 个工作流收成 10 个，全部默认安装，`openspec config profile` 取消，router 的 `without-skills.md` 也一并去掉，理由正是「可选 skill 让每个 skill 都不知道别的 skill 在不在」。[10] 如果这份简报落地，本文测的 CLI 退路可能只是一个过渡设计。
 
 另一件事已经合进 main，但还没发版：lifecycle actions（#2305、#2306、#2307，11 月 27 日到 29 日合入）。它允许在 `openspec/config.yaml` 的 `lifecycle:` 下声明具名的 agent 指令，挂到 `change.create.before`、`change.apply.before` 等检查点上，由 propose、apply、archive 这些 skill 在对应时机执行，并新增 `openspec lifecycle actions` 命令。待发布的版本 PR（#2309）把它列为 2.3.0。[11] 这些都还没进 npm，本文没有测，等发版后再写。
+
+2.3.0（12 月 2 日）已正式发布 lifecycle actions，实测见 [OpenSpec 2.3 实测：lifecycle actions 怎么配、什么时候触发，以及 update 不再动全局 skill](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
 
 ## 没测到的
 

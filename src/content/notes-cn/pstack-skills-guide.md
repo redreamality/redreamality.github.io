@@ -15,6 +15,8 @@ pstack 是 Lauren Tan（[@poteto](https://x.com/poteto)）整理的一组工程 
 
 最新进展见[pstack 0.15.48 实测 /reframe：说不清要做什么时，先学会这一行怎么叫它](/cn/blog/pstack-0-15-48-reframe-hands-on/)。
 
+最新进展见[pstack 0.15.51 实测：/no-prose 把 AGENTS.md 里的规则改写成 lint 和测试](/cn/blog/pstack-0-15-51-no-prose-hands-on/)。
+
 <a id="host-compatibility"></a>
 
 ## 先确认自己的宿主能做什么
@@ -201,6 +203,8 @@ prompt 怎么写，指南给了五样东西：目标、能判对错的完成条�
 `/correct` 几乎就是演讲里那套顺序本身。它先读最近的 commit、回滚、review 评论、agent 说明文件，以及那些解释绕过办法的注释，把错误归成类，同一类出现两次才算数。然后每一类在「能管住的最高层」修：先试架构（每份状态只有一个 owner、每件事只有一种支持的做法、藏起内部实现让错误的 import 直接失败、删掉 agent 会照抄的旧写法）；不行就上类型，坏代码仍能编译，就加一条 lint 或 CI 检查，报错信息要直接说该改用哪个文件、类型或函数；再不行写测试；文档和 agent 规则放最后，只留给需要判断的事，因为 agent 跳过规则时什么都不会失败。
 
 它还要求每条新检查都要在一个真实的历史错误上证明自己会报错，并在 agent 说明文件里维护一张表，把每条规则和执行它的东西配对。一条规则如果没有任何东西在执行，下次再犯就算重复，要在同一个改动里往高处修。指南里还有一句：人工 review 不在这张清单上，因为每个 PR 都要人去抓同一个错，正是这件事要解决的问题。
+
+最新进展见[pstack 0.15.51 实测：/no-prose 把 AGENTS.md 里的规则改写成 lint 和测试](/cn/blog/pstack-0-15-51-no-prose-hands-on/)。
 
 ### no-comments：注释交给没写它的人审
 

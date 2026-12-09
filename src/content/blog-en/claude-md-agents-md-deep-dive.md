@@ -516,6 +516,8 @@ Record decisions the model cannot infer reliably, keep the loading path inspecta
 
 Put shared content in AGENTS.md and Claude-specific content in CLAUDE.md. After a client upgrade, a personal configuration change, or a move to another worktree, verify discovery again. Maintain the instructions together with the environment that executes them.
 
+Latest: [pstack 0.15.51 hands-on: /no-prose turns the rules in your AGENTS.md into lints and tests](/blog/pstack-0-15-51-no-prose-hands-on/).
+
 ---
 
 ## References

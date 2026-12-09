@@ -236,6 +236,8 @@ What didn't:
 
 My verdict: upgrade, and make `/reframe` part of how you start work. It costs about 50 tokens per session and about 270 per use. It never touches your code. It only helps you say what you want precisely, and that is often the hardest part of a task. The 0.15.48 candidate step fires on nearly every input, but the alternative readings it lists are usually worth a glance. If you saved a rule file, rerun `/setup-pstack` once and look at which Gemini entries it moved to Neon.
 
+Latest: [pstack 0.15.51 hands-on: /no-prose turns the rules in your AGENTS.md into lints and tests](/blog/pstack-0-15-51-no-prose-hands-on/).
+
 ## References
 
 1. cursor/plugins PR #1324, feat(pstack): add /reframe to learn the expert words for what you're building: <https://github.com/cursor/plugins/pull/1324>

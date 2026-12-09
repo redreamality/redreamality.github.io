@@ -79,6 +79,8 @@ AlphaEvolve has almost the same structure but changes a different object. It kee
 
 Together they show one thing: **where evaluation runs automatically and is hard to fool, archive plus search really does find things people missed.** Coding and math happen to be such places.
 
+Latest: [Is evolution worth its tokens? On the same budget, refining one program beat archive-based evolution](/blog/evolution-vs-refinement-token-budget/). When tokens are priced and search starts cold at a few hundred thousand tokens, archive evolution has not shown it is worth the price, and repeated refinement does at least as well.
+
 ## Evaluation: a rising score is not a new capability
 
 The most valuable papers of 2026 are the ones that go back and check whether "evolution" happened at all.

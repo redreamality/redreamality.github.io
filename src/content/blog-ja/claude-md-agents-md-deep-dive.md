@@ -484,6 +484,8 @@ AGENTS.mdに共通の構築、テスト、制約、既知の問題を置く。CL
 
 共通内容はAGENTS.mdへ、Claude専用の内容はCLAUDE.mdへ分ける。その上で、クライアントの更新、個人設定の追加、worktreeの移動をしたら、もう一度読み込みを確認する。指示の文章だけでなく、実行する環境まで含めて保守したい。
 
+最新の動向は[pstack 0.15.51 実機検証：/no-prose は AGENTS.md のルールを lint とテストに書き換える](/ja/blog/pstack-0-15-51-no-prose-hands-on/)を参照。
+
 <span id="references"></span>
 
 ## 参考資料
