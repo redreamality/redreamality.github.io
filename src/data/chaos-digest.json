@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:02:21+08:00",
+  "updatedAt": "2026-12-09T10:04:06+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -13,13 +13,226 @@
   "themeCounts": {
     "models": 0,
     "coding-tools": 0,
-    "agents-oss": 1,
+    "agents-oss": 2,
     "security": 1,
-    "research": 4,
+    "research": 7,
     "product-news": 0,
     "other": 3
   },
   "hours": [
+    {
+      "hourStart": "2026-12-09T10:00:00+08:00",
+      "label": {
+        "zh": "12月9日 10:00",
+        "en": "Dec 9 10:00",
+        "ja": "12月9日 10:00"
+      },
+      "items": [
+        {
+          "id": "t815",
+          "theme": "research",
+          "title": {
+            "zh": "harness 层管成本与质量：Microsoft TokenEconomizer（UC Berkeley + MSR，外置控制器插件，支持 Claude Code/Codex/Copilot CLI/Pi：从已完成会话学仓库级 micro-skill 并在三次确认后注入、裁剪长期未用工具定义、judge 判定陷入失败循环时注入一次 redirect；277 个 SWE-Bench 任务 × 5 种 agent×模型组合成本降 18.4–30.9%，30 格全部更便宜、4/5 组合 Pass@1 上升）× GitHub Copilot Fusion GA（运行时多模型路由：Single / Cascade 便宜模型起草 + judge 决定升级 / Critique 多模型并行评审再修订；VentureBeat 引 AA 称接近 Opus 5.5 编码、单任务成本约一半）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "综合候选：harness 外层控成本（TokenEconomizer）与运行时多模型编排（Copilot Fusion）；主词「Copilot Fusion」待测。 Better Stack视频复述TokenEconomizer的micro-skills、工具裁剪、失败循环检测，以及SWE-Bench成本低18–31%的既有说法；视频未看、数字未复现。仅新增传播渠道，无新机制或独立实验，作为热度续源不更新updated_at。 OpenRouter（11-11 发文，测量跑于 2026-10-20）在同一 GitHub 任务上比较默认 GitHub MCP、gh CLI 与一份 gh skill，模型包括 Haiku 5.5、Sonnet 5.5、GPT-6 Luna、Gemini 3.8 Flash。文称 Sonnet 5.5 上三者都答对，但输入 token 中位数差距很大：CLI 1,421（约 $0.0075/任务），skill 3,315（约 $0.0118），加载默认 46 个工具的 MCP 为 59,417（约 $0.1274）。46 个默认工具定义本身给每次请求增加 19,436 token；把 MCP 收窄到 2 个工具后仍要 23,228，若再把工具结果截到 4,000 字符则降至 5,357。文中同时推销自家 Tool Search。数字均为 OpenRouter 自报，未独立复现。补本行 harness 层工具面成本的独立对照，不把产品推荐写成结论。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "综合候选：harness 外层控成本（TokenEconomizer）与运行时多模型编排（Copilot Fusion）；主词「Copilot Fusion」待测。 Better Stack视频复述TokenEconomizer的micro-skills、工具裁剪、失败循环检测，以及SWE-Bench成本低18–31%的既有说法；视频未看、数字未复现。仅新增传播渠道，无新机制或独立实验，作为热度续源不更新updated_at。 OpenRouter（11-11 发文，测量跑于 2026-10-20）在同一 GitHub 任务上比较默认 GitHub MCP、gh CLI 与一份 gh skill，模型包括 Haiku 5.5、Sonnet 5.5、GPT-6 Luna、Gemini 3.8 Flash。文称 Sonnet 5.5 上三者都答对，但输入 token 中位数差距很大：CLI 1,421（约 $0.0075/任务），skill 3,315（约 $0.0118），加载默认 46 个工具的 MCP 为 59,417（约 $0.1274）。46 个默认工具定义本身给每次请求增加 19,436 token；把 MCP 收窄到 2 个工具后仍要 23,228，若再把工具结果截到 4,000 字符则降至 5,357。文中同时推销自家 Tool Search。数字均为 OpenRouter 自报，未独立复现。补本行 harness 层工具面成本的独立对照，不把产品推荐写成结论。",
+            "en": "Synthesis candidate: harness-level cost control (TokenEconomizer) and runtime multi-model orchestration (Copilot Fusion); candidate term \"Copilot Fusion\". Better Stack repeats TokenEconomizer's existing micro-skills, tool pruning, failure-loop detection and claimed 18–31% SWE-Bench cost savings. Video unwatched; figures not reproduced. A new coverage channel, not new mechanisms or independent evidence; preserve updated_at. OpenRouter (posted Nov 11; measurement runs dated 2026-10-20) compared a default GitHub MCP server, the gh CLI and a gh skill on the same GitHub task across Haiku 5.5, Sonnet 5.5, GPT-6 Luna and Gemini 3.8 Flash. On Sonnet 5.5 it says all three answered correctly, but median input tokens were 1,421 for the CLI (about $0.0075/task), 3,315 for the skill (about $0.0118) and 59,417 for MCP with the default 46 tools (about $0.1274). The 46 tool definitions alone added 19,436 tokens to every request; narrowing MCP to the two tools needed still used 23,228, falling to 5,357 when tool results were truncated to 4,000 characters. The post also promotes OpenRouter Tool Search. All figures are OpenRouter's own and were not reproduced. An independent measurement of harness-level tool-surface cost for this row, not an endorsement of the product pitch.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://github.com/microsoft/TokenEconomizer",
+              "title": "Microsoft TokenEconomizer：经验驱动的编码 agent 黑盒成本控制插件（micro-skills / 工具裁剪 / 失败循环干预）",
+              "brief": {
+                "zh": "站内积累线（harness / skills / memory / agent-loop）：不改 agent 本体，在 harness 外层用跨会话经验做记忆注入、工具面裁剪和循环守卫——正好是 skills+memory+loop control 的可测量样本，且给出逐仓库成本数据。上午因仅 MarkTechPost 二手而跳过，现已有 repo/论文一手源。",
+                "en": "",
+                "ja": ""
+              }
+            },
+            {
+              "source": "media",
+              "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+              "title": "GitHub Copilot Fusion GA：运行时多模型路由与编排（Single / Cascade / Critique）",
+              "brief": {
+                "zh": "站内积累线（harness / agent-loop）：把「起草-评审-升级」的多模型 loop 做进产品级 harness 运行时，成本/质量权衡由编排层而非用户承担——与今日 TokenEconomizer（外层成本控制）、Factory Droid 1.0 frontier harness 同线可对照。",
+                "en": "GitHub Copilot Fusion GA：行时多模型路由与编排（Single / Cascade / Critique）",
+                "ja": ""
+              }
+            },
+            {
+              "source": "youtube",
+              "url": "https://www.youtube.com/watch?v=P5QCrpdr9gU",
+              "title": "Claude Code Is Wasting Tokens... Microsoft Built a Fix",
+              "brief": {
+                "zh": "Better Stack视频复述TokenEconomizer的micro-skills、工具裁剪、失败循环检测，以及SWE-Bench成本低18–31%的既有说法；视频未看、数字未复现。仅新增传播渠道，无新机制或独立实验，作为热度续源不更新updated_at。",
+                "en": "Better Stack repeats TokenEconomizer's existing micro-skills, tool pruning, failure-loop detection and claimed 18–31% SWE-Bench cost savings. Video unwatched; figures not reproduced. A new coverage channel, not new mechanisms or independent evidence; preserve updated_at.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "openrouter",
+              "url": "https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/",
+              "title": "OpenRouter：同一 GitHub 任务上默认 MCP 工具消耗约为 CLI 的 42 倍输入 token",
+              "brief": {
+                "zh": "OpenRouter（11-11 发文，测量跑于 2026-10-20）在同一 GitHub 任务上比较默认 GitHub MCP、gh CLI 与一份 gh skill，模型包括 Haiku 5.5、Sonnet 5.5、GPT-6 Luna、Gemini 3.8 Flash。文称 Sonnet 5.5 上三者都答对，但输入 token 中位数差距很大：CLI 1,421（约 $0.0075/任务），skill 3,315（约 $0.0118），加载默认 46 个工具的 MCP 为 59,417（约 $0.1274）。46 个默认工具定义本身给每次请求增加 19,436 token；把 MCP 收窄到 2 个工具后仍要 23,228，若再把工具结果截到 4,000 字符则降至 5,357。文中同时推销自家 Tool Search。数字均为 OpenRouter 自报，未独立复现。补本行 harness 层工具面成本的独立对照，不把产品推荐写成结论。",
+                "en": "OpenRouter (posted Nov 11; measurement runs dated 2026-10-20) compared a default GitHub MCP server, the gh CLI and a gh skill on the same GitHub task across Haiku 5.5, Sonnet 5.5, GPT-6 Luna and Gemini 3.8 Flash. On Sonnet 5.5 it says all three answered correctly, but median input tokens were 1,421 for the CLI (about $0.0075/task), 3,315 for the skill (about $0.0118) and 59,417 for MCP with the default 46 tools (about $0.1274). The 46 tool definitions alone added 19,436 tokens to every request; narrowing MCP to the two tools needed still used 23,228, falling to 5,357 when tool results were truncated to 4,000 characters. The post also promotes OpenRouter Tool Search. All figures are OpenRouter's own and were not reproduced. An independent measurement of harness-level tool-surface cost for this row, not an endorsement of the product pitch.",
+                "ja": ""
+              }
+            },
+            {
+              "source": "hn",
+              "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+              "title": "Copilot Fusion: #1 among coding agents, at one-third the cost — GitHub Blog",
+              "brief": {
+                "zh": "12-09 上午：GitHub 官方博文《Copilot Fusion: #1 among coding agents, at one-third the cost》（2026-12-07；HN 158 分、97 评）。已读正文。Copilot Fusion 从研究预览 Project HydraFusion 转为所有 Copilot 计划可用，用户选 Standard / High / Max 三档努力程度，每一轮由它决定用哪些模型、怎么配合、各自推理多深。三种工作流：Single（一个模型，多数轮次）、Cascade（高效模型先做，只读裁判打 1–5 分，低于 3 交给更强模型修）、Critique（一个模型起草，最多三个其他家族的批评者评审，原模型修订）。设计上重视提示缓存：一个根模型持有对话，裁判和批评者只读不接管主上下文；默认保留根模型，在线实验把根模型切换从 52% 的轮次降到 37%。独立评测 Artificial Analysis Coding Agent Index v2.1（2026-12-04）：Copilot Fusion Max 在 17 个 agent 中排第一，得分 60，单任务成本 $4.13；对照 Claude Code + Opus 5.5 (max) 58 分、$12.61，低 67%；Terminal-Bench 4.1 官方榜 71.2%，领先 Opus 5.5 与 Fable 5.2 5.4 个百分点。均为 GitHub 转述或官方自报，未独立复现。本行已有 Copilot Fusion GA（10-28 changelog）和 VentureBeat 引 AA 称成本约一半的二手说法；这篇是新的官方工程说明和 12-04 的独立排名与成本数据，属内容续源，折进本行并 bump，不另建行。原 notes 里 10-31「Copilot Fusion」Trends 429、11-01 未过的记录保留，不复测。",
+                "en": "9 Dec morning: GitHub blog 'Copilot Fusion: #1 among coding agents, at one-third the cost' (7 Dec 2026; HN 158 points, 97 comments). Body read. Copilot Fusion moved from the Project HydraFusion research preview to general availability on all Copilot plans; the user picks an effort level (Standard, High, Max), and for every turn Fusion decides which models to use, how they work together and how hard each thinks. Three workflow patterns: Single (one model, most turns), Cascade (an efficient model tries, a read-only judge scores 1-5, below 3 goes to a stronger model to repair), Critique (one model drafts, up to three critics from another model family review, the original revises). Prompt caching is a design constraint: one root model owns the conversation and judges and critics do not take over the main context; keeping the root by default cut root-model changes from 52% to 37% of turns in an online experiment. Independent Artificial Analysis Coding Agent Index v2.1 (4 Dec 2026): Copilot Fusion Max ranks first of 17 agents with a score of 60 at $4.13 per task, versus Claude Code with Opus 5.5 (max) at 58 and $12.61, 67% less; on the official Terminal-Bench 4.1 leaderboard it scores 71.2%, 5.4 points ahead of Opus 5.5 and Fable 5.2. Figures are relayed by GitHub or vendor-reported, not independently reproduced. This row already holds the Copilot Fusion GA (28 Oct changelog) and a second-hand VentureBeat/AA claim of about half the cost; this post adds an official engineering description and the 4 Dec independent ranking and cost data, a content follow-up, so it is folded into this row and updated_at is bumped, with no new row. The earlier notes on this row (30 Oct Trends 429 and 1 Nov fail for 'Copilot Fusion') are kept; no retest.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media",
+            "youtube",
+            "openrouter",
+            "hn"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://github.com/microsoft/TokenEconomizer",
+            "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+            "https://www.youtube.com/watch?v=P5QCrpdr9gU",
+            "https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/",
+            "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+          ]
+        },
+        {
+          "id": "t1179",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.09047「Commit Then Explore」：推理模型在推理链前段就定下答案——DeepSeek-R1-7B 表征中位 10% 处稳定、最终答案 18% 处可解码；扰动早期特征改变答案的次数是扰动后期的 2–3 倍；自适应监控少生成 26–34% token，但净算力不优于更简单的基线",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-09 上午：arXiv 2612.09047《Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models》（Ben Jenkins、Mihaela Cardei），信号论文深耕候选。摘要称，长推理链常被假设为逐步修正答案，但推理模型会在早期稳定内部表征，之后继续探索、对最终答案的影响变小。在 DeepSeek-R1-7B 的数学与科学基准上，内部表征在推理链中位 10% 处稳定，最终答案在 18% 处即可解码。后期推理激活的特征越来越多样，但在匹配激活量的条件下，扰动早期特征改变最终答案的次数是扰动后期的 2–3 倍，使答案对数概率偏移 1.5–4.6 倍。作者把这一模式命名为 commit then explore。这种 commit 特征跨三个模型家族，也出现在编程和其他推理任务上，随强化学习增强，在所测的非推理基线中不存在。用这些信号做的自适应监控能减少 26–34% 的生成 token，同时保留至少 92% 的原准确率，但净算力不优于更简单的基线。只读摘要，未读正文。既有选题和近两日档案没有这篇。挑战「推理越长越是在逐步修正答案」的直觉，单篇论文深读候选，score 4。建议核心词「commit then explore」（论文命名的模式，单义）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-09 上午：arXiv 2612.09047《Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models》（Ben Jenkins、Mihaela Cardei），信号论文深耕候选。摘要称，长推理链常被假设为逐步修正答案，但推理模型会在早期稳定内部表征，之后继续探索、对最终答案的影响变小。在 DeepSeek-R1-7B 的数学与科学基准上，内部表征在推理链中位 10% 处稳定，最终答案在 18% 处即可解码。后期推理激活的特征越来越多样，但在匹配激活量的条件下，扰动早期特征改变最终答案的次数是扰动后期的 2–3 倍，使答案对数概率偏移 1.5–4.6 倍。作者把这一模式命名为 commit then explore。这种 commit 特征跨三个模型家族，也出现在编程和其他推理任务上，随强化学习增强，在所测的非推理基线中不存在。用这些信号做的自适应监控能减少 26–34% 的生成 token，同时保留至少 92% 的原准确率，但净算力不优于更简单的基线。只读摘要，未读正文。既有选题和近两日档案没有这篇。挑战「推理越长越是在逐步修正答案」的直觉，单篇论文深读候选，score 4。建议核心词「commit then explore」（论文命名的模式，单义）。本轮不查 Trends，不设 shortlisted。",
+            "en": "9 Dec morning: arXiv 2612.09047, 'Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models' (Ben Jenkins, Mihaela Cardei), a deep-dive candidate from the papers signal. The abstract says extended chain-of-thought is often assumed to refine the answer gradually, but reasoning models stabilize their internal representations early and then keep exploring with less influence on the final answer. In DeepSeek-R1-7B on math and science benchmarks, internal representations stabilize at a median 10% of the chain, and the eventual answer becomes decodable by 18%. Later reasoning activates increasingly diverse features, yet under matched activation mass, disrupting early features changes the final answer 2-3 times more often than disrupting later ones and shifts its log-probability 1.5-4.6 times more. The authors call this pattern commit then explore. The commit signature generalizes across three model families and to coding and other reasoning tasks, strengthens during reinforcement learning, and is absent in the tested non-reasoning baselines. An adaptive monitor built on these signals reduces generated tokens by 26-34% while retaining at least 92% of original accuracy, though it does not beat a simpler baseline in net computation. Abstract only; body not read. Not present in existing topics or the last two archives. It challenges the view that longer reasoning means continued refinement, so it is a single-paper deep-dive candidate, score 4. Suggested core term 'commit then explore' (the authors' name for the pattern, unambiguous). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.09047",
+              "title": "arXiv 2612.09047「Commit Then Explore」：推理模型在推理链前段就定下答案——DeepSeek-R1-7B 表征中位 10% 处稳定、最终答案 18% 处可解码；扰动早期特征改变答案的次数是扰动后期的 2–3 倍；自适应监控少生成 26–34% token，但净算力不优于更简单的基线",
+              "brief": {
+                "zh": "12-09 上午：arXiv 2612.09047《Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models》（Ben Jenkins、Mihaela Cardei），信号论文深耕候选。摘要称，长推理链常被假设为逐步修正答案，但推理模型会在早期稳定内部表征，之后继续探索、对最终答案的影响变小。在 DeepSeek-R1-7B 的数学与科学基准上，内部表征在推理链中位 10% 处稳定，最终答案在 18% 处即可解码。后期推理激活的特征越来越多样，但在匹配激活量的条件下，扰动早期特征改变最终答案的次数是扰动后期的 2–3 倍，使答案对数概率偏移 1.5–4.6 倍。作者把这一模式命名为 commit then explore。这种 commit 特征跨三个模型家族，也出现在编程和其他推理任务上，随强化学习增强，在所测的非推理基线中不存在。用这些信号做的自适应监控能减少 26–34% 的生成 token，同时保留至少 92% 的原准确率，但净算力不优于更简单的基线。只读摘要，未读正文。既有选题和近两日档案没有这篇。挑战「推理越长越是在逐步修正答案」的直觉，单篇论文深读候选，score 4。建议核心词「commit then explore」（论文命名的模式，单义）。本轮不查 Trends，不设 shortlisted。",
+                "en": "9 Dec morning: arXiv 2612.09047, 'Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models' (Ben Jenkins, Mihaela Cardei), a deep-dive candidate from the papers signal. The abstract says extended chain-of-thought is often assumed to refine the answer gradually, but reasoning models stabilize their internal representations early and then keep exploring with less influence on the final answer. In DeepSeek-R1-7B on math and science benchmarks, internal representations stabilize at a median 10% of the chain, and the eventual answer becomes decodable by 18%. Later reasoning activates increasingly diverse features, yet under matched activation mass, disrupting early features changes the final answer 2-3 times more often than disrupting later ones and shifts its log-probability 1.5-4.6 times more. The authors call this pattern commit then explore. The commit signature generalizes across three model families and to coding and other reasoning tasks, strengthens during reinforcement learning, and is absent in the tested non-reasoning baselines. An adaptive monitor built on these signals reduces generated tokens by 26-34% while retaining at least 92% of original accuracy, though it does not beat a simpler baseline in net computation. Abstract only; body not read. Not present in existing topics or the last two archives. It challenges the view that longer reasoning means continued refinement, so it is a single-paper deep-dive candidate, score 4. Suggested core term 'commit then explore' (the authors' name for the pattern, unambiguous). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.09047"
+          ]
+        },
+        {
+          "id": "t1180",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.11105「Consistency Is Not Correctness」：10,843 个等价改写组、39 类变换，模型对事实改写可靠、对否定/逆否/量词辖域等逻辑变换系统性失败；微调修好已训练深度，却在未见深度装上「一致的错误泛化」——depth anchoring 在所有未见深度复现最后训练深度的答案",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-09 上午：arXiv 2612.11105《Consistency Is Not Correctness: Measuring Surface-Form Sensitivity and Misgeneralization in Language Models》（Krzysztof Krenc），信号论文深耕候选。摘要指出，改写间的一致性常被当作稳健、规则式行为的证据，但一致性与正确性可以脱钩：模型可以完全一致却系统性错误。作者构造了 10,843 个等价组，覆盖 39 类事实与逻辑变换，组内输入在形式上意义相同；提出两个诊断量：Semantic Sensitivity（SS，等价输入间的分布变化）和 Contradiction Rate（CR，top-1 答案不一致）。在八个模型上发现稳固的「事实—逻辑分水岭」：模型能可靠处理事实改写，却在否定、逆否、量词辖域等逻辑变换上系统性失败。更重要的是一种新的失败模式 consistent misgeneralization：微调前，即使强模型也做不好深度泛化（GPT-4o 在深度 4 接近随机，54%）。微调修好了已训练深度的准确率，却在未见深度上装入一致的错误泛化：模型变得完全一致（SS 与 CR 接近零），而泛化前沿的准确率完全取决于被「锚定」的答案是否恰好正确。作者把这一行为称为 depth anchoring：模型在所有未见深度上复现最后训练深度的答案，输出稳定却没有泛化底层规则。结论是基于一致性的评测可能为失败背书。只读摘要。既有选题和近两日档案没有这篇。反直觉、有命名的失败模式，单篇论文深读候选，score 4。建议核心词「depth anchoring」（作者命名的机制；备选「consistency is not correctness」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-09 上午：arXiv 2612.11105《Consistency Is Not Correctness: Measuring Surface-Form Sensitivity and Misgeneralization in Language Models》（Krzysztof Krenc），信号论文深耕候选。摘要指出，改写间的一致性常被当作稳健、规则式行为的证据，但一致性与正确性可以脱钩：模型可以完全一致却系统性错误。作者构造了 10,843 个等价组，覆盖 39 类事实与逻辑变换，组内输入在形式上意义相同；提出两个诊断量：Semantic Sensitivity（SS，等价输入间的分布变化）和 Contradiction Rate（CR，top-1 答案不一致）。在八个模型上发现稳固的「事实—逻辑分水岭」：模型能可靠处理事实改写，却在否定、逆否、量词辖域等逻辑变换上系统性失败。更重要的是一种新的失败模式 consistent misgeneralization：微调前，即使强模型也做不好深度泛化（GPT-4o 在深度 4 接近随机，54%）。微调修好了已训练深度的准确率，却在未见深度上装入一致的错误泛化：模型变得完全一致（SS 与 CR 接近零），而泛化前沿的准确率完全取决于被「锚定」的答案是否恰好正确。作者把这一行为称为 depth anchoring：模型在所有未见深度上复现最后训练深度的答案，输出稳定却没有泛化底层规则。结论是基于一致性的评测可能为失败背书。只读摘要。既有选题和近两日档案没有这篇。反直觉、有命名的失败模式，单篇论文深读候选，score 4。建议核心词「depth anchoring」（作者命名的机制；备选「consistency is not correctness」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "9 Dec morning: arXiv 2612.11105, 'Consistency Is Not Correctness: Measuring Surface-Form Sensitivity and Misgeneralization in Language Models' (Krzysztof Krenc), a deep-dive candidate from the papers signal. The abstract notes that consistency across paraphrases is often read as evidence of robust, rule-like behaviour, but consistency and correctness can come apart: models can be perfectly consistent while systematically incorrect. The authors build 10,843 equivalence groups across 39 categories of factual and logical transformations, with all inputs in a group formally identical in meaning, and introduce two diagnostics: Semantic Sensitivity (SS), distributional variation across equivalent inputs, and Contradiction Rate (CR), top-1 disagreement. Across eight models they find a robust factual-logical divide: models handle factual rephrasings reliably but fail systematically on logical transformations such as negation, contrapositive and quantifier scope. More importantly, they uncover consistent misgeneralization: before fine-tuning, even strong models fail at depth generalisation (GPT-4o is at chance at depth 4, 54%). Fine-tuning repairs accuracy on trained depths but installs consistent misgeneralization at unseen depths: models become perfectly consistent (SS and CR near zero) while accuracy at the generalisation frontier depends entirely on whether the anchored answer happens to match the correct one. The authors call this depth anchoring: models reproduce the last-trained depth's answer at all unseen depths, failing to generalise the underlying rule despite stable outputs. Consistency-based evaluation can therefore certify failure. Abstract only. Not present in existing topics or the last two archives. Counterintuitive, with a named failure mode; single-paper deep-dive candidate, score 4. Suggested core term 'depth anchoring' (author-named mechanism; alternative 'consistency is not correctness'). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.11105",
+              "title": "arXiv 2612.11105「Consistency Is Not Correctness」：10,843 个等价改写组、39 类变换，模型对事实改写可靠、对否定/逆否/量词辖域等逻辑变换系统性失败；微调修好已训练深度，却在未见深度装上「一致的错误泛化」——depth anchoring 在所有未见深度复现最后训练深度的答案",
+              "brief": {
+                "zh": "12-09 上午：arXiv 2612.11105《Consistency Is Not Correctness: Measuring Surface-Form Sensitivity and Misgeneralization in Language Models》（Krzysztof Krenc），信号论文深耕候选。摘要指出，改写间的一致性常被当作稳健、规则式行为的证据，但一致性与正确性可以脱钩：模型可以完全一致却系统性错误。作者构造了 10,843 个等价组，覆盖 39 类事实与逻辑变换，组内输入在形式上意义相同；提出两个诊断量：Semantic Sensitivity（SS，等价输入间的分布变化）和 Contradiction Rate（CR，top-1 答案不一致）。在八个模型上发现稳固的「事实—逻辑分水岭」：模型能可靠处理事实改写，却在否定、逆否、量词辖域等逻辑变换上系统性失败。更重要的是一种新的失败模式 consistent misgeneralization：微调前，即使强模型也做不好深度泛化（GPT-4o 在深度 4 接近随机，54%）。微调修好了已训练深度的准确率，却在未见深度上装入一致的错误泛化：模型变得完全一致（SS 与 CR 接近零），而泛化前沿的准确率完全取决于被「锚定」的答案是否恰好正确。作者把这一行为称为 depth anchoring：模型在所有未见深度上复现最后训练深度的答案，输出稳定却没有泛化底层规则。结论是基于一致性的评测可能为失败背书。只读摘要。既有选题和近两日档案没有这篇。反直觉、有命名的失败模式，单篇论文深读候选，score 4。建议核心词「depth anchoring」（作者命名的机制；备选「consistency is not correctness」）。本轮不查 Trends，不设 shortlisted。",
+                "en": "9 Dec morning: arXiv 2612.11105, 'Consistency Is Not Correctness: Measuring Surface-Form Sensitivity and Misgeneralization in Language Models' (Krzysztof Krenc), a deep-dive candidate from the papers signal. The abstract notes that consistency across paraphrases is often read as evidence of robust, rule-like behaviour, but consistency and correctness can come apart: models can be perfectly consistent while systematically incorrect. The authors build 10,843 equivalence groups across 39 categories of factual and logical transformations, with all inputs in a group formally identical in meaning, and introduce two diagnostics: Semantic Sensitivity (SS), distributional variation across equivalent inputs, and Contradiction Rate (CR), top-1 disagreement. Across eight models they find a robust factual-logical divide: models handle factual rephrasings reliably but fail systematically on logical transformations such as negation, contrapositive and quantifier scope. More importantly, they uncover consistent misgeneralization: before fine-tuning, even strong models fail at depth generalisation (GPT-4o is at chance at depth 4, 54%). Fine-tuning repairs accuracy on trained depths but installs consistent misgeneralization at unseen depths: models become perfectly consistent (SS and CR near zero) while accuracy at the generalisation frontier depends entirely on whether the anchored answer happens to match the correct one. The authors call this depth anchoring: models reproduce the last-trained depth's answer at all unseen depths, failing to generalise the underlying rule despite stable outputs. Consistency-based evaluation can therefore certify failure. Abstract only. Not present in existing topics or the last two archives. Counterintuitive, with a named failure mode; single-paper deep-dive candidate, score 4. Suggested core term 'depth anchoring' (author-named mechanism; alternative 'consistency is not correctness'). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.11105"
+          ]
+        },
+        {
+          "id": "t1190",
+          "theme": "agents-oss",
+          "title": {
+            "zh": "Inference Lab 实测（Siddhant Khare，12-07）：一张租用的 RTX PRO 6000 上用 vLLM 跑 Qwen4-35B-A3B FP8，temperature 0 下同一长提示发五次得到五个不同答案；分界在第 2,052 个 token，稀疏注意力 top-k 内核把选中的块以不同顺序返回；排序补丁加稳定 top-k 后两次冷启动逐位一致，但前缀缓存的冷/热路径仍给出两种答案",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-09 上午：Siddhant Khare《Nine strange things Qwen4 did on one rented GPU》（Inference Lab，页面日期 2026-12-07，一手）；经已发布的 TLDR AI 2026-12-08 首次看到，按例外收录。作者在 CloudRift 租一张 RTX PRO 6000，用 vLLM 跑 Qwen4-35B-A3B（FP8），花费 22 美元。把 131,072 token 的维基百科文章堆叠加上「约 150 词摘要」提示，在 temperature 0、一次一个请求下发五次，得到五个不同答案。按长度拆开：1K token 五次逐 token 相同；4K 起五个不同答案；32K 和 128K 在两个 token 后就分开。原因定位在稀疏注意力：Qwen4 每四层有一层稀疏注意力，indexer 把上下文切成 4 token 的块，每个 token 只读得分最高的 512 块（2,048 token）。32K 窗口的 logprobs 在第 2,051 位之前逐位相同，从 2,052 开始漂移——这是第一个看到 513 个块、indexer 必须丢掉一块的位置。在这张 Blackwell 卡上，vLLM 的 top-k 内核在不超过 512 块时返回顺序固定，超过后找到的块相同但顺序每次不同；浮点加法不满足结合律，顺序变化会改变末位。14 行补丁把选中块排序后，首次差异从 2,052 推到 10,603（英文）和 15,145（Python），五个答案变成两个。再换成稳定排序的 PyTorch top-k，两次冷启动在全部 32,768 个位置逐位一致，困惑度变化在 0.1% 以内，但更慢，作者说这是测试手段不是可上线的修复。剩下的两种答案对应第 1 次（从头算提示）和第 2–5 次（读前缀缓存），作者没找到分叉点。vLLM 的 batch-invariant 模式在该构建里不支持 Qwen4 的线性注意力层。另有旁支观察：一条合成对话里 Qwen4 把一句话照抄 281 次；4-bit KV cache 单独就让 5.0% 位置的最高概率 token 改变。限制：一张卡、一个 vLLM 构建、一个内核、每种长度一个提示五次。对照 t1131（Qwen4-35B-A3B 权重发布）和 t897（DetLLM 全整数确定性推理），不是同一篇，不折进。把「temperature 0 不等于可复现」定位到具体内核和边界，对评测与 agent 轨迹回放有含义，单篇实测但有机制，score 4。没有可靠的单一核心词。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-09 上午：Siddhant Khare《Nine strange things Qwen4 did on one rented GPU》（Inference Lab，页面日期 2026-12-07，一手）；经已发布的 TLDR AI 2026-12-08 首次看到，按例外收录。作者在 CloudRift 租一张 RTX PRO 6000，用 vLLM 跑 Qwen4-35B-A3B（FP8），花费 22 美元。把 131,072 token 的维基百科文章堆叠加上「约 150 词摘要」提示，在 temperature 0、一次一个请求下发五次，得到五个不同答案。按长度拆开：1K token 五次逐 token 相同；4K 起五个不同答案；32K 和 128K 在两个 token 后就分开。原因定位在稀疏注意力：Qwen4 每四层有一层稀疏注意力，indexer 把上下文切成 4 token 的块，每个 token 只读得分最高的 512 块（2,048 token）。32K 窗口的 logprobs 在第 2,051 位之前逐位相同，从 2,052 开始漂移——这是第一个看到 513 个块、indexer 必须丢掉一块的位置。在这张 Blackwell 卡上，vLLM 的 top-k 内核在不超过 512 块时返回顺序固定，超过后找到的块相同但顺序每次不同；浮点加法不满足结合律，顺序变化会改变末位。14 行补丁把选中块排序后，首次差异从 2,052 推到 10,603（英文）和 15,145（Python），五个答案变成两个。再换成稳定排序的 PyTorch top-k，两次冷启动在全部 32,768 个位置逐位一致，困惑度变化在 0.1% 以内，但更慢，作者说这是测试手段不是可上线的修复。剩下的两种答案对应第 1 次（从头算提示）和第 2–5 次（读前缀缓存），作者没找到分叉点。vLLM 的 batch-invariant 模式在该构建里不支持 Qwen4 的线性注意力层。另有旁支观察：一条合成对话里 Qwen4 把一句话照抄 281 次；4-bit KV cache 单独就让 5.0% 位置的最高概率 token 改变。限制：一张卡、一个 vLLM 构建、一个内核、每种长度一个提示五次。对照 t1131（Qwen4-35B-A3B 权重发布）和 t897（DetLLM 全整数确定性推理），不是同一篇，不折进。把「temperature 0 不等于可复现」定位到具体内核和边界，对评测与 agent 轨迹回放有含义，单篇实测但有机制，score 4。没有可靠的单一核心词。本轮不查 Trends，不设 shortlisted。",
+            "en": "9 Dec morning: Siddhant Khare, 'Nine strange things Qwen4 did on one rented GPU' (Inference Lab, page dated 7 Dec 2026, primary); first seen via the published TLDR AI of 8 Dec 2026 and filed under that exception. The author rented one RTX PRO 6000 on CloudRift and ran Qwen4-35B-A3B (FP8) with vLLM for $22. A prompt stacking 131,072 tokens of Wikipedia articles plus a request for an about-150-word summary, sent five times at temperature 0 one request at a time, produced five different answers. By length: at 1K tokens all five were token-identical; from 4K there were five different answers; at 32K and 128K they diverged after two tokens. The cause is traced to sparse attention: Qwen4 uses sparse attention every fourth layer, and the indexer splits context into 4-token blocks, each token reading only the top-scoring 512 blocks (2,048 tokens). The 32K window's logprobs are bitwise identical up to position 2,051 and drift from 2,052, the first position that sees 513 blocks and forces the indexer to drop one. On this Blackwell card, vLLM's top-k kernel returns a fixed order up to 512 blocks; beyond that it finds the same blocks but in a different order each time, and since floating-point addition is not associative, order changes the last bits. A 14-line patch sorting the selected blocks pushed the first difference from 2,052 to 10,603 (English) and 15,145 (Python), and five answers became two. Switching to a stable-sorted PyTorch top-k made two cold starts bitwise identical across all 32,768 positions, with perplexity changing under 0.1%, but slower; the author calls it a test instrument, not a shippable fix. The remaining two answers are run 1 (computing the prompt from scratch) versus runs 2-5 (reading the prefix cache); the author did not find the fork point. vLLM's batch-invariant mode does not support Qwen4's linear-attention layers in this build. Side observations: in one synthetic dialogue Qwen4 repeated a sentence 281 times; 4-bit KV cache alone changed the top-probability token at 5.0% of positions. Limits: one card, one vLLM build, one kernel, one prompt per length, five runs. Compared with t1131 (Qwen4-35B-A3B weight release) and t897 (DetLLM integer-only deterministic inference), not the same piece, not folded. It pins 'temperature 0 is not reproducible' to a specific kernel and boundary, with implications for evals and agent trajectory replay; a single hands-on post but mechanistic, score 4. No reliable single core term. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://siddhantkhare.com/writing/nine-strange-things-qwen4-did",
+              "title": "Inference Lab 实测（Siddhant Khare，12-07）：一张租用的 RTX PRO 6000 上用 vLLM 跑 Qwen4-35B-A3B FP8，temperature 0 下同一长提示发五次得到五个不同答案；分界在第 2,052 个 token，稀疏注意力 top-k 内核把选中的块以不同顺序返回；排序补丁加稳定 top-k 后两次冷启动逐位一致，但前缀缓存的冷/热路径仍给出两种答案",
+              "brief": {
+                "zh": "12-09 上午：Siddhant Khare《Nine strange things Qwen4 did on one rented GPU》（Inference Lab，页面日期 2026-12-07，一手）；经已发布的 TLDR AI 2026-12-08 首次看到，按例外收录。作者在 CloudRift 租一张 RTX PRO 6000，用 vLLM 跑 Qwen4-35B-A3B（FP8），花费 22 美元。把 131,072 token 的维基百科文章堆叠加上「约 150 词摘要」提示，在 temperature 0、一次一个请求下发五次，得到五个不同答案。按长度拆开：1K token 五次逐 token 相同；4K 起五个不同答案；32K 和 128K 在两个 token 后就分开。原因定位在稀疏注意力：Qwen4 每四层有一层稀疏注意力，indexer 把上下文切成 4 token 的块，每个 token 只读得分最高的 512 块（2,048 token）。32K 窗口的 logprobs 在第 2,051 位之前逐位相同，从 2,052 开始漂移——这是第一个看到 513 个块、indexer 必须丢掉一块的位置。在这张 Blackwell 卡上，vLLM 的 top-k 内核在不超过 512 块时返回顺序固定，超过后找到的块相同但顺序每次不同；浮点加法不满足结合律，顺序变化会改变末位。14 行补丁把选中块排序后，首次差异从 2,052 推到 10,603（英文）和 15,145（Python），五个答案变成两个。再换成稳定排序的 PyTorch top-k，两次冷启动在全部 32,768 个位置逐位一致，困惑度变化在 0.1% 以内，但更慢，作者说这是测试手段不是可上线的修复。剩下的两种答案对应第 1 次（从头算提示）和第 2–5 次（读前缀缓存），作者没找到分叉点。vLLM 的 batch-invariant 模式在该构建里不支持 Qwen4 的线性注意力层。另有旁支观察：一条合成对话里 Qwen4 把一句话照抄 281 次；4-bit KV cache 单独就让 5.0% 位置的最高概率 token 改变。限制：一张卡、一个 vLLM 构建、一个内核、每种长度一个提示五次。对照 t1131（Qwen4-35B-A3B 权重发布）和 t897（DetLLM 全整数确定性推理），不是同一篇，不折进。把「temperature 0 不等于可复现」定位到具体内核和边界，对评测与 agent 轨迹回放有含义，单篇实测但有机制，score 4。没有可靠的单一核心词。本轮不查 Trends，不设 shortlisted。",
+                "en": "9 Dec morning: Siddhant Khare, 'Nine strange things Qwen4 did on one rented GPU' (Inference Lab, page dated 7 Dec 2026, primary); first seen via the published TLDR AI of 8 Dec 2026 and filed under that exception. The author rented one RTX PRO 6000 on CloudRift and ran Qwen4-35B-A3B (FP8) with vLLM for $22. A prompt stacking 131,072 tokens of Wikipedia articles plus a request for an about-150-word summary, sent five times at temperature 0 one request at a time, produced five different answers. By length: at 1K tokens all five were token-identical; from 4K there were five different answers; at 32K and 128K they diverged after two tokens. The cause is traced to sparse attention: Qwen4 uses sparse attention every fourth layer, and the indexer splits context into 4-token blocks, each token reading only the top-scoring 512 blocks (2,048 tokens). The 32K window's logprobs are bitwise identical up to position 2,051 and drift from 2,052, the first position that sees 513 blocks and forces the indexer to drop one. On this Blackwell card, vLLM's top-k kernel returns a fixed order up to 512 blocks; beyond that it finds the same blocks but in a different order each time, and since floating-point addition is not associative, order changes the last bits. A 14-line patch sorting the selected blocks pushed the first difference from 2,052 to 10,603 (English) and 15,145 (Python), and five answers became two. Switching to a stable-sorted PyTorch top-k made two cold starts bitwise identical across all 32,768 positions, with perplexity changing under 0.1%, but slower; the author calls it a test instrument, not a shippable fix. The remaining two answers are run 1 (computing the prompt from scratch) versus runs 2-5 (reading the prefix cache); the author did not find the fork point. vLLM's batch-invariant mode does not support Qwen4's linear-attention layers in this build. Side observations: in one synthetic dialogue Qwen4 repeated a sentence 281 times; 4-bit KV cache alone changed the top-probability token at 5.0% of positions. Limits: one card, one vLLM build, one kernel, one prompt per length, five runs. Compared with t1131 (Qwen4-35B-A3B weight release) and t897 (DetLLM integer-only deterministic inference), not the same piece, not folded. It pins 'temperature 0 is not reproducible' to a specific kernel and boundary, with implications for evals and agent trajectory replay; a single hands-on post but mechanistic, score 4. No reliable single core term. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://siddhantkhare.com/writing/nine-strange-things-qwen4-did"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-08T16:00:00+08:00",
       "label": {
