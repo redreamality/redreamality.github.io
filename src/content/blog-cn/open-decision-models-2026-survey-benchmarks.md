@@ -210,3 +210,5 @@ JevBench 的 API 榜给了一个干净的对照：GPT-6 Luna 低推理档能力�
 27. Alex Molas. *Jev can't be calibrated*. https://www.alexmolas.com/2026/09/23/jev-cant-be-calibrated.html
 28. bartowski. *Cloudflare_clef-flash-GGUF* model card. https://huggingface.co/bartowski/Cloudflare_clef-flash-GGUF
 29. u/3VITAERC. *Benchmarking decision models is fun: Clef Q8 vs Jev* (Reddit r/LocalLLaMA; body not retrievable, no figures cited). https://www.reddit.com/r/LocalLLaMA/comments/1wxloam/benchmarking_decision_models_is_fun_clef_q8_vs_jev/
+
+最新进展见：[《Jev 的概率什么时候能信：校准修得回来，区分能力修不回来》](/cn/blog/jev-probability-calibration-vs-discrimination/)

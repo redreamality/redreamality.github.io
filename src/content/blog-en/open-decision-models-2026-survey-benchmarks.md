@@ -211,3 +211,5 @@ No data, a decision on the critical path, many questions about one state: use a 
 27. Alex Molas. *Jev can't be calibrated*. https://www.alexmolas.com/2026/09/23/jev-cant-be-calibrated.html
 28. bartowski. *Cloudflare_clef-flash-GGUF* model card. https://huggingface.co/bartowski/Cloudflare_clef-flash-GGUF
 29. u/3VITAERC. *Benchmarking decision models is fun: Clef Q8 vs Jev* (Reddit r/LocalLLaMA; body not retrievable, no figures cited). https://www.reddit.com/r/LocalLLaMA/comments/1wxloam/benchmarking_decision_models_is_fun_clef_q8_vs_jev/
+
+Latest update: [When Can You Trust a Jev Probability? Calibration Can Be Repaired, Discrimination Cannot](/blog/jev-probability-calibration-vs-discrimination/)
