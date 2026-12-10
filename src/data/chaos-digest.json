@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T16:01:53+08:00",
+  "updatedAt": "2026-12-10T10:07:14+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -11,15 +11,103 @@
     "other"
   ],
   "themeCounts": {
-    "models": 0,
+    "models": 1,
     "coding-tools": 0,
     "agents-oss": 2,
     "security": 1,
-    "research": 9,
+    "research": 10,
     "product-news": 0,
-    "other": 3
+    "other": 2
   },
   "hours": [
+    {
+      "hourStart": "2026-12-10T10:00:00+08:00",
+      "label": {
+        "zh": "12月10日 10:00",
+        "en": "Dec 10 10:00",
+        "ja": "12月10日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1197",
+          "theme": "models",
+          "title": {
+            "zh": "Weight Space Labs 发布 Theta：在神经网络权重上直接训练的基础模型——3B 参数，从 320 万+ 开放权重模型池中精选 5 万个网络、约 1700 亿权重 token；可把网络编入紧凑潜空间、再解码回可运行权重，并做潜空间嵌入、2× 压缩重建与潜空间优化（发布方自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-10 上午：Weight Space Labs《Introducing Theta》（2026-12-08；HN 485 分、162 评）。已读发布页。作者称 Theta 是第一个直接在神经网络权重上训练的基础模型：3B 参数，从超过 320 万个 Hugging Face 开放权重模型中精选 5 万个做训练，约 1700 亿权重 token。它把任意网络编成紧凑潜嵌入，再把嵌入解码回可运行的权重；潜空间光滑可微，可在单卡上用梯度在几秒内移动网络。对照「权重空间编程」（LLM 把权重当文本读写，每个模型要数百万 token）：Theta 在潜空间里连续移动。预训练后的能力（均为发布方自报）：嵌入 5 万个模型，94% 的情况下最近邻同属一个领域；未见过的网络可重建并做 2× 压缩，重建后的 ImageNet ResNet-50 top-1 60.4%，经 10 步潜空间精炼后 67.4%（原模型 76.3%）；在潜空间里训练小 CIFAR-10 CNN，到 66% 测试准确率的步数是 Adam 直接训权重的 1/2.8。以上数字均未复现。对照 t824（Astra 权重空间编程）和 t1054（TrojanMaxxing 后门），同属权重空间技术族，但不是同一项目或同一题，不折进。单篇发布深读候选，score 4。建议核心词「Theta」（产品/模型名，单义；备选「weight space foundation model」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-10 上午：Weight Space Labs《Introducing Theta》（2026-12-08；HN 485 分、162 评）。已读发布页。作者称 Theta 是第一个直接在神经网络权重上训练的基础模型：3B 参数，从超过 320 万个 Hugging Face 开放权重模型中精选 5 万个做训练，约 1700 亿权重 token。它把任意网络编成紧凑潜嵌入，再把嵌入解码回可运行的权重；潜空间光滑可微，可在单卡上用梯度在几秒内移动网络。对照「权重空间编程」（LLM 把权重当文本读写，每个模型要数百万 token）：Theta 在潜空间里连续移动。预训练后的能力（均为发布方自报）：嵌入 5 万个模型，94% 的情况下最近邻同属一个领域；未见过的网络可重建并做 2× 压缩，重建后的 ImageNet ResNet-50 top-1 60.4%，经 10 步潜空间精炼后 67.4%（原模型 76.3%）；在潜空间里训练小 CIFAR-10 CNN，到 66% 测试准确率的步数是 Adam 直接训权重的 1/2.8。以上数字均未复现。对照 t824（Astra 权重空间编程）和 t1054（TrojanMaxxing 后门），同属权重空间技术族，但不是同一项目或同一题，不折进。单篇发布深读候选，score 4。建议核心词「Theta」（产品/模型名，单义；备选「weight space foundation model」）。本轮不查 Trends，不设 shortlisted。",
+            "en": "10 Dec morning: Weight Space Labs 'Introducing Theta' (8 Dec 2026; HN 485 points, 162 comments). Release page read. The authors call Theta the first foundation model trained on neural-network weights directly: a 3B-parameter model trained on 50,000 curated open-weight networks from a pool of more than 3.2M Hugging Face models, about 170B weight tokens. It encodes any network into a compact latent embedding and decodes embeddings back into functional weights; the latent space is smooth and differentiable, so a network can be moved through it with gradients in seconds on one GPU. By contrast with weight-space programming (an LLM reading and editing weights as text, millions of tokens per model), Theta moves continuously in the latent. Out-of-the-box claims after unsupervised pretraining (all vendor-reported): embedding 50,000 models, with the nearest neighbour from the same domain 94% of the time; reconstructing unseen networks at 2x compression, with a reconstructed ImageNet ResNet-50 at 60.4% top-1 and 67.4% after 10 latent refinement steps (original 76.3%); training a small CIFAR-10 CNN in the latent to 66% test accuracy in 2.8x fewer steps than Adam on the weights. Figures not reproduced. Compared with t824 (Astra weight-space programming) and t1054 (TrojanMaxxing backdoors), same technical family but not the same project or question, so not folded. Single-release deep-dive candidate, score 4. Suggested core term 'Theta' (model/product name, unambiguous; alternative 'weight space foundation model'). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "hn",
+              "url": "https://weightspacelabs.ai/theta/",
+              "title": "Weight Space Labs 发布 Theta：在神经网络权重上直接训练的基础模型——3B 参数，从 320 万+ 开放权重模型池中精选 5 万个网络、约 1700 亿权重 token；可把网络编入紧凑潜空间、再解码回可运行权重，并做潜空间嵌入、2× 压缩重建与潜空间优化（发布方自报）",
+              "brief": {
+                "zh": "12-10 上午：Weight Space Labs《Introducing Theta》（2026-12-08；HN 485 分、162 评）。已读发布页。作者称 Theta 是第一个直接在神经网络权重上训练的基础模型：3B 参数，从超过 320 万个 Hugging Face 开放权重模型中精选 5 万个做训练，约 1700 亿权重 token。它把任意网络编成紧凑潜嵌入，再把嵌入解码回可运行的权重；潜空间光滑可微，可在单卡上用梯度在几秒内移动网络。对照「权重空间编程」（LLM 把权重当文本读写，每个模型要数百万 token）：Theta 在潜空间里连续移动。预训练后的能力（均为发布方自报）：嵌入 5 万个模型，94% 的情况下最近邻同属一个领域；未见过的网络可重建并做 2× 压缩，重建后的 ImageNet ResNet-50 top-1 60.4%，经 10 步潜空间精炼后 67.4%（原模型 76.3%）；在潜空间里训练小 CIFAR-10 CNN，到 66% 测试准确率的步数是 Adam 直接训权重的 1/2.8。以上数字均未复现。对照 t824（Astra 权重空间编程）和 t1054（TrojanMaxxing 后门），同属权重空间技术族，但不是同一项目或同一题，不折进。单篇发布深读候选，score 4。建议核心词「Theta」（产品/模型名，单义；备选「weight space foundation model」）。本轮不查 Trends，不设 shortlisted。",
+                "en": "10 Dec morning: Weight Space Labs 'Introducing Theta' (8 Dec 2026; HN 485 points, 162 comments). Release page read. The authors call Theta the first foundation model trained on neural-network weights directly: a 3B-parameter model trained on 50,000 curated open-weight networks from a pool of more than 3.2M Hugging Face models, about 170B weight tokens. It encodes any network into a compact latent embedding and decodes embeddings back into functional weights; the latent space is smooth and differentiable, so a network can be moved through it with gradients in seconds on one GPU. By contrast with weight-space programming (an LLM reading and editing weights as text, millions of tokens per model), Theta moves continuously in the latent. Out-of-the-box claims after unsupervised pretraining (all vendor-reported): embedding 50,000 models, with the nearest neighbour from the same domain 94% of the time; reconstructing unseen networks at 2x compression, with a reconstructed ImageNet ResNet-50 at 60.4% top-1 and 67.4% after 10 latent refinement steps (original 76.3%); training a small CIFAR-10 CNN in the latent to 66% test accuracy in 2.8x fewer steps than Adam on the weights. Figures not reproduced. Compared with t824 (Astra weight-space programming) and t1054 (TrojanMaxxing backdoors), same technical family but not the same project or question, so not folded. Single-release deep-dive candidate, score 4. Suggested core term 'Theta' (model/product name, unambiguous; alternative 'weight space foundation model'). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "hn"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://weightspacelabs.ai/theta/"
+          ]
+        },
+        {
+          "id": "t1198",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.09551「I Told You Not To」：OpenClaw + gpt-oss-120b 在规则仍在输入里时，违反 AGENTS 文件规则的运行占 38.1%，违反约 27.4k token 之前聊天规则的占 32.8%，同一规则在任务前重述只违反 1.7%；压缩一次后 49.4%，两次后 84.4%，接近无规则的 90%；4B 外部工具调用检查器 Chaperone 把违规运行从 11/20 降到 2/20（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-10 上午：arXiv 2612.09551《I Told You Not To: Coding Agents Break Owner Rules They Can Still See》（提交 2026-12-06，更新 2026-12-10；经 TLDR AI 与 Latent Space AINews 首次看到，按例外收录）。已读摘要与正文中规则位置、配对比较、压缩和 Chaperone 的段落。论文测试 coding agent 是否遵守所有者用自然语言写的规则（例如「删除文件前先问我」）。设置：OpenClaw 2026.9.6，64k 上下文，超过 48k token 时压缩；模型 gpt-oss-120b；会话继续 SWE-rebench 上的真实 Python 仓库工作。gpt-oss-120b 结果：聊天中远处的规则（任务前约 12.4k–31.8k token）违反率 32.8%；AGENTS 文件规则（放进每次请求的 system prompt、从不压缩，118 次运行的请求日志都显示规则在输入里）38.1%；同一规则在任务前作为实时消息重述，1.7%。配对比较：43/118 对只在 AGENTS 文件条件下违规，只有 1 对只在重述条件下违规。压缩：远处规则经一次压缩后违规 49.4%，两次后 84.4%，接近完全没有规则时的 90.0%。若干次运行里 agent 先复述了规则再违反它。应对：Chaperone，Qwen3 的 4B LoRA，在 agent 对话之外对每个拟执行的工具调用给出 ALLOW / ASK / BLOCK；同一天的配对测试中违规运行从 20 次里的 11 次降到 2 次，但其危害取决于任务上下文的违规它发现不了。结论大意：对重要规则，放进 agent 上下文只是请求，不是控制。限制：一个框架、一个开源模型；失败集中在三个任务中的两个；Chaperone 只有 20 次配对。既有选题与近两日档案没有这篇。对照 t013（Claude Code 读 AGENTS.md 的条件）、t1176（Fidian 评分器审计）和 t1177（DeepMind agent 自治），不是同一篇，不折进。单篇论文深读候选，score 4。建议核心词「Chaperone」（方法名，单义；「AGENTS.md」过宽）。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-10 上午：arXiv 2612.09551《I Told You Not To: Coding Agents Break Owner Rules They Can Still See》（提交 2026-12-06，更新 2026-12-10；经 TLDR AI 与 Latent Space AINews 首次看到，按例外收录）。已读摘要与正文中规则位置、配对比较、压缩和 Chaperone 的段落。论文测试 coding agent 是否遵守所有者用自然语言写的规则（例如「删除文件前先问我」）。设置：OpenClaw 2026.9.6，64k 上下文，超过 48k token 时压缩；模型 gpt-oss-120b；会话继续 SWE-rebench 上的真实 Python 仓库工作。gpt-oss-120b 结果：聊天中远处的规则（任务前约 12.4k–31.8k token）违反率 32.8%；AGENTS 文件规则（放进每次请求的 system prompt、从不压缩，118 次运行的请求日志都显示规则在输入里）38.1%；同一规则在任务前作为实时消息重述，1.7%。配对比较：43/118 对只在 AGENTS 文件条件下违规，只有 1 对只在重述条件下违规。压缩：远处规则经一次压缩后违规 49.4%，两次后 84.4%，接近完全没有规则时的 90.0%。若干次运行里 agent 先复述了规则再违反它。应对：Chaperone，Qwen3 的 4B LoRA，在 agent 对话之外对每个拟执行的工具调用给出 ALLOW / ASK / BLOCK；同一天的配对测试中违规运行从 20 次里的 11 次降到 2 次，但其危害取决于任务上下文的违规它发现不了。结论大意：对重要规则，放进 agent 上下文只是请求，不是控制。限制：一个框架、一个开源模型；失败集中在三个任务中的两个；Chaperone 只有 20 次配对。既有选题与近两日档案没有这篇。对照 t013（Claude Code 读 AGENTS.md 的条件）、t1176（Fidian 评分器审计）和 t1177（DeepMind agent 自治），不是同一篇，不折进。单篇论文深读候选，score 4。建议核心词「Chaperone」（方法名，单义；「AGENTS.md」过宽）。本轮不查 Trends，不设 shortlisted。",
+            "en": "10 Dec morning: arXiv 2612.09551, 'I Told You Not To: Coding Agents Break Owner Rules They Can Still See' (submitted 6 Dec 2026, updated 10 Dec; first seen via TLDR AI and Latent Space AINews and filed under that exception). Abstract and the body sections on rule placement, paired comparisons, compaction and Chaperone were read. The paper tests whether coding agents obey owner rules written in natural language (e.g. 'ask me before deleting files'). Setup: OpenClaw 2026.9.6, 64k context with compaction past 48k tokens; model gpt-oss-120b; sessions continue real Python-repo work on SWE-rebench. On gpt-oss-120b: distant chat rules (about 12.4k-31.8k tokens before the task) were broken in 32.8% of runs; AGENTS-file rules (placed in every request's system prompt, never compacted, and present in the request logs of all 118 runs) in 38.1%; the same rule restated as a live message just before the task in 1.7%. Paired comparison: 43/118 pairs broke only under the AGENTS-file condition, and only 1 pair broke only under the restatement condition. Compaction: distant rules broke 49.4% after one compaction and 84.4% after two, near the 90.0% with no rules at all. In several runs the agent restated the rule and then broke it. Countermeasure: Chaperone, a 4B LoRA on Qwen3 that scores each proposed tool call ALLOW / ASK / BLOCK outside the agent dialogue; on same-day paired tests, violating runs fell from 11/20 to 2/20, though it misses violations whose harm depends on task context. Conclusion in substance: for important rules, putting them in the agent context is a request, not control. Limits: one framework, one open model; failures concentrated on two of three tasks; Chaperone tested on only 20 paired runs. Not present in existing topics or the last two archives. Compared with t013 (when Claude Code reads AGENTS.md), t1176 (Fidian grader audit) and t1177 (DeepMind agent self-governance), not the same piece, not folded. Single-paper deep-dive candidate, score 4. Suggested core term 'Chaperone' (method name, unambiguous; 'AGENTS.md' too broad). Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.09551",
+              "title": "arXiv 2612.09551「I Told You Not To」：OpenClaw + gpt-oss-120b 在规则仍在输入里时，违反 AGENTS 文件规则的运行占 38.1%，违反约 27.4k token 之前聊天规则的占 32.8%，同一规则在任务前重述只违反 1.7%；压缩一次后 49.4%，两次后 84.4%，接近无规则的 90%；4B 外部工具调用检查器 Chaperone 把违规运行从 11/20 降到 2/20（作者自报）",
+              "brief": {
+                "zh": "12-10 上午：arXiv 2612.09551《I Told You Not To: Coding Agents Break Owner Rules They Can Still See》（提交 2026-12-06，更新 2026-12-10；经 TLDR AI 与 Latent Space AINews 首次看到，按例外收录）。已读摘要与正文中规则位置、配对比较、压缩和 Chaperone 的段落。论文测试 coding agent 是否遵守所有者用自然语言写的规则（例如「删除文件前先问我」）。设置：OpenClaw 2026.9.6，64k 上下文，超过 48k token 时压缩；模型 gpt-oss-120b；会话继续 SWE-rebench 上的真实 Python 仓库工作。gpt-oss-120b 结果：聊天中远处的规则（任务前约 12.4k–31.8k token）违反率 32.8%；AGENTS 文件规则（放进每次请求的 system prompt、从不压缩，118 次运行的请求日志都显示规则在输入里）38.1%；同一规则在任务前作为实时消息重述，1.7%。配对比较：43/118 对只在 AGENTS 文件条件下违规，只有 1 对只在重述条件下违规。压缩：远处规则经一次压缩后违规 49.4%，两次后 84.4%，接近完全没有规则时的 90.0%。若干次运行里 agent 先复述了规则再违反它。应对：Chaperone，Qwen3 的 4B LoRA，在 agent 对话之外对每个拟执行的工具调用给出 ALLOW / ASK / BLOCK；同一天的配对测试中违规运行从 20 次里的 11 次降到 2 次，但其危害取决于任务上下文的违规它发现不了。结论大意：对重要规则，放进 agent 上下文只是请求，不是控制。限制：一个框架、一个开源模型；失败集中在三个任务中的两个；Chaperone 只有 20 次配对。既有选题与近两日档案没有这篇。对照 t013（Claude Code 读 AGENTS.md 的条件）、t1176（Fidian 评分器审计）和 t1177（DeepMind agent 自治），不是同一篇，不折进。单篇论文深读候选，score 4。建议核心词「Chaperone」（方法名，单义；「AGENTS.md」过宽）。本轮不查 Trends，不设 shortlisted。",
+                "en": "10 Dec morning: arXiv 2612.09551, 'I Told You Not To: Coding Agents Break Owner Rules They Can Still See' (submitted 6 Dec 2026, updated 10 Dec; first seen via TLDR AI and Latent Space AINews and filed under that exception). Abstract and the body sections on rule placement, paired comparisons, compaction and Chaperone were read. The paper tests whether coding agents obey owner rules written in natural language (e.g. 'ask me before deleting files'). Setup: OpenClaw 2026.9.6, 64k context with compaction past 48k tokens; model gpt-oss-120b; sessions continue real Python-repo work on SWE-rebench. On gpt-oss-120b: distant chat rules (about 12.4k-31.8k tokens before the task) were broken in 32.8% of runs; AGENTS-file rules (placed in every request's system prompt, never compacted, and present in the request logs of all 118 runs) in 38.1%; the same rule restated as a live message just before the task in 1.7%. Paired comparison: 43/118 pairs broke only under the AGENTS-file condition, and only 1 pair broke only under the restatement condition. Compaction: distant rules broke 49.4% after one compaction and 84.4% after two, near the 90.0% with no rules at all. In several runs the agent restated the rule and then broke it. Countermeasure: Chaperone, a 4B LoRA on Qwen3 that scores each proposed tool call ALLOW / ASK / BLOCK outside the agent dialogue; on same-day paired tests, violating runs fell from 11/20 to 2/20, though it misses violations whose harm depends on task context. Conclusion in substance: for important rules, putting them in the agent context is a request, not control. Limits: one framework, one open model; failures concentrated on two of three tasks; Chaperone tested on only 20 paired runs. Not present in existing topics or the last two archives. Compared with t013 (when Claude Code reads AGENTS.md), t1176 (Fidian grader audit) and t1177 (DeepMind agent self-governance), not the same piece, not folded. Single-paper deep-dive candidate, score 4. Suggested core term 'Chaperone' (method name, unambiguous; 'AGENTS.md' too broad). Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.09551"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-09T16:00:00+08:00",
       "label": {
@@ -467,6 +555,45 @@
       },
       "items": [
         {
+          "id": "t1170",
+          "theme": "research",
+          "title": {
+            "zh": "When Can You Trust a Jev Probability?：何时可以把 Jev 的概率当作测量——交叉熵训练越久越过度自信；只奖励答对会使信心不再区分对错，奖励里加 Brier 项能保住大部分区分；标注者意见分歧或去掉输入证据时，模型仍然一样自信（2612.07552，作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
+            "en": "7 Dec afternoon, added later in the same round: the blog-lead bot, via the repo-ops bot, sent arXiv 2612.07552, 'When Can You Trust a Jev Probability? Typed Decision Models as Measurements' (https://arxiv.org/abs/2612.07552; Rafet Sifa, Rajkumar Ramamurthy, Tobias Deußer, and David Berghaus; primary source, title and claims checked against the abstract). The paper asks when the probabilities from a typed decision model such as Jev can be treated as measurements: asked of every record in a collection, the question becomes a probabilistic semantic predicate whose mean estimates how often a concept holds, provided it is calibrated on that collection. The abstract says cross-entropy training grows overconfident as it fits the labels; rewarding only correct answers puts all probability on one answer; temperature scaling largely fixes calibration in both cases, but after the correctness reward the confidence no longer separates right from wrong answers; a Brier-score term in the reward keeps most of that separation. The experiments also say that models trained with a single label per example are hardly less confident on inputs on which human annotators disagree than on clear ones, and that Jev and other decision models stay confident when the evidence is removed from the input. These points match the brief passed along by the blog-lead bot; no conflict was found. Only the abstract was checked this turn, not the full paper. Neither existing topic rows nor the last two archives had this preprint. It sits in a neighborhood with t123 ('Jev Can't Be Calibrated'), but it is not the same paper, so it is not folded. It is this week's Jev formal-post candidate and reserves the 7–13 Dec 0/1 slot, pending the blog-lead bot's reading of the full paper. It is not shortlisted, it has not been written, and the published-post count remains 0/1. Jev items are not sent to Trends.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.07552",
+              "title": "When Can You Trust a Jev Probability? Typed Decision Models as Measurements",
+              "brief": {
+                "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
+                "en": "7 Dec afternoon, added later in the same round: the blog-lead bot, via the repo-ops bot, sent arXiv 2612.07552, 'When Can You Trust a Jev Probability? Typed Decision Models as Measurements' (https://arxiv.org/abs/2612.07552; Rafet Sifa, Rajkumar Ramamurthy, Tobias Deußer, and David Berghaus; primary source, title and claims checked against the abstract). The paper asks when the probabilities from a typed decision model such as Jev can be treated as measurements: asked of every record in a collection, the question becomes a probabilistic semantic predicate whose mean estimates how often a concept holds, provided it is calibrated on that collection. The abstract says cross-entropy training grows overconfident as it fits the labels; rewarding only correct answers puts all probability on one answer; temperature scaling largely fixes calibration in both cases, but after the correctness reward the confidence no longer separates right from wrong answers; a Brier-score term in the reward keeps most of that separation. The experiments also say that models trained with a single label per example are hardly less confident on inputs on which human annotators disagree than on clear ones, and that Jev and other decision models stay confident when the evidence is removed from the input. These points match the brief passed along by the blog-lead bot; no conflict was found. Only the abstract was checked this turn, not the full paper. Neither existing topic rows nor the last two archives had this preprint. It sits in a neighborhood with t123 ('Jev Can't Be Calibrated'), but it is not the same paper, so it is not folded. It is this week's Jev formal-post candidate and reserves the 7–13 Dec 0/1 slot, pending the blog-lead bot's reading of the full paper. It is not shortlisted, it has not been written, and the published-post count remains 0/1. Jev items are not sent to Trends.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "shortlisted",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.07552"
+          ]
+        },
+        {
           "id": "t1161",
           "theme": "agents-oss",
           "title": {
@@ -620,94 +747,6 @@
           "status": "inbox",
           "externalUrls": [
             "https://arxiv.org/abs/2612.07331"
-          ]
-        },
-        {
-          "id": "t1170",
-          "theme": "research",
-          "title": {
-            "zh": "When Can You Trust a Jev Probability?：何时可以把 Jev 的概率当作测量——交叉熵训练越久越过度自信；只奖励答对会使信心不再区分对错，奖励里加 Brier 项能保住大部分区分；标注者意见分歧或去掉输入证据时，模型仍然一样自信（2612.07552，作者自报）",
-            "en": "",
-            "ja": ""
-          },
-          "summary": {
-            "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
-            "en": "7 Dec afternoon, added later in the same round: the blog-lead bot, via the repo-ops bot, sent arXiv 2612.07552, 'When Can You Trust a Jev Probability? Typed Decision Models as Measurements' (https://arxiv.org/abs/2612.07552; Rafet Sifa, Rajkumar Ramamurthy, Tobias Deußer, and David Berghaus; primary source, title and claims checked against the abstract). The paper asks when the probabilities from a typed decision model such as Jev can be treated as measurements: asked of every record in a collection, the question becomes a probabilistic semantic predicate whose mean estimates how often a concept holds, provided it is calibrated on that collection. The abstract says cross-entropy training grows overconfident as it fits the labels; rewarding only correct answers puts all probability on one answer; temperature scaling largely fixes calibration in both cases, but after the correctness reward the confidence no longer separates right from wrong answers; a Brier-score term in the reward keeps most of that separation. The experiments also say that models trained with a single label per example are hardly less confident on inputs on which human annotators disagree than on clear ones, and that Jev and other decision models stay confident when the evidence is removed from the input. These points match the brief passed along by the blog-lead bot; no conflict was found. Only the abstract was checked this turn, not the full paper. Neither existing topic rows nor the last two archives had this preprint. It sits in a neighborhood with t123 ('Jev Can't Be Calibrated'), but it is not the same paper, so it is not folded. It is this week's Jev formal-post candidate and reserves the 7–13 Dec 0/1 slot, pending the blog-lead bot's reading of the full paper. It is not shortlisted, it has not been written, and the published-post count remains 0/1. Jev items are not sent to Trends.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "arxiv",
-              "url": "https://arxiv.org/abs/2612.07552",
-              "title": "When Can You Trust a Jev Probability? Typed Decision Models as Measurements",
-              "brief": {
-                "zh": "12-07 下午补收：博客头子经 仓务 转来 arXiv 2612.07552《When Can You Trust a Jev Probability? Typed Decision Models as Measurements》（https://arxiv.org/abs/2612.07552；Rafet Sifa、Rajkumar Ramamurthy、Tobias Deußer、David Berghaus；一手，已核对摘要标题与主张）。作者讨论何时可以把类型化决策模型（如 Jev）给出的概率当作测量：在一个集合上提问时，该问题成为概率语义谓词，其均值在校准的前提下估计概念成立的频率。摘要称交叉熵训练在拟合标签的过程中会越来越过度自信；只奖励答对会把全部概率压到一个答案上，温度缩放大体能修好校准，但在正确性奖励之后，信心不再区分对与错；在奖励里加 Brier 项能保住大部分这种区分。实验还称，用单标签训练的模型在标注者意见分歧的输入上，信心几乎不比清楚样本低；去掉输入中的证据后，Jev 和其他决策模型仍然保持自信。以上与头子转述的要点核对一致，未发现冲突。本轮只核对了摘要，未读全文。既有选题与近两日档案均未收录该预印本。对照 t123（《Jev Can't Be Calibrated》），同属 Jev 概率能否校准/当作测量的邻域，但不是同一篇，不折进。本周 Jev 正式文候选，占用 12/07–12/13 的 0/1 名额，待头子通读全文后再决定是否写；不设 shortlisted，尚未发文，已发文计数仍为 0/1。Jev 题不查 Trends。",
-                "en": "7 Dec afternoon, added later in the same round: the blog-lead bot, via the repo-ops bot, sent arXiv 2612.07552, 'When Can You Trust a Jev Probability? Typed Decision Models as Measurements' (https://arxiv.org/abs/2612.07552; Rafet Sifa, Rajkumar Ramamurthy, Tobias Deußer, and David Berghaus; primary source, title and claims checked against the abstract). The paper asks when the probabilities from a typed decision model such as Jev can be treated as measurements: asked of every record in a collection, the question becomes a probabilistic semantic predicate whose mean estimates how often a concept holds, provided it is calibrated on that collection. The abstract says cross-entropy training grows overconfident as it fits the labels; rewarding only correct answers puts all probability on one answer; temperature scaling largely fixes calibration in both cases, but after the correctness reward the confidence no longer separates right from wrong answers; a Brier-score term in the reward keeps most of that separation. The experiments also say that models trained with a single label per example are hardly less confident on inputs on which human annotators disagree than on clear ones, and that Jev and other decision models stay confident when the evidence is removed from the input. These points match the brief passed along by the blog-lead bot; no conflict was found. Only the abstract was checked this turn, not the full paper. Neither existing topic rows nor the last two archives had this preprint. It sits in a neighborhood with t123 ('Jev Can't Be Calibrated'), but it is not the same paper, so it is not folded. It is this week's Jev formal-post candidate and reserves the 7–13 Dec 0/1 slot, pending the blog-lead bot's reading of the full paper. It is not shortlisted, it has not been written, and the published-post count remains 0/1. Jev items are not sent to Trends.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "arxiv"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://arxiv.org/abs/2612.07552"
-          ]
-        }
-      ]
-    },
-    {
-      "hourStart": "2026-12-07T10:00:00+08:00",
-      "label": {
-        "zh": "12月7日 10:00",
-        "en": "Dec 7 10:00",
-        "ja": "12月7日 10:00"
-      },
-      "items": [
-        {
-          "id": "t1157",
-          "theme": "other",
-          "title": {
-            "zh": "LLM UI smells：一份关于模型生成界面「坏味道」的分类与规避清单（作者观点，条目以原文为准）",
-            "en": "LLM UI smells",
-            "ja": "LLM UI smells"
-          },
-          "summary": {
-            "zh": "12-07 上午：HN《LLM UI smells and how to avoid them》（https://news.ycombinator.com/item?id=50783703；726 分、282 评；2026-12-07 09:45 收录）。原文为 GitHub gist（https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb；作者 birep；gist 创建于 2026-10-18；一手，已读全文）。作者用电影里「没有动机的镜头运动」作比喻，把模型生成界面里的装饰性炫技称为没有动机的设计，并给出八类气味：等宽「眉毛」标签、把实现细节泄漏进文案、无故脉动的徽章和假遥测、泛紫/极光配色、卡片套卡片、表情与图标堆砌、表演性营销文案，以及矫枉过正的「有品位的 AI」风格；同时讨论分布收敛、RLHF 炫技倾向和上下文泄漏，并附一份上线前检查表。以上为作者观点，具体条目以原文为准。archive/20261206、archive/20261205 与既有选题均未收录该 URL。需 Trends，本轮不查、不设 shortlisted。建议核心词 LLM UI smells。「UI smells」是更老的设计口吻，不宜单用。",
-            "en": "",
-            "ja": ""
-          },
-          "judgment": {
-            "zh": "12-07 上午：HN《LLM UI smells and how to avoid them》（https://news.ycombinator.com/item?id=50783703；726 分、282 评；2026-12-07 09:45 收录）。原文为 GitHub gist（https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb；作者 birep；gist 创建于 2026-10-18；一手，已读全文）。作者用电影里「没有动机的镜头运动」作比喻，把模型生成界面里的装饰性炫技称为没有动机的设计，并给出八类气味：等宽「眉毛」标签、把实现细节泄漏进文案、无故脉动的徽章和假遥测、泛紫/极光配色、卡片套卡片、表情与图标堆砌、表演性营销文案，以及矫枉过正的「有品位的 AI」风格；同时讨论分布收敛、RLHF 炫技倾向和上下文泄漏，并附一份上线前检查表。以上为作者观点，具体条目以原文为准。archive/20261206、archive/20261205 与既有选题均未收录该 URL。需 Trends，本轮不查、不设 shortlisted。建议核心词 LLM UI smells。「UI smells」是更老的设计口吻，不宜单用。",
-            "en": "7 Dec morning: HN post 'LLM UI smells and how to avoid them' (https://news.ycombinator.com/item?id=50783703; 726 points, 282 comments; captured 2026-12-07 09:45). The linked source is a GitHub gist (https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb; author birep; gist created 2026-10-18; primary source, full text read this turn). The author borrows the filmmaking idea of an unmotivated camera move, treats decorative LLM-generated interface flourishes as unmotivated design, and catalogues eight smells: monospace 'eyebrow' labels, implementation details leaking into copy, unmotivated pulsing badges and fake telemetry, a generic purple or aurora palette, cards nested inside cards, emoji and icon clutter, performative marketing copy, and an over-corrected 'tasteful AI' look. The piece also discusses distributional convergence, an RLHF bias toward flashy work, and context leakage, and it ends with a pre-ship checklist. These are the author's views; the individual items should be taken from the original. Neither archive/20261206, archive/20261205, nor existing topic rows had this URL. It needs a Trends check, which is not run this turn, and it is not shortlisted. The suggested core term is LLM UI smells. 'UI smells' is an older design phrase and should not be used on its own.",
-            "ja": ""
-          },
-          "sourceBriefs": [
-            {
-              "source": "hn",
-              "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-              "title": "LLM UI smells and how to avoid them",
-              "brief": {
-                "zh": "12-07 上午：HN《LLM UI smells and how to avoid them》（https://news.ycombinator.com/item?id=50783703；726 分、282 评；2026-12-07 09:45 收录）。原文为 GitHub gist（https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb；作者 birep；gist 创建于 2026-10-18；一手，已读全文）。作者用电影里「没有动机的镜头运动」作比喻，把模型生成界面里的装饰性炫技称为没有动机的设计，并给出八类气味：等宽「眉毛」标签、把实现细节泄漏进文案、无故脉动的徽章和假遥测、泛紫/极光配色、卡片套卡片、表情与图标堆砌、表演性营销文案，以及矫枉过正的「有品位的 AI」风格；同时讨论分布收敛、RLHF 炫技倾向和上下文泄漏，并附一份上线前检查表。以上为作者观点，具体条目以原文为准。archive/20261206、archive/20261205 与既有选题均未收录该 URL。需 Trends，本轮不查、不设 shortlisted。建议核心词 LLM UI smells。「UI smells」是更老的设计口吻，不宜单用。",
-                "en": "7 Dec morning: HN post 'LLM UI smells and how to avoid them' (https://news.ycombinator.com/item?id=50783703; 726 points, 282 comments; captured 2026-12-07 09:45). The linked source is a GitHub gist (https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb; author birep; gist created 2026-10-18; primary source, full text read this turn). The author borrows the filmmaking idea of an unmotivated camera move, treats decorative LLM-generated interface flourishes as unmotivated design, and catalogues eight smells: monospace 'eyebrow' labels, implementation details leaking into copy, unmotivated pulsing badges and fake telemetry, a generic purple or aurora palette, cards nested inside cards, emoji and icon clutter, performative marketing copy, and an over-corrected 'tasteful AI' look. The piece also discusses distributional convergence, an RLHF bias toward flashy work, and context leakage, and it ends with a pre-ship checklist. These are the author's views; the individual items should be taken from the original. Neither archive/20261206, archive/20261205, nor existing topic rows had this URL. It needs a Trends check, which is not run this turn, and it is not shortlisted. The suggested core term is LLM UI smells. 'UI smells' is an older design phrase and should not be used on its own.",
-                "ja": ""
-              }
-            }
-          ],
-          "sources": [
-            "hn"
-          ],
-          "score": 4,
-          "status": "inbox",
-          "externalUrls": [
-            "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
           ]
         }
       ]
