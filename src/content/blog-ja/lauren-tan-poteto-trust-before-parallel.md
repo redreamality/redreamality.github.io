@@ -66,6 +66,8 @@ Cursor に入り、agents ウィンドウの性能に取り組み始めたとき
 
 Control Glass が答えるのは「できたかどうか」と、性能サンプルが同じ方法で採れるかどうかだ。trace が採れることは、コード品質が合格していることを意味しないし、形式的な証明を済ませたことも意味しない。同種のものが欲しければ、再現可能な CLI を自分で用意し、各機能への辿り着き方を skill ディレクトリに書いておくことになる。
 
+この方法を試すには、pstack ガイドの[最初の CLI タスク](/ja/garden/notes/pstack-skills-guide/#first-task)を実行し、[feature map の実例](/ja/garden/notes/pstack-skills-guide/#feature-map-example)を参照してほしい。
+
 ## Dune は近道を唯一の正しい道にする
 
 Grok Bot のコードベースで、彼らは Dune と呼ぶクライアントフレームワークを作った。agent が書いても道を外れにくくするのが狙いだ。Control Glass と同じく、Dune にも公開ページはない。
@@ -100,7 +102,7 @@ PStack は、彼女が誘導の層に置く種類のエンジニアリング pla
 
 ## この方法はどの確認済みの経歴から生まれたのか
 
-公開資料で裏付けられる経路はこうだ。フロントエンドと型システムの出身で、Netflix ではコンテンツスタジオ向けのツールを作り、Meta では React のコンパイラを作り、いまは「agent に自分で検証させる」ことを Cursor と Grok Bot で実践している。所在地は本人が記載している南カリフォルニア。近況は [LinkedIn](https://www.linkedin.com/in/laurenelizabethtan) を参照。旧サイト [no.lol](https://www.no.lol) は Facebook 時代と Netflix 以前の紹介のままで、すでに古くなっており、現職として読んではいけない。
+公開資料で裏付けられる経路はこうだ。フロントエンドと型システムの出身で、Netflix ではコンテンツスタジオ向けのツールを作り、Meta では React のコンパイラを作り、いまは「agent に自分で検証させる」ことを Cursor と Grok Bot で実践している。所在地は本人が記載している南カリフォルニア。近況は [LinkedIn](https://www.linkedin.com/in/laurenelizabethtan) を参照。旧サイト [no.lol](https://www.no.lol) では、Facebook のソフトウェアエンジニアで、以前は Netflix のエンジニアリングマネージャーだったと紹介されている。この紹介はすでに古く、現職として読んではいけない。
 
 彼女は独学でキャリアを転じた。最初は UI デザインをしていて、やがて自分のデザインを動くインターフェースにするようになった。[about.me](https://about.me/lauren.tan) には金融分野の学位があり、ロンドン・スクール・オブ・エコノミクスとモナッシュ大学で学んだとある。そのページは彼女がまだ Meta でエンジニアリングマネージャーをしていた頃のままだ。
 
@@ -112,6 +114,6 @@ Meta には約六年在籍し、2026 年 3 月中旬に離れた。2026-04-07 �
 
 同じ LinkedIn の自己紹介によれば、彼女はのちに個人貢献者として React Compiler を書き直した。文単位の解析から、独自の制御フローグラフ（CFG）に基づく式単位の解析へ移行したという。SSA、hoisting、validation、eslint-plugin-react-compiler、実験的な compiler LSP に触れ、オープンソース化も担当したと書いている。彼女は、Instagram Web、Threads、Quest Store、Facebook.com で導入した後、インタラクションが 2.5 倍速くなり、読み込みとナビゲーションが 12% 速くなり、メモリは増えなかったと書いている。React の CI を CircleCI から GitHub Actions に移し、より安く、50% 以上速くなったとも述べている。これらの数字はすべて本人の LinkedIn の記述によるもので、照合できる独立した測定は見つからなかった。
 
-2026 年 4 月、彼女は Cursor に入った。彼女の投稿によれば、入社二日目にはもう Cursor 3 クライアントの性能を直していた。agent に自分でアプリを動かし、profile を取り、trace を採らせ、そのメトリクスをたどってメモリリークとレンダリングに対処した。講演のほうでは、agents ウィンドウでの Chrome 性能作業として、まず手作業でやり、それを検証 skill にまとめた話になっている。よく似た話だが、どちらも本人の語りで、同じ変更を指しているとは限らない。5 月に彼女は PStack をオープンソース化した。本人の投稿によれば、その週にエンジニアリングチームはこれらの skill を約 1 万回使ったという。Cursor が SpaceXAI に統合された後、彼女の肩書きは Grok Bot at SpaceXAI になった。現在の公開プロフィールでは、SpaceXAI で Grok Bot と Cursor に携わりつつ、React Compiler のコアチームにも属している。
+2026 年 4 月、彼女は Cursor に入った。彼女の投稿によれば、入社二日目にはもう Cursor 3 クライアントの性能を直していた。agent に自分でアプリを動かし、profile を取り、trace を採らせ、そのメトリクスをたどってメモリリークとレンダリングに対処した。講演のほうでは、agents ウィンドウでの Chrome 性能作業として、まず手作業でやり、それを検証 skill にまとめた話になっている。よく似た話だが、どちらも本人の語りで、同じ変更を指しているとは限らない。5 月に彼女は PStack をオープンソース化した。本人の投稿によれば、その週にエンジニアリングチームはこれらの skill を約 1 万回使ったという。Cursor が SpaceXAI に統合された後、彼女の肩書きは Grok Bot at SpaceXAI になった。2026 年 12 月 11 日時点の本人の [X プロフィール](https://x.com/poteto)には、SpaceXSI で Grok Bot に携わっているとある。[GitHub プロフィール](https://github.com/poteto)には、`@xai-org` のソフトウェアエンジニアで、React Compiler コアチームのメンバーと記載されている。
 
 講演と噛み合うのは、同じ一つのことの両端だ。コンパイラと性能の出身であること、そして Cursor で手作業の trace や heap snapshot を検証 skill にまとめ、さらにコピーされるべきでないパターンをリポジトリの硬い制約に変えたこと。投稿の 2,500 も口頭の約 2,000 も、この道のりを歩き終えた後に書き留められた数字であって、方法そのものではない。講演の最後に彼女が残した連絡先は、X の poteto だ。

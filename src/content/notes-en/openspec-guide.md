@@ -26,6 +26,8 @@ This note explains whether the tool fits and which files to review. Its **1.13.2
 
 The 2.0.0 and 2.1.1 references describe dated instructions, not today's `latest`. The `/opsx:*` examples below belong to 1.13.2; for the switch to skills and the choice between project and global installation, follow the hands-on report. Its tests cover 2.1.1, not 2.2.0.
 
+For the `/openspec` router, read [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/). For lifecycle actions and updates to project and global skills, read [OpenSpec 2.3 hands-on](/blog/openspec-2-3-lifecycle-actions-hands-on/).
+
 ## When OpenSpec Fits
 
 OpenSpec is useful for ongoing changes to an existing application. Adding a login method, for example, requires decisions about eligible users, expired links, and whether password login stays available. Written requirements give implementation, tests, and review a shared reference.

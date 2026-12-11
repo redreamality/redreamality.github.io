@@ -13,7 +13,9 @@ translatedFrom: 'openspec-1-5-stores-beta-update-guide'
 
 2026 年 10 月 26 日更新。**npm の `latest` は 1.15.0 です。Stores は含まれますが、機能は引き続き Beta 扱いです。** npm の `beta` タグは、より古い `1.6.0-beta.1` を指しています。Stores Beta という名前だけを理由に、そのタグを選ばないでください。以下は 1.15.0 公開版を対象とし、未公開の `main` には依存しません。
 
-最新の動向は[OpenSpec 2.1 実地検証：/opsx コマンドは廃止、skill は .agents とグローバルへ。1.x プロジェクトの移行手順](/ja/blog/openspec-2-1-hands-on-upgrade/)を参照。2.1.1 でも Stores のコマンドは変わっていない。ただしコードリポジトリの `init` の既定はグローバルになり、リポジトリ内に skill を置くなら `--scope project` が必要だ。
+2026 年 11 月 23 日公開の[OpenSpec 2.1 実地検証：/opsx コマンドは廃止、skill は .agents とグローバルへ。1.x プロジェクトの移行手順](/ja/blog/openspec-2-1-hands-on-upgrade/)を参照。2.1.1 でも Stores のコマンドは変わっていない。ただしコードリポジトリの `init` の既定はグローバルになり、リポジトリ内に skill を置くなら `--scope project` が必要だ。
+
+`/openspec` ルーター skill の使い方は [OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/)を参照。lifecycle actions の設定とプロジェクト内・グローバルの skill の更新は [OpenSpec 2.3 実地検証](/ja/blog/openspec-2-3-lifecycle-actions-hands-on/)で説明している。
 
 Store を使うと、API と Web のリポジトリが同じ仕様を読みながら、実装の変更を別々に管理できます。Store はタスクをリポジトリへ割り当てず、ファイル権限を付与せず、Git も同期しません。独立したテストとレビューが必要なら、実装タスクは各リポジトリに残すことを勧めます。外部 Store を既定の計画先にするのは、計画のライフサイクル自体を共有したい場合です。
 

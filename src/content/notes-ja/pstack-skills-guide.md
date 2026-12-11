@@ -14,9 +14,9 @@ pstack は Lauren Tan（[@poteto](https://x.com/poteto)）がまとめたエン�
 
 インストール説明は 2026 年 10 月 26 日に[公式 pstack 0.15.32](https://github.com/cursor/plugins/blob/e73df471cd4bd918367e99f3dd9c51bd53ddf5f0/pstack/.cursor-plugin/plugin.json)で確認した。後半の一覧は以前の 0.15.15 の記録であり、51 個の skill と 24 の原則は現在の完全な一覧ではない。考え方の背景は[信頼が先、並列はその後](/ja/blog/lauren-tan-poteto-trust-before-parallel/)を参照してほしい。
 
-最新の動向は[pstack 0.15.48 を実地検証：/reframe は「それが業界で何と呼ばれているか」を教えてくれる](/ja/blog/pstack-0-15-48-reframe-hands-on/)を参照。
+`/reframe` については [pstack 0.15.48 の実機検証](/ja/blog/pstack-0-15-48-reframe-hands-on/)を参照。
 
-最新の動向は[pstack 0.15.51 実機検証：/no-prose は AGENTS.md のルールを lint とテストに書き換える](/ja/blog/pstack-0-15-51-no-prose-hands-on/)を参照。
+Claude Code プラグインの更新手順と `/no-prose` の使い方は [pstack 0.15.51 の実機検証](/ja/blog/pstack-0-15-51-no-prose-hands-on/)を参照。両記事は検証した特定の版を扱い、上流の現在の版を示すものではない。
 
 <a id="host-compatibility"></a>
 

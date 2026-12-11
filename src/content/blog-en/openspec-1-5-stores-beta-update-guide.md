@@ -13,7 +13,9 @@ translatedFrom: 'openspec-1-5-stores-beta-update-guide'
 
 Updated October 26, 2026. **1.15.0 is the published npm `latest`; Stores are included but remain a Beta feature.** The npm `beta` tag currently points to `1.6.0-beta.1`, an older prerelease. Do not install that tag merely because the feature is called Stores Beta. The commands below target 1.15.0, not an unreleased checkout of `main`.
 
-Latest: [OpenSpec 2.1 hands-on: /opsx commands are gone, skills move to .agents and global, and how to upgrade a 1.x project](/blog/openspec-2-1-hands-on-upgrade/). In 2.1.1 the Stores commands are unchanged, but `init` in a code repository now defaults to global skills; use `--scope project` when you want skills in the repo.
+See the November 23, 2026 report, [OpenSpec 2.1 hands-on: /opsx commands are gone, skills move to .agents and global, and how to upgrade a 1.x project](/blog/openspec-2-1-hands-on-upgrade/). In 2.1.1 the Stores commands are unchanged, but `init` in a code repository now defaults to global skills; use `--scope project` when you want skills in the repo.
+
+For the `/openspec` router, read [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/). For lifecycle actions and updates to project and global skills, read [OpenSpec 2.3 hands-on](/blog/openspec-2-3-lifecycle-actions-hands-on/).
 
 A Store lets an API repository and a web repository read the same specification while keeping their implementation changes separate. It does not split tasks between repositories, grant filesystem permissions, or synchronize Git. I would keep component changes local whenever they need independent tests and reviews. Use a default external Store only when the team intentionally owns one shared planning lifecycle.
 

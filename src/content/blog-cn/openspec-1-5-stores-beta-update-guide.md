@@ -13,7 +13,9 @@ translatedFrom: 'openspec-1-5-stores-beta-update-guide'
 
 2026 年 10 月 26 日更新：**npm `latest` 已发布 1.15.0，其中包含 Stores，但 Stores 功能仍标为 Beta。** npm 的 `beta` 标签目前指向更早的 `1.6.0-beta.1`，不要因为功能叫 Stores Beta 就安装该标签。下面的命令使用 1.15.0 发布包，不依赖尚未发布的 `main`。
 
-最新进展见[OpenSpec 2.1 实测：/opsx 命令取消，skill 改放 .agents 和全局，1.x 项目怎么升级](/cn/blog/openspec-2-1-hands-on-upgrade/)：2.1.1 下 Stores 命令没有变，但代码仓库 `init` 默认改为全局，需要项目内 skill 时要加 `--scope project`。
+2026 年 11 月 23 日发布的[OpenSpec 2.1 实测：/opsx 命令取消，skill 改放 .agents 和全局，1.x 项目怎么升级](/cn/blog/openspec-2-1-hands-on-upgrade/)记录了升级后的行为：2.1.1 下 Stores 命令没有变，但代码仓库 `init` 默认改为全局，需要项目内 skill 时要加 `--scope project`。
+
+`/openspec` 路由 skill 的用法见 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。lifecycle actions 的配置和项目内、全局技能的更新见 [OpenSpec 2.3 实测](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
 
 Store 让 API 仓库和 Web 仓库读取同一份规范，同时各自维护实现变更。它不会把任务分发给不同仓库，不授予文件权限，也不自动同步 Git。我建议把需要独立测试和评审的组件任务留在本地；只有团队确实希望共用一套规划生命周期时，才把默认规划位置指向外部 Store。
 

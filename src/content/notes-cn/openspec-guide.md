@@ -25,6 +25,8 @@ lang: "zh"
 
 2.0.0 和 2.1.1 对应各自日期的说明，不代表今天的 `latest`。下文的 `/opsx:*` 示例属于 1.13.2；改用技能以及选择项目内或全局安装时，参照升级实测文章。该文实测的是 2.1.1，不是 2.2.0。
 
+`/openspec` 路由 skill 的用法见 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。lifecycle actions 的配置和项目内、全局技能的更新见 [OpenSpec 2.3 实测](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
+
 ## 适合什么任务，什么时候可以不用
 
 OpenSpec 比较适合已有项目中的持续变更。例如增加一种登录方式时，我们需要说明哪些用户可以使用、过期链接如何处理、原有密码登录是否保留。把这些决定写成规范，后续实现、测试和评审就可以引用同一份文件。

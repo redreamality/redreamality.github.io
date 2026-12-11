@@ -66,6 +66,8 @@ Lauren Tan 在 X 和 GitHub 上都叫 poteto（[X](https://x.com/poteto)、[GitH
 
 Control Glass 回答的是「做成了没有」，以及性能数据能不能用同一种方法稳定采到。能采到 trace 不等于代码质量过关，更不等于做了形式化证明。想做同类东西，就得自己准备一个可复现的 CLI，再把功能的入口写进 skill 目录。
 
+要实践这套方法，可以接着完成 pstack 指南里的[第一次 CLI 任务](/cn/garden/notes/pstack-skills-guide/#first-task)，再参考 [feature map 实例](/cn/garden/notes/pstack-skills-guide/#feature-map-example)。
+
 ## Dune 把捷径收成唯一的正路
 
 在 Grok Bot 的代码库里，他们做了一套叫 Dune 的客户端框架（同样没有公开页面），目标是让 agent 写起来不容易走歪。
@@ -100,7 +102,7 @@ PStack 属于她放在引导层里的那类工程 playbook，演讲里她特意�
 
 ## 这套方法从哪段已核对的履历里长出来
 
-能和公开材料对上的路径是：前端和类型系统出身，在 Netflix 做内容工作室的工具，在 Meta 做 React 编译器，现在把「让 agent 自己验证」用在 Cursor 和 Grok Bot 上。她自己标的地点是南加州，近况看 [LinkedIn](https://www.linkedin.com/in/laurenelizabethtan)。旧站 [no.lol](https://www.no.lol) 还停在 Facebook 和前 Netflix 时期的介绍，已经过时了。
+能和公开材料对上的路径是：前端和类型系统出身，在 Netflix 做内容工作室的工具，在 Meta 做 React 编译器，现在把「让 agent 自己验证」用在 Cursor 和 Grok Bot 上。她自己标的地点是南加州，近况看 [LinkedIn](https://www.linkedin.com/in/laurenelizabethtan)。旧站 [no.lol](https://www.no.lol) 仍把她介绍为 Facebook 的软件工程师，并写明她此前在 Netflix 担任工程经理。这段介绍已经过时，不能当作现职。
 
 她是自学转行的，最早做 UI 设计，后来干脆自己把设计做成能跑的界面。[about.me](https://about.me/lauren.tan) 上写她有金融方面的学历（伦敦政经和莫纳什），那一页停在她还在 Meta 当工程经理的时候。
 
@@ -112,6 +114,6 @@ PStack 属于她放在引导层里的那类工程 playbook，演讲里她特意�
 
 同一份 LinkedIn 自述里，她说后来以个人贡献者身份重写了 React Compiler，把按语句做的分析改成基于自定义控制流图（CFG）的表达式分析，涉及 SSA、hoisting、validation、eslint-plugin-react-compiler 和实验性的 compiler LSP，并负责开源。她写到，编译器在 Instagram Web、Threads、Quest Store 和 Facebook.com 上线后，交互快了 2.5 倍，加载和导航快了 12%，内存没有增加；React 的 CI 从 CircleCI 换到 GitHub Actions 后更便宜，也快了 50% 以上。这些数字都出自她的自述，我没有找到独立的测量可以核对。
 
-2026 年 4 月她加入 Cursor。按她的帖子，入职第二天就在修 Cursor 3 客户端的性能：教 agent 自己跑应用、做 profile、采 trace，再顺着指标处理内存泄漏和渲染问题。这和演讲里 agents 窗口那段先手工、后收成验证 skill 的经历很像，但两处都是她的叙述，未必是同一次改动。5 月她开源了 PStack，据她说那一周工程团队用了这些 skill 大约 1 万次。Cursor 并进 SpaceXAI 之后，她的头衔是 Grok Bot at SpaceXAI，现在在 SpaceXAI 做 Grok Bot 和 Cursor，同时也在 React Compiler 的核心团队。
+2026 年 4 月她加入 Cursor。按她的帖子，入职第二天就在修 Cursor 3 客户端的性能：教 agent 自己跑应用、做 profile、采 trace，再顺着指标处理内存泄漏和渲染问题。这和演讲里 agents 窗口那段先手工、后收成验证 skill 的经历很像，但两处都是她的叙述，未必是同一次改动。5 月她开源了 PStack，据她说那一周工程团队用了这些 skill 大约 1 万次。Cursor 并进 SpaceXAI 之后，她的头衔是 Grok Bot at SpaceXAI。截至 2026 年 12 月 11 日，她的 [X 个人资料](https://x.com/poteto)将工作介绍为在 SpaceXSI 做 Grok Bot；[GitHub 个人资料](https://github.com/poteto)则列为 `@xai-org` 的软件工程师和 React Compiler 核心团队成员。
 
 和演讲对得上的，是同一件事的两头：编译器和性能出身，到了 Cursor 先把手工的 trace 和 heap snapshot 收成验证 skill，再把不该被抄的模式收成仓库里的硬约束。2,500 也好，大约 2,000 也好，都是走完这段之后的结果，不是方法本身。想找她，X 上搜 poteto 就行。
