@@ -54,6 +54,23 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
+    slug: 'model-monitor',
+    type: 'tool',
+    title: 'Model Monitor',
+    desc: {
+      en: 'A resident radar for new AI models. It polls 97 sources every 15 minutes: major LLM labs, video and image generators, Hugging Face orgs and trending, GitHub releases and new repos. An hourly bot sweep and X updates fill the gaps.',
+      zh: '常驻的 AI 新模型雷达：每 15 分钟轮询 97 个数据源，覆盖主流 LLM 厂商、视频与图像生成模型、Hugging Face 组织与趋势榜、GitHub Releases 与新建仓库；再配合每小时一次的 Bot 巡检和 X 上的动态补充。',
+      ja: '常駐型の AI 新モデルレーダー。主要 LLM ベンダー、動画・画像生成モデル、Hugging Face の組織とトレンド、GitHub の Releases と新規リポジトリなど 97 のソースを 15 分ごとに巡回し、1 時間ごとの Bot 巡回と X の動向で補完します。',
+    },
+    github: 'https://github.com/redreamality/model-monitor',
+    demo: '/model-monitor/',
+    language: 'Python',
+    status: 'active',
+    techStack: ['Python', 'SQLite', 'RSS', 'Hugging Face', 'GitHub'],
+    featured: true,
+    year: 2026,
+  },
+  {
     slug: 'my-personal-library',
     type: 'tool',
     title: 'My Personal Library',

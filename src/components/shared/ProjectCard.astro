@@ -1,7 +1,7 @@
 ---
 import type { Language } from '../../utils/i18n';
 import type { Project } from '../../utils/projectsData';
-import { toOutboundHref } from '../../utils/outbound';
+import { isInternalHref, toOutboundHref } from '../../utils/outbound';
 
 interface Props {
   project: Project;
@@ -50,8 +50,10 @@ const detailsLabel: Record<Language, string> = p.column
 const detailsHref = p.details
   ? `${lang === 'zh' ? '/cn' : lang === 'ja' ? '/ja' : ''}/projects/${p.slug}/`
   : null;
-const primary = githubHref || demoHref || paperHref || detailsHref || '#';
-const primaryIsExternal = primary !== detailsHref;
+// A same-site demo (e.g. /model-monitor/) is the card's primary link and stays direct, with no outbound rel.
+const demoIsInternal = !!p.demo && isInternalHref(p.demo);
+const primary = (demoIsInternal ? demoHref : null) || githubHref || demoHref || paperHref || detailsHref || '#';
+const primaryIsExternal = primary !== detailsHref && !(demoIsInternal && primary === demoHref);
 ---
 
 <article
@@ -115,7 +117,7 @@ const primaryIsExternal = primary !== detailsHref;
         </a>
       )}
       {demoHref && (
-        <a href={demoHref} rel="noopener noreferrer nofollow" aria-label="Live demo" class="text-surface-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors">
+        <a href={demoHref} rel={demoIsInternal ? undefined : 'noopener noreferrer nofollow'} aria-label="Live demo" class="text-surface-400 hover:text-brand-600 dark:hover:text-brand-300 transition-colors">
           <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-7.5 3 9-9m0 0h-4.5m4.5 0v4.5"/></svg>
         </a>
       )}
