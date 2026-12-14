@@ -16,6 +16,7 @@ import visualManifest from './src/data/visuals-manifest.json';
 import tagTaxonomy from './src/data/tag-taxonomy.json' with { type: 'json' };
 import legacyRedirects from './src/data/legacy-redirects.json' with { type: 'json' };
 import { getLegacyBlogRedirectPaths } from './scripts/legacy-blog-redirects.mjs';
+import { standaloneFallbackPages, standaloneSitemaps } from './src/config/standalone-sitemaps.mjs';
 
 /** Sitemap safety net: mirror normalizeTag without importing tag-taxonomy.ts (avoids i18n → astro:content). */
 const tagAliasMap = tagTaxonomy.aliases ?? {};
@@ -109,8 +110,11 @@ export default defineConfig({
       rehypePlugins: sharedRehypePlugins,
     }),
     sitemap({
+      // Main site only. Standalone routes (other repos under redreamality.com/<repo>/) keep their
+      // own sitemaps, which the index lists via customSitemaps; see src/config/standalone-sitemaps.mjs.
+      customSitemaps: standaloneSitemaps,
       customPages: [
-        'https://redreamality.com/benchmark-papers/',
+        ...standaloneFallbackPages,
         ...visualSitemapPages,
       ],
       filter: (page) => {
