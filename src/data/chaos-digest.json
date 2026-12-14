@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T16:00:53+08:00",
+  "updatedAt": "2026-12-14T10:02:01+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -15,11 +15,60 @@
     "coding-tools": 0,
     "agents-oss": 0,
     "security": 4,
-    "research": 7,
+    "research": 8,
     "product-news": 1,
     "other": 1
   },
   "hours": [
+    {
+      "hourStart": "2026-12-14T10:00:00+08:00",
+      "label": {
+        "zh": "12月14日 10:00",
+        "en": "Dec 14 10:00",
+        "ja": "12月14日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1242",
+          "theme": "research",
+          "title": {
+            "zh": "NVIDIA Research nanolize（arXiv 2612.10354，12-07）：用编码 agent 在全新工作区从头重写代码库，9 个开源仓库平均减少 45.3% 的代码 token，通过全部 715 项冻结的行为检查；另外 14 个仓库（7 种语言）平均减少 58.8%，通过全部 603 项检查；Detectron2 下游理解任务上，agent 用重写版比原版少用 36.5% 的 token；写代码的 author 与设计测试的 test designer 之间设隔离墙（作者自报）",
+            "en": "NVIDIA Research nanolize",
+            "ja": "NVIDIA Research nanolize"
+          },
+          "summary": {
+            "zh": "12-14 上午（补收）：arXiv 2612.10354《nanolize Code with Agents》（NVIDIA Research Efficient AI Team 与 Singapore Lab，2026-12-07，一手；GitHub NVlabs/nanolize；经 Latent Space AINews 2026-12-12 12:30 CST 首次看到，按例外补收）。采集方读了 arXiv 摘要和引言片段、GitHub README 摘要和文档中的角色与隔离墙说明。nanolize 针对开源库多年积累的可选功能、兼容层和分散抽象，以及 agent 写代码加速的膨胀，让编码 agent 在全新工作区从头重写仓库，依据调用方依赖的公开接口行为规格，保留全部或选定功能的行为。重写与验证分离：先在原仓库上验证已有测试、补足覆盖缺口、记录稳定基线，再冻结为行为检查。四个角色：controller 调度，author 写和修新代码，test designer 补写公开接口测试，verifier 是确定性代码，执行检查、统计规模并打包。隔离墙：author 看不到测试和原仓库 Git 历史；test designer 只读原代码；任何 agent 都不能修改或跳过冻结检查。结果：9 个开源仓库（含 Detectron2）代码 token 平均减少 45.3%，通过全部 715 项冻结检查；另外 14 个仓库（C、C++、Rust、Go 等 7 种语言）平均减少 58.8%，通过全部 603 项检查；Detectron2 下游理解任务上，agent 用重写版比原版少用 36.5% 的 token。文档说明功能优先于压缩，修复可能让代码变大。限制：NVIDIA 自报；行为保持只在冻结检查覆盖范围内成立。对照 t704（AI 逆向与 clean-room 重写，已 published）、t974（Fast-Anything：只重写慢的部分）和 t600（harness 线），不是同一工作，不折进。单篇论文深读候选，score 4，inbox。建议核心词「nanolize」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-14 上午（补收）：arXiv 2612.10354《nanolize Code with Agents》（NVIDIA Research Efficient AI Team 与 Singapore Lab，2026-12-07，一手；GitHub NVlabs/nanolize；经 Latent Space AINews 2026-12-12 12:30 CST 首次看到，按例外补收）。采集方读了 arXiv 摘要和引言片段、GitHub README 摘要和文档中的角色与隔离墙说明。nanolize 针对开源库多年积累的可选功能、兼容层和分散抽象，以及 agent 写代码加速的膨胀，让编码 agent 在全新工作区从头重写仓库，依据调用方依赖的公开接口行为规格，保留全部或选定功能的行为。重写与验证分离：先在原仓库上验证已有测试、补足覆盖缺口、记录稳定基线，再冻结为行为检查。四个角色：controller 调度，author 写和修新代码，test designer 补写公开接口测试，verifier 是确定性代码，执行检查、统计规模并打包。隔离墙：author 看不到测试和原仓库 Git 历史；test designer 只读原代码；任何 agent 都不能修改或跳过冻结检查。结果：9 个开源仓库（含 Detectron2）代码 token 平均减少 45.3%，通过全部 715 项冻结检查；另外 14 个仓库（C、C++、Rust、Go 等 7 种语言）平均减少 58.8%，通过全部 603 项检查；Detectron2 下游理解任务上，agent 用重写版比原版少用 36.5% 的 token。文档说明功能优先于压缩，修复可能让代码变大。限制：NVIDIA 自报；行为保持只在冻结检查覆盖范围内成立。对照 t704（AI 逆向与 clean-room 重写，已 published）、t974（Fast-Anything：只重写慢的部分）和 t600（harness 线），不是同一工作，不折进。单篇论文深读候选，score 4，inbox。建议核心词「nanolize」。本轮不查 Trends，不设 shortlisted。",
+            "en": "14 Dec morning (late filing): arXiv 2612.10354, 'nanolize Code with Agents' (NVIDIA Research Efficient AI Team and Singapore Lab, 7 Dec 2026, first-party; GitHub NVlabs/nanolize; first seen via Latent Space AINews at 12:30 CST on 12 Dec and filed late under that exception). The collector read the arXiv abstract and part of the introduction, the GitHub README summary, and the roles and barrier description in the docs. nanolize targets the optional features, compatibility layers and scattered abstractions that open-source libraries accumulate, plus bloat from agents writing code faster, and has coding agents rewrite a repository from scratch in a fresh workspace, following a behavioural specification of the public interfaces callers depend on, while keeping all or selected behaviour. Rewriting and verification are separated: existing tests are validated on the original repo, coverage gaps filled, and a stable baseline recorded, then frozen as behavioural checks. Four roles: a controller schedules, an author writes and fixes new code, a test designer adds public-interface tests, and a deterministic verifier runs checks, measures size and packages the result. Barrier: the author sees no tests or original Git history; the test designer reads only original code; no agent can modify or skip the frozen checks. Results: across 9 open-source repositories including Detectron2, code tokens fell 45.3% on average, passing all 715 frozen checks; across 14 more repositories in 7 languages (including C, C++, Rust, Go), size fell 58.8% on average, passing all 603 checks; on a separate Detectron2 downstream comprehension task, agents used 36.5% fewer tokens with the rewritten version than with the original. The docs say functionality comes before compression and fixes may make code larger. Limits: NVIDIA-reported; behaviour preservation holds only within what the frozen checks cover. Compared with t704 (AI reverse engineering and clean-room rewrites, published), t974 (Fast-Anything: rewrite only the slow part) and t600 (harness line): not the same work, so not folded. Single-paper deep-dive candidate, score 4, inbox. Suggested core term 'nanolize'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://arxiv.org/abs/2612.10354",
+              "title": "NVIDIA Research nanolize（arXiv 2612.10354，12-07）：用编码 agent 在全新工作区从头重写代码库，9 个开源仓库平均减少 45.3% 的代码 token，通过全部 715 项冻结的行为检查；另外 14 个仓库（7 种语言）平均减少 58.8%，通过全部 603 项检查；Detectron2 下游理解任务上，agent 用重写版比原版少用 36.5% 的 token；写代码的 author 与设计测试的 test designer 之间设隔离墙（作者自报）",
+              "brief": {
+                "zh": "12-14 上午（补收）：arXiv 2612.10354《nanolize Code with Agents》（NVIDIA Research Efficient AI Team 与 Singapore Lab，2026-12-07，一手；GitHub NVlabs/nanolize；经 Latent Space AINews 2026-12-12 12:30 CST 首次看到，按例外补收）。采集方读了 arXiv 摘要和引言片段、GitHub README 摘要和文档中的角色与隔离墙说明。nanolize 针对开源库多年积累的可选功能、兼容层和分散抽象，以及 agent 写代码加速的膨胀，让编码 agent 在全新工作区从头重写仓库，依据调用方依赖的公开接口行为规格，保留全部或选定功能的行为。重写与验证分离：先在原仓库上验证已有测试、补足覆盖缺口、记录稳定基线，再冻结为行为检查。四个角色：controller 调度，author 写和修新代码，test designer 补写公开接口测试，verifier 是确定性代码，执行检查、统计规模并打包。隔离墙：author 看不到测试和原仓库 Git 历史；test designer 只读原代码；任何 agent 都不能修改或跳过冻结检查。结果：9 个开源仓库（含 Detectron2）代码 token 平均减少 45.3%，通过全部 715 项冻结检查；另外 14 个仓库（C、C++、Rust、Go 等 7 种语言）平均减少 58.8%，通过全部 603 项检查；Detectron2 下游理解任务上，agent 用重写版比原版少用 36.5% 的 token。文档说明功能优先于压缩，修复可能让代码变大。限制：NVIDIA 自报；行为保持只在冻结检查覆盖范围内成立。对照 t704（AI 逆向与 clean-room 重写，已 published）、t974（Fast-Anything：只重写慢的部分）和 t600（harness 线），不是同一工作，不折进。单篇论文深读候选，score 4，inbox。建议核心词「nanolize」。本轮不查 Trends，不设 shortlisted。",
+                "en": "14 Dec morning (late filing): arXiv 2612.10354, 'nanolize Code with Agents' (NVIDIA Research Efficient AI Team and Singapore Lab, 7 Dec 2026, first-party; GitHub NVlabs/nanolize; first seen via Latent Space AINews at 12:30 CST on 12 Dec and filed late under that exception). The collector read the arXiv abstract and part of the introduction, the GitHub README summary, and the roles and barrier description in the docs. nanolize targets the optional features, compatibility layers and scattered abstractions that open-source libraries accumulate, plus bloat from agents writing code faster, and has coding agents rewrite a repository from scratch in a fresh workspace, following a behavioural specification of the public interfaces callers depend on, while keeping all or selected behaviour. Rewriting and verification are separated: existing tests are validated on the original repo, coverage gaps filled, and a stable baseline recorded, then frozen as behavioural checks. Four roles: a controller schedules, an author writes and fixes new code, a test designer adds public-interface tests, and a deterministic verifier runs checks, measures size and packages the result. Barrier: the author sees no tests or original Git history; the test designer reads only original code; no agent can modify or skip the frozen checks. Results: across 9 open-source repositories including Detectron2, code tokens fell 45.3% on average, passing all 715 frozen checks; across 14 more repositories in 7 languages (including C, C++, Rust, Go), size fell 58.8% on average, passing all 603 checks; on a separate Detectron2 downstream comprehension task, agents used 36.5% fewer tokens with the rewritten version than with the original. The docs say functionality comes before compression and fixes may make code larger. Limits: NVIDIA-reported; behaviour preservation holds only within what the frozen checks cover. Compared with t704 (AI reverse engineering and clean-room rewrites, published), t974 (Fast-Anything: rewrite only the slow part) and t600 (harness line): not the same work, so not folded. Single-paper deep-dive candidate, score 4, inbox. Suggested core term 'nanolize'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.10354"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-13T16:00:00+08:00",
       "label": {
