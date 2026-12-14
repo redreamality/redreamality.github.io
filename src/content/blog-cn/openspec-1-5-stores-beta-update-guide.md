@@ -17,6 +17,8 @@ translatedFrom: 'openspec-1-5-stores-beta-update-guide'
 
 `/openspec` 路由 skill 的用法见 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/)。lifecycle actions 的配置和项目内、全局技能的更新见 [OpenSpec 2.3 实测](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/)。
 
+2.4.0 起 store 可以写成 `store: { id, checkout: dedicated }`，每个 worktree 或 clone 用自己的 store checkout，新增 `openspec store bind/unbind`，见 [OpenSpec 2.4 实测](/cn/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/)。
+
 Store 让 API 仓库和 Web 仓库读取同一份规范，同时各自维护实现变更。它不会把任务分发给不同仓库，不授予文件权限，也不自动同步 Git。我建议把需要独立测试和评审的组件任务留在本地；只有团队确实希望共用一套规划生命周期时，才把默认规划位置指向外部 Store。
 
 这些行为以[官方 1.15.0 Stores 指南](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/stores-beta/user-guide.md)和[CLI 参考](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md)为准。安装或 PATH 有问题，先看[CLI 安装教程](/cn/blog/openspec-tutorial-cli-commands-agents-md-examples/)。原有 1.5 版本分析保留在后文，章节链接不变。

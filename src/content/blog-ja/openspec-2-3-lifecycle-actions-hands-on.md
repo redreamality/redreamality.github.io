@@ -28,6 +28,8 @@ series: openspec
 
 OpenSpec シリーズの第 3 回。前回の [OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/) では `/openspec` ルーター skill を、その前の [OpenSpec 2.1 実地検証](/ja/blog/openspec-2-1-hands-on-upgrade/) では `/opsx` の廃止とグローバル skill を扱った。OpenSpec が初めてなら [OpenSpec チュートリアル：CLI のインストール、コマンド、AGENTS.md と例](/ja/blog/openspec-tutorial-cli-commands-agents-md-examples/) から。複数リポジトリなら [OpenSpec Stores ガイド](/ja/blog/openspec-1-5-stores-beta-update-guide/) を。
 
+次回の[OpenSpec 2.4 実地検証](/ja/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/)では、プリセット（lifecycle actions をプリセットに入れてプロジェクト間で共有できる）と dedicated store checkout を扱います。
+
 ## 2.3.0 で何が変わったか
 
 2.3.0 は 12 月 2 日に公開された（npm では 23:50 UTC、日本時間 3 日 8:50）。GitHub release のタイトルはそのまま「Lifecycle Actions」だ。[1] lifecycle 関連の PR は 4 本入っている。#2305 が土台（設定形式、検証、新コマンド、instructions 出力への action の追加）、#2306 が apply skill による実装前後のチェックポイント処理、#2307 が propose・new・archive・bulk-archive による作成とアーカイブのチェックポイント処理、#2333 が「change が作られた直後」のチェックポイントの追加だ。[3] 残りは修正 3 件（#2332、#2328、#2326）と依存関係の更新で、`cross-spawn` を 7.1.2 に上げて Windows だけに影響するコマンドインジェクションのアドバイザリに対処している。[2]

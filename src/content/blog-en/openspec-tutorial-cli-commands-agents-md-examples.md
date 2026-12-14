@@ -19,6 +19,8 @@ The November 30, 2026 [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-ha
 
 The December 7, 2026 [OpenSpec 2.3 hands-on: how lifecycle actions are configured and when they fire, plus update no longer touching global skills](/blog/openspec-2-3-lifecycle-actions-hands-on/) covers the lifecycle actions in 2.3.0 and the fix that stops `update` inside a project from changing global skills.
 
+The December 14, 2026 [OpenSpec 2.4 hands-on](/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/) covers presets and dedicated store checkouts in 2.4.0, and how 2.4.1 protects global skills you have edited. The npm `latest` tag is now 2.4.1.
+
 For Windows PowerShell, the official standalone installer is:
 
 ```powershell

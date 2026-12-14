@@ -28,6 +28,8 @@ series: openspec
 
 This is the third report in the OpenSpec series. The previous one, [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/), covered the `/openspec` router skill. Before that, [OpenSpec 2.1 hands-on](/blog/openspec-2-1-hands-on-upgrade/) covered the removal of `/opsx` and global skills. If you're new to OpenSpec, start with the [OpenSpec tutorial: CLI install, commands, AGENTS.md, and examples](/blog/openspec-tutorial-cli-commands-agents-md-examples/). For several repositories, see the [OpenSpec Stores guide](/blog/openspec-1-5-stores-beta-update-guide/).
 
+The next report, [OpenSpec 2.4 hands-on](/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/), covers presets (lifecycle actions can go into a preset and be shared across projects) and dedicated store checkouts.
+
 ## What changed in 2.3.0
 
 2.3.0 shipped on December 2 (23:50 UTC on npm), and the GitHub release is titled "Lifecycle Actions."[1] Four lifecycle PRs went in. #2305 laid the foundation: the config format, validation, a new command, and adding actions to the instructions output. #2306 made the apply skill handle the implementation checkpoints. #2307 made propose, new, archive, and bulk-archive handle the create and archive checkpoints. #2333 added one more checkpoint for "the change was just created."[3] The rest is three fixes (#2332, #2328, #2326) and a dependency bump: `cross-spawn` moved to 7.1.2 to fix a command injection advisory that affects Windows only.[2]

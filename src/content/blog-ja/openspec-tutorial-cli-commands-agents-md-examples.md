@@ -21,6 +21,8 @@ translatedFrom: 'openspec-tutorial-cli-commands-agents-md-examples'
 
 2026 年 12 月 7 日の[OpenSpec 2.3 実地検証：lifecycle actions の書き方と発火タイミング、update がグローバル skill に触れなくなった件](/ja/blog/openspec-2-3-lifecycle-actions-hands-on/)は、2.3.0 の lifecycle actions と、プロジェクト内の update がグローバル skill を変更しなくなった修正を記録している。
 
+2026 年 12 月 14 日の[OpenSpec 2.4 実地検証](/ja/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/)は、2.4.0 のプリセットと dedicated store checkout、そして 2.4.1 で編集済みのグローバル skill が保護されるようになった点を記録している。npm の `latest` はすでに 2.4.1 です。
+
 Windows PowerShell では公式の単体版インストーラーを使います。
 
 ```powershell

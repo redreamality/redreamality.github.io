@@ -17,6 +17,8 @@ translatedFrom: 'openspec-1-5-stores-beta-update-guide'
 
 `/openspec` ルーター skill の使い方は [OpenSpec 2.2 実地検証](/ja/blog/openspec-2-2-router-skill-hands-on/)を参照。lifecycle actions の設定とプロジェクト内・グローバルの skill の更新は [OpenSpec 2.3 実地検証](/ja/blog/openspec-2-3-lifecycle-actions-hands-on/)で説明している。
 
+2.4.0 から store は `store: { id, checkout: dedicated }` と書けるようになり、worktree や clone ごとに専用の store checkout を使えます。`openspec store bind/unbind` も追加されました。詳しくは[OpenSpec 2.4 実地検証](/ja/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/)を参照。
+
 Store を使うと、API と Web のリポジトリが同じ仕様を読みながら、実装の変更を別々に管理できます。Store はタスクをリポジトリへ割り当てず、ファイル権限を付与せず、Git も同期しません。独立したテストとレビューが必要なら、実装タスクは各リポジトリに残すことを勧めます。外部 Store を既定の計画先にするのは、計画のライフサイクル自体を共有したい場合です。
 
 動作の根拠は[公式 1.15.0 Stores ガイド](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/stores-beta/user-guide.md)と[CLI リファレンス](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md)です。導入や PATH の問題は[CLI インストール記事](/ja/blog/openspec-tutorial-cli-commands-agents-md-examples/)を参照してください。元の 1.5 解説は、既存の節リンクを維持して後半に残しています。

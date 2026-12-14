@@ -27,6 +27,8 @@ series: openspec
 
 这是 OpenSpec 专题系列的第三期。上一期 [OpenSpec 2.2 实测](/cn/blog/openspec-2-2-router-skill-hands-on/) 讲了 `/openspec` 路由 skill，再往前的 [OpenSpec 2.1 实测](/cn/blog/openspec-2-1-hands-on-upgrade/) 讲了 `/opsx` 取消和全局 skill。没用过 OpenSpec 先看 [OpenSpec 教程：CLI 安装、命令、AGENTS.md 与示例](/cn/blog/openspec-tutorial-cli-commands-agents-md-examples/)；多仓库看 [OpenSpec Stores 多仓库实战](/cn/blog/openspec-1-5-stores-beta-update-guide/)。
 
+下一期 [OpenSpec 2.4 实测](/cn/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/) 讲预设（lifecycle actions 可以放进预设跨项目共享）和 dedicated store checkout。
+
 ## 2.3.0 改了什么
 
 2.3.0 在 12 月 2 日发布（npm 时间 23:50 UTC，北京时间 3 日早上 7:50），GitHub release 的标题就叫「Lifecycle Actions」。[1] 版本里合了四个 lifecycle 相关的 PR：#2305 打地基（配置格式、校验、新命令、把 action 塞进 instructions 输出），#2306 让 apply skill 处理实现前后的检查点，#2307 让 propose、new、archive、bulk-archive 处理创建和归档的检查点，#2333 又补了一个「change 刚建好」的检查点。[3] 其余是三处修复和一次依赖升级：#2332、#2328、#2326，以及把 `cross-spawn` 升到 7.1.2，修一个只影响 Windows 的命令注入公告。[2]

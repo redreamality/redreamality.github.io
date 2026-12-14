@@ -21,6 +21,8 @@ translatedFrom: 'openspec-tutorial-cli-commands-agents-md-examples'
 
 2026 年 12 月 7 日的 [OpenSpec 2.3 实测：lifecycle actions 怎么配、什么时候触发，以及 update 不再动全局 skill](/cn/blog/openspec-2-3-lifecycle-actions-hands-on/) 记录了 2.3.0 的 lifecycle actions，以及项目内 update 不再改全局 skill 的修复。
 
+2026 年 12 月 14 日的 [OpenSpec 2.4 实测](/cn/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/) 记录了 2.4.0 的预设和 dedicated store checkout，以及 2.4.1 对改过的全局 skill 的保护；npm latest 已是 2.4.1。
+
 Windows PowerShell 使用官方独立程序安装脚本：
 
 ```powershell

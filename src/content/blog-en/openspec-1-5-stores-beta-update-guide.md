@@ -17,6 +17,8 @@ See the November 23, 2026 report, [OpenSpec 2.1 hands-on: /opsx commands are gon
 
 For the `/openspec` router, read [OpenSpec 2.2 hands-on](/blog/openspec-2-2-router-skill-hands-on/). For lifecycle actions and updates to project and global skills, read [OpenSpec 2.3 hands-on](/blog/openspec-2-3-lifecycle-actions-hands-on/).
 
+Starting with 2.4.0, a store can be declared as `store: { id, checkout: dedicated }`, so each worktree or clone gets its own store checkout, and `openspec store bind/unbind` is new. See [OpenSpec 2.4 hands-on](/blog/openspec-2-4-presets-dedicated-checkouts-hands-on/).
+
 A Store lets an API repository and a web repository read the same specification while keeping their implementation changes separate. It does not split tasks between repositories, grant filesystem permissions, or synchronize Git. I would keep component changes local whenever they need independent tests and reviews. Use a default external Store only when the team intentionally owns one shared planning lifecycle.
 
 The [official 1.15.0 Stores guide](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/stores-beta/user-guide.md) and [CLI reference](https://github.com/Fission-AI/OpenSpec/blob/v1.15.0/docs/cli.md) define this behavior. For installation and PATH problems, start with the [CLI installation tutorial](/blog/openspec-tutorial-cli-commands-agents-md-examples/). The original 1.5 discussion remains below as historical context, with its section links preserved.
