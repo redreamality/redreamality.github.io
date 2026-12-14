@@ -1,7 +1,7 @@
 import type { SeriesSlug } from '../data/series';
 import type { Language } from './i18n';
 
-export type ProjectType = 'project' | 'paper' | 'tool' | 'list' | 'app';
+export type ProjectType = 'project' | 'paper' | 'tool' | 'app' | 'service' | 'list';
 
 export interface Project {
   slug: string;
@@ -33,6 +33,7 @@ export const projectGroups: { type: ProjectType; label: Record<Language, string>
   { type: 'paper', label: { en: 'Research & Papers', zh: '研究与论文', ja: '研究と論文' } },
   { type: 'tool', label: { en: 'Tools & Utilities', zh: '工具与实用程序', ja: 'ツールとユーティリティ' } },
   { type: 'app', label: { en: 'Web Apps', zh: 'Web 应用', ja: 'Web アプリ' } },
+  { type: 'service', label: { en: 'Services', zh: '在线服务', ja: 'サービス' } },
   { type: 'list', label: { en: 'Curated Lists', zh: '精选清单', ja: 'キュレーションリスト' } },
 ];
 
@@ -55,7 +56,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'model-monitor',
-    type: 'tool',
+    type: 'service',
     title: 'Model Monitor',
     desc: {
       en: 'A resident radar for new AI models. It polls 97 sources every 15 minutes: major LLM labs, video and image generators, Hugging Face orgs and trending, GitHub releases and new repos. An hourly bot sweep and X updates fill the gaps.',

@@ -1,0 +1,47 @@
+---
+import type { Language } from '../../utils/i18n';
+import { homeContent } from '../../utils/homeContent';
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const c = homeContent[lang];
+// Model Monitor is a single same-site page (served from the model-monitor repo's docs/), with no localized variants.
+const href = '/model-monitor/';
+---
+
+<section class="mx-auto max-w-6xl px-4 pb-12 md:pb-14" data-home-model-monitor aria-labelledby="home-model-monitor-title">
+  <a
+    href={href}
+    class="group flex flex-col gap-4 rounded-2xl border border-surface-200 bg-white p-5 transition-colors hover:border-brand-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-500 dark:border-surface-700 dark:bg-surface-900 sm:flex-row sm:items-center sm:gap-6 sm:p-6"
+  >
+    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-slate-950 via-cyan-900 to-teal-500 text-cyan-50" aria-hidden="true">
+      <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke-opacity="0.45" />
+        <circle cx="12" cy="12" r="5" stroke-opacity="0.7" />
+        <path d="M12 12 18.5 6.5" stroke-linecap="round" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="15.5" r="1.2" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+    <span class="min-w-0 flex-1">
+      <span class="flex flex-wrap items-center gap-2 text-xs font-semibold text-teal-700 dark:text-accent-400">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+          {c.modelMonitorBadge}
+        </span>
+        <span class="h-1 w-1 rounded-full bg-surface-300 dark:bg-surface-700" aria-hidden="true"></span>
+        <span>{c.modelMonitorKicker}</span>
+      </span>
+      <span id="home-model-monitor-title" class="mt-1.5 block font-display text-xl font-bold text-surface-950 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
+        Model Monitor
+      </span>
+      <span class="mt-1.5 block text-sm leading-relaxed text-zinc-600 dark:text-surface-300">{c.modelMonitorDesc}</span>
+    </span>
+    <span class="inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-300">
+      {c.modelMonitorCta}
+      <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+    </span>
+  </a>
+</section>

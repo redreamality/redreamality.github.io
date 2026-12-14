@@ -17,6 +17,11 @@ export interface HomeStrings {
   talksTitle: string;
   talksDesc: string;
   visualsSectionTitle: string;
+  // Model Monitor entry
+  modelMonitorBadge: string;
+  modelMonitorKicker: string;
+  modelMonitorDesc: string;
+  modelMonitorCta: string;
   visualTypeLabels: Record<VisualType, string>;
   openVisual: string;
   viewAllVisuals: string;
@@ -42,7 +47,11 @@ export const homeContent: Record<Language, HomeStrings> = {
     title: "Remy (Redreamality)",
     subtitle: 'Building with AI agents, and thinking out loud — projects, writing, talks, and reflections in one place.',
     projectsTitle: 'Projects',
-    projectsDesc: 'Open-source work, tools, and research papers',
+    projectsDesc: 'Open-source work, live services, tools, and research papers',
+    modelMonitorBadge: 'Live',
+    modelMonitorKicker: 'Service · AI new-model radar',
+    modelMonitorDesc: 'A resident watcher for new AI models. It polls 97 sources every 15 minutes across LLM labs, video and image generators, Hugging Face, and GitHub, and lists the latest releases it catches.',
+    modelMonitorCta: 'Open Model Monitor',
     visualsTitle: 'Visuals',
     visualsDesc: 'Interactive explanations and visual stories',
     blogTitle: 'Blog',
@@ -75,7 +84,11 @@ export const homeContent: Record<Language, HomeStrings> = {
     title: 'Remy（Redreamality）',
     subtitle: '用 AI 智能体构建，也把思考写下来——项目、文章、演讲与感悟，都在这里。',
     projectsTitle: '项目',
-    projectsDesc: '开源作品、工具与研究论文',
+    projectsDesc: '开源作品、在线服务、工具与研究论文',
+    modelMonitorBadge: '运行中',
+    modelMonitorKicker: '服务 · AI 新模型雷达',
+    modelMonitorDesc: '常驻的 AI 新模型监控：每 15 分钟轮询一次 LLM 厂商、视频与图像生成模型、Hugging Face 和 GitHub 等 97 个数据源，并把捕捉到的最新发布列出来。',
+    modelMonitorCta: '打开 Model Monitor',
     visualsTitle: '可视化',
     visualsDesc: '交互图解与视觉故事',
     blogTitle: '博客',
@@ -108,7 +121,11 @@ export const homeContent: Record<Language, HomeStrings> = {
     title: 'Remy（Redreamality）',
     subtitle: 'AIエージェントでつくり、考えを書き留める——プロジェクト、記事、講演、そして思索を一か所に。',
     projectsTitle: 'プロジェクト',
-    projectsDesc: 'オープンソース作品・ツール・研究論文',
+    projectsDesc: 'オープンソース作品・オンラインサービス・ツール・研究論文',
+    modelMonitorBadge: '稼働中',
+    modelMonitorKicker: 'サービス · AI 新モデルレーダー',
+    modelMonitorDesc: '常駐型の AI 新モデル監視。LLM ベンダー、動画・画像生成モデル、Hugging Face、GitHub など 97 のソースを 15 分ごとに巡回し、検出した最新リリースを一覧で表示します。',
+    modelMonitorCta: 'Model Monitor を開く',
     visualsTitle: 'ビジュアル',
     visualsDesc: 'インタラクティブな解説と視覚ストーリー',
     blogTitle: 'ブログ',

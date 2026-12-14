@@ -95,6 +95,8 @@ const questionsHref = getLocalizedPath('/garden/questions/', currentLang);
 const notesHref = getLocalizedPath('/garden/notes/', currentLang);
 const meditationsHref = getLocalizedPath('/garden/meditations/', currentLang);
 const projectsHref = getLocalizedPath('/projects/', currentLang);
+// Label of the Projects dropdown entry that opens the projects index.
+const projectsAllLabel = currentLang === 'zh' ? '全部项目' : currentLang === 'ja' ? 'すべてのプロジェクト' : 'All projects';
 const visualsHref = getLocalizedPath('/visuals/', currentLang);
 const aboutHref = getLocalizedPath('/about/', currentLang);
 const privacyHref = getLocalizedPath('/privacy/', currentLang);
@@ -314,7 +316,34 @@ const publisherLogoUrl = new URL("/assets/avatar.png", Astro.site).toString();
                             </div>
                         </li>
                         <li><a href={visualsHref} class={navItemClass}>{t('visuals', currentLang)}</a></li>
-                        <li><a href={projectsHref} class={navItemClass}>{t('projects', currentLang)}</a></li>
+                        <li class="relative group">
+                            <button id="projects-menu-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="projects-dropdown" class:list={[navItemClass, 'flex items-center w-full text-left lg:w-auto']}>
+                                {t('projects', currentLang)}
+                                <svg class="w-2.5 h-2.5 ms-2.5 lg:ms-1.5 projects-chevron transition-transform duration-200" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+                                </svg>
+                            </button>
+                            <div id="projects-dropdown" class="nav-dropdown-mobile hidden mt-1 ms-3 w-48 bg-white rounded-md shadow-lg dark:bg-gray-800 lg:hidden">
+                                <ul class="py-2 text-sm text-gray-700 dark:text-gray-200">
+                                    <li>
+                                        <a href={projectsHref} class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">{projectsAllLabel}</a>
+                                    </li>
+                                    <li>
+                                        <a href="/model-monitor/" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">Model Monitor</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="nav-dropdown-desktop absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg dark:bg-gray-800 z-50 hidden lg:block">
+                                <ul class="py-2 text-sm text-gray-700 dark:text-gray-200">
+                                    <li>
+                                        <a href={projectsHref} class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">{projectsAllLabel}</a>
+                                    </li>
+                                    <li>
+                                        <a href="/model-monitor/" class="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">Model Monitor</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
                         <li><a href={aboutHref} class={navItemClass}>{t('about', currentLang)}</a></li>
                         {!isTagPage && (
                             <li class="lg:hidden"><LanguageToggle currentPath={Astro.url.pathname} availableLanguages={availableLanguages} instanceId="mobile" /></li>
@@ -465,6 +494,8 @@ const publisherLogoUrl = new URL("/assets/avatar.png", Astro.site).toString();
             const navbarDefault = document.getElementById('navbar-default');
             const gardenMenuToggle = document.getElementById('garden-menu-toggle');
             const gardenDropdown = document.getElementById('garden-dropdown');
+            const projectsMenuToggle = document.getElementById('projects-menu-toggle');
+            const projectsDropdown = document.getElementById('projects-dropdown');
 
             if (mobileMenuButton && navbarDefault) {
                 mobileMenuButton.addEventListener('click', () => {
@@ -492,6 +523,31 @@ const publisherLogoUrl = new URL("/assets/avatar.png", Astro.site).toString();
                         gardenDropdown.style.visibility = 'hidden';
                         gardenMenuToggle.querySelector('.garden-chevron').classList.remove('rotate-180');
                     }
+                });
+            }
+
+            if (projectsMenuToggle && projectsDropdown) {
+                const setProjectsDropdownOpen = (open) => {
+                    projectsDropdown.classList.toggle('hidden', !open);
+                    projectsDropdown.style.opacity = open ? '1' : '0';
+                    projectsDropdown.style.visibility = open ? 'visible' : 'hidden';
+                    projectsMenuToggle.querySelector('.projects-chevron').classList.toggle('rotate-180', open);
+                    projectsMenuToggle.setAttribute('aria-expanded', String(open));
+                };
+
+                projectsMenuToggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    setProjectsDropdownOpen(projectsDropdown.classList.contains('hidden'));
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!projectsMenuToggle.contains(e.target) && !projectsDropdown.contains(e.target)) {
+                        setProjectsDropdownOpen(false);
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') setProjectsDropdownOpen(false);
                 });
             }
         </script>
@@ -524,6 +580,10 @@ const publisherLogoUrl = new URL("/assets/avatar.png", Astro.site).toString();
     }
 
     .garden-chevron.rotate-180 {
+        transform: rotate(180deg);
+    }
+
+    .projects-chevron.rotate-180 {
         transform: rotate(180deg);
     }
 </style>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import HomeLatestVisual from '../components/home/HomeLatestVisual.astro';
+import HomeModelMonitor from '../components/home/HomeModelMonitor.astro';
 import HomeSections from '../components/home/HomeSections.astro';
 import { getHomepageVisuals } from '../utils/visuals';
 import {
@@ -32,7 +33,7 @@ const [posts, talks, questions, chaos, notes, meditations, tagCounts] = await Pr
 
 <Layout title="Home">
   <HomeHero lang={lang} />
-  <HomeLatestVisual lang={lang} visuals={visuals} />
+  <HomeModelMonitor lang={lang} />
   <HomeSections
     lang={lang}
     posts={posts}
@@ -43,4 +44,5 @@ const [posts, talks, questions, chaos, notes, meditations, tagCounts] = await Pr
     notes={notes}
     tagCounts={tagCounts}
   />
+  <HomeLatestVisual lang={lang} visuals={visuals} />
 </Layout>
