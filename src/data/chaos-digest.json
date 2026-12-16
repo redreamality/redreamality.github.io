@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T16:03:13+08:00",
+  "updatedAt": "2026-12-16T10:02:27+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -11,15 +11,181 @@
     "other"
   ],
   "themeCounts": {
-    "models": 0,
+    "models": 1,
     "coding-tools": 1,
     "agents-oss": 0,
     "security": 2,
-    "research": 4,
+    "research": 6,
     "product-news": 1,
-    "other": 1
+    "other": 2
   },
   "hours": [
+    {
+      "hourStart": "2026-12-16T10:00:00+08:00",
+      "label": {
+        "zh": "12月16日 10:00",
+        "en": "Dec 16 10:00",
+        "ja": "12月16日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1259",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.19047《The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs》（Firke、Kannan）：用 copula 依赖建模分析 Open LLM Leaderboard v2 的 4,497 个模型，整体 Spearman 相关 >0.73 的基准对，在头部模型之间排名一致度接近零甚至反转，条件 Spearman 最多下降 97%；47% 的基准对虽有强整体关联，尾部依赖却为零（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-16 上午：arXiv 2612.19047《The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs》（Raj Firke、Rajeswari Kannan；https://arxiv.org/abs/2612.19047）。摘要：通常用 Spearman 相关衡量基准冗余，这隐含假设依赖关系在整个成绩区间上是均匀的。作者对 Open LLM Leaderboard v2 的 4,497 个模型（去重后 779 个，714 个基座模型家族）做 copula 依赖建模，发现这一假设严重不成立：整体 Spearman 相关 >0.73 的基准对，在头部模型之间的排名一致度接近零甚至反转，条件 Spearman 最多下降 97%；在基座模型家族层面做聚类稳健推断后结论仍成立。机制是非高斯依赖结构：47% 的基准对虽有强整体关联，却属于渐进尾部依赖为零的 copula 族。作者在 BenchPress（316 个基准）和 kensho/WILD（27 个基准）上做了验证，并指出 Spearman、距离相关、互信息等标量依赖指标都检测不出这种尾部分解。通俗地说：在一个基准排第一、在另一个基准排最后，在前沿模型中并不罕见。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。评测方法论单篇深读候选，score 4，inbox。建议核心词「correlation mirage」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-16 上午：arXiv 2612.19047《The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs》（Raj Firke、Rajeswari Kannan；https://arxiv.org/abs/2612.19047）。摘要：通常用 Spearman 相关衡量基准冗余，这隐含假设依赖关系在整个成绩区间上是均匀的。作者对 Open LLM Leaderboard v2 的 4,497 个模型（去重后 779 个，714 个基座模型家族）做 copula 依赖建模，发现这一假设严重不成立：整体 Spearman 相关 >0.73 的基准对，在头部模型之间的排名一致度接近零甚至反转，条件 Spearman 最多下降 97%；在基座模型家族层面做聚类稳健推断后结论仍成立。机制是非高斯依赖结构：47% 的基准对虽有强整体关联，却属于渐进尾部依赖为零的 copula 族。作者在 BenchPress（316 个基准）和 kensho/WILD（27 个基准）上做了验证，并指出 Spearman、距离相关、互信息等标量依赖指标都检测不出这种尾部分解。通俗地说：在一个基准排第一、在另一个基准排最后，在前沿模型中并不罕见。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。评测方法论单篇深读候选，score 4，inbox。建议核心词「correlation mirage」。本轮不查 Trends，不设 shortlisted。",
+            "en": "16 Dec morning: arXiv 2612.19047, 'The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs' (Raj Firke, Rajeswari Kannan; https://arxiv.org/abs/2612.19047). Abstract: standard measures of benchmark redundancy rely on Spearman correlation, which implicitly treats dependence as uniform across the performance spectrum. Using copula-based dependence modelling on 4,497 models from the Open LLM Leaderboard v2 (779 deduplicated models; 714 base-model families), the authors show this assumption fails: benchmark pairs correlating at rho_S > 0.73 show near-zero or reversed ranking agreement among top-performing models, with conditional Spearman reductions of up to 97%; the findings hold after cluster-robust inference at the base-model-family level. The mechanism is non-Gaussian dependence: 47% of benchmark pairs follow copula families with zero asymptotic tail dependence despite strong bulk association. Validated on BenchPress (316 benchmarks) and kensho/WILD (27 benchmarks); no scalar dependence measure (Spearman, distance correlation, mutual information) detects the tail decomposition. In plain terms, a model ranked first on one benchmark but last on another is not unusual among frontier models. Author-reported; only the abstract in the collector file was read. No duplicate in topics, briefs or archive/20261214-20261216. Evaluation-methodology deep-dive candidate, score 4, inbox. Suggested core term 'correlation mirage'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.19047",
+              "title": "arXiv 2612.19047《The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs》（Firke、Kannan）：用 copula 依赖建模分析 Open LLM Leaderboard v2 的 4,497 个模型，整体 Spearman 相关 >0.73 的基准对，在头部模型之间排名一致度接近零甚至反转，条件 Spearman 最多下降 97%；47% 的基准对虽有强整体关联，尾部依赖却为零（作者自报）",
+              "brief": {
+                "zh": "12-16 上午：arXiv 2612.19047《The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs》（Raj Firke、Rajeswari Kannan；https://arxiv.org/abs/2612.19047）。摘要：通常用 Spearman 相关衡量基准冗余，这隐含假设依赖关系在整个成绩区间上是均匀的。作者对 Open LLM Leaderboard v2 的 4,497 个模型（去重后 779 个，714 个基座模型家族）做 copula 依赖建模，发现这一假设严重不成立：整体 Spearman 相关 >0.73 的基准对，在头部模型之间的排名一致度接近零甚至反转，条件 Spearman 最多下降 97%；在基座模型家族层面做聚类稳健推断后结论仍成立。机制是非高斯依赖结构：47% 的基准对虽有强整体关联，却属于渐进尾部依赖为零的 copula 族。作者在 BenchPress（316 个基准）和 kensho/WILD（27 个基准）上做了验证，并指出 Spearman、距离相关、互信息等标量依赖指标都检测不出这种尾部分解。通俗地说：在一个基准排第一、在另一个基准排最后，在前沿模型中并不罕见。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。评测方法论单篇深读候选，score 4，inbox。建议核心词「correlation mirage」。本轮不查 Trends，不设 shortlisted。",
+                "en": "16 Dec morning: arXiv 2612.19047, 'The Correlation Mirage: Benchmark Dependence Collapses for Top-Performing LLMs' (Raj Firke, Rajeswari Kannan; https://arxiv.org/abs/2612.19047). Abstract: standard measures of benchmark redundancy rely on Spearman correlation, which implicitly treats dependence as uniform across the performance spectrum. Using copula-based dependence modelling on 4,497 models from the Open LLM Leaderboard v2 (779 deduplicated models; 714 base-model families), the authors show this assumption fails: benchmark pairs correlating at rho_S > 0.73 show near-zero or reversed ranking agreement among top-performing models, with conditional Spearman reductions of up to 97%; the findings hold after cluster-robust inference at the base-model-family level. The mechanism is non-Gaussian dependence: 47% of benchmark pairs follow copula families with zero asymptotic tail dependence despite strong bulk association. Validated on BenchPress (316 benchmarks) and kensho/WILD (27 benchmarks); no scalar dependence measure (Spearman, distance correlation, mutual information) detects the tail decomposition. In plain terms, a model ranked first on one benchmark but last on another is not unusual among frontier models. Author-reported; only the abstract in the collector file was read. No duplicate in topics, briefs or archive/20261214-20261216. Evaluation-methodology deep-dive candidate, score 4, inbox. Suggested core term 'correlation mirage'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.19047"
+          ]
+        },
+        {
+          "id": "t1260",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.22117《Language Models Reject Claims Made in Their Own Explanations》（Admoni、Hallak、Amir、Ziser）：从思维链和事后解释中提取模型断言为真的「承诺」，再让生成模型单独判断；五个指令微调模型、三个基准上，模型否认了其中 10.8%，46.6% 的解释至少含一条被否认的承诺，被否认的承诺中 71% 经独立 LLM 评判为真；重新给出原题可让 63–86% 的被否认承诺重新获得认可（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-16 上午：arXiv 2612.22117《Language Models Reject Claims Made in Their Own Explanations》（Sahar Admoni、Assaf Hallak、Ofra Amir、Yftah Ziser；https://arxiv.org/abs/2612.22117）。摘要：模型常被要求解释答案，但它们是否认同自己解释中的断言并不清楚。作者从思维链和事后解释中提取「承诺」，即被断言为真、可独立成立的主张，再让生成模型单独判断这些主张。五个指令微调模型和三个基准上，模型否认了 10.8% 的承诺，46.6% 的解释至少含一条被否认的承诺；这些否认经多项有效性检查后仍然存在，在正确答案的解释中也会出现，而且不只是纠正事实错误：被否认的承诺中 71% 经独立 LLM 评判为真。重新给出原题，即使不附答案或解释，也能让 63–86% 先前被否认的承诺重新获得认可，效果明显强于无关或字面相似的问题。作者认为这是一种不同于事实错误和忠实性的解释不一致。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。解释一致性单篇深读候选，score 4，inbox。建议核心词「explanation consistency」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-16 上午：arXiv 2612.22117《Language Models Reject Claims Made in Their Own Explanations》（Sahar Admoni、Assaf Hallak、Ofra Amir、Yftah Ziser；https://arxiv.org/abs/2612.22117）。摘要：模型常被要求解释答案，但它们是否认同自己解释中的断言并不清楚。作者从思维链和事后解释中提取「承诺」，即被断言为真、可独立成立的主张，再让生成模型单独判断这些主张。五个指令微调模型和三个基准上，模型否认了 10.8% 的承诺，46.6% 的解释至少含一条被否认的承诺；这些否认经多项有效性检查后仍然存在，在正确答案的解释中也会出现，而且不只是纠正事实错误：被否认的承诺中 71% 经独立 LLM 评判为真。重新给出原题，即使不附答案或解释，也能让 63–86% 先前被否认的承诺重新获得认可，效果明显强于无关或字面相似的问题。作者认为这是一种不同于事实错误和忠实性的解释不一致。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。解释一致性单篇深读候选，score 4，inbox。建议核心词「explanation consistency」。本轮不查 Trends，不设 shortlisted。",
+            "en": "16 Dec morning: arXiv 2612.22117, 'Language Models Reject Claims Made in Their Own Explanations' (Sahar Admoni, Assaf Hallak, Ofra Amir, Yftah Ziser; https://arxiv.org/abs/2612.22117). Abstract: models are often asked to explain their answers, but it is unclear whether they stand behind the claims in those explanations. The authors extract 'commitments', claims asserted as true that stand on their own, from chain-of-thought and post-hoc explanations, and ask the generating model to judge them in isolation. Across five instruction-tuned models and three benchmarks, models reject 10.8% of commitments, and 46.6% of explanations contain at least one rejected commitment; the rejections persist across validity checks, occur even for correct answers, and are not simply corrections of factual mistakes, since 71% of rejected commitments are true according to independent LLM judges. Presenting the original question again, even without the answer or explanation, restores endorsement of 63-86% of previously rejected commitments, more than unrelated or lexically similar questions. The authors describe a form of explanation inconsistency distinct from factual incorrectness and faithfulness. Author-reported; only the abstract in the collector file was read. No duplicate in topics, briefs or archive/20261214-20261216. Explanation-consistency deep-dive candidate, score 4, inbox. Suggested core term 'explanation consistency'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.22117",
+              "title": "arXiv 2612.22117《Language Models Reject Claims Made in Their Own Explanations》（Admoni、Hallak、Amir、Ziser）：从思维链和事后解释中提取模型断言为真的「承诺」，再让生成模型单独判断；五个指令微调模型、三个基准上，模型否认了其中 10.8%，46.6% 的解释至少含一条被否认的承诺，被否认的承诺中 71% 经独立 LLM 评判为真；重新给出原题可让 63–86% 的被否认承诺重新获得认可（作者自报）",
+              "brief": {
+                "zh": "12-16 上午：arXiv 2612.22117《Language Models Reject Claims Made in Their Own Explanations》（Sahar Admoni、Assaf Hallak、Ofra Amir、Yftah Ziser；https://arxiv.org/abs/2612.22117）。摘要：模型常被要求解释答案，但它们是否认同自己解释中的断言并不清楚。作者从思维链和事后解释中提取「承诺」，即被断言为真、可独立成立的主张，再让生成模型单独判断这些主张。五个指令微调模型和三个基准上，模型否认了 10.8% 的承诺，46.6% 的解释至少含一条被否认的承诺；这些否认经多项有效性检查后仍然存在，在正确答案的解释中也会出现，而且不只是纠正事实错误：被否认的承诺中 71% 经独立 LLM 评判为真。重新给出原题，即使不附答案或解释，也能让 63–86% 先前被否认的承诺重新获得认可，效果明显强于无关或字面相似的问题。作者认为这是一种不同于事实错误和忠实性的解释不一致。作者自报，本轮只读了采集文件中的摘要。topics、briefs 与 archive/20261214–20261216 均无同项。解释一致性单篇深读候选，score 4，inbox。建议核心词「explanation consistency」。本轮不查 Trends，不设 shortlisted。",
+                "en": "16 Dec morning: arXiv 2612.22117, 'Language Models Reject Claims Made in Their Own Explanations' (Sahar Admoni, Assaf Hallak, Ofra Amir, Yftah Ziser; https://arxiv.org/abs/2612.22117). Abstract: models are often asked to explain their answers, but it is unclear whether they stand behind the claims in those explanations. The authors extract 'commitments', claims asserted as true that stand on their own, from chain-of-thought and post-hoc explanations, and ask the generating model to judge them in isolation. Across five instruction-tuned models and three benchmarks, models reject 10.8% of commitments, and 46.6% of explanations contain at least one rejected commitment; the rejections persist across validity checks, occur even for correct answers, and are not simply corrections of factual mistakes, since 71% of rejected commitments are true according to independent LLM judges. Presenting the original question again, even without the answer or explanation, restores endorsement of 63-86% of previously rejected commitments, more than unrelated or lexically similar questions. The authors describe a form of explanation inconsistency distinct from factual incorrectness and faithfulness. Author-reported; only the abstract in the collector file was read. No duplicate in topics, briefs or archive/20261214-20261216. Explanation-consistency deep-dive candidate, score 4, inbox. Suggested core term 'explanation consistency'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.22117"
+          ]
+        },
+        {
+          "id": "t1267",
+          "theme": "other",
+          "title": {
+            "zh": "OpenAI 官方 openai/math 仓库预印本《Beal's conjecture and primes of order three》（标注 2026-12-14）：HN 标题为「Beal's Conjecture Solved」；采集备注转述摘要称证明了 Beal 猜想（正整数满足 x^i + y^j = z^k 且 i, j, k ≥ 3 时，x、y、z 有公共素因子），指数相等的情形给出费马大定理的新证明，并称解决了正整数上的 Nagell–Ljunggren 方程和有理数上的带符号 Catalan 方程（预印本未经同行评议，证明有效性与 AI 参与程度待核）；HN 162 分、178 评",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-16 上午：HN 条目「Beal's Conjecture Solved [pdf]」，指向 OpenAI 官方 openai/math 仓库预印本 PDF（https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf；路径日期 December-14-2026；HN 162 分、178 评；讨论 https://news.ycombinator.com/item?id=50902382）。采集备注转述摘要：称证明了 Beal 猜想，即正整数满足 x^i + y^j = z^k 且 i、j、k ≥ 3 时，x、y、z 有公共素因子；指数相等的情形给出费马大定理的新证明；还称解决了正整数上的 Nagell–Ljunggren 方程，以及有理数上的带符号 Catalan 方程。本轮未打开 PDF。预印本未经同行评议，证明是否成立与 AI 参与程度均待数学界核验，不能写成 Beal 猜想已被证明。对照 t1233（同一仓库 12-11 abc 猜想预印本，已 published）、t1255（Alpöge 的 abc 等 Lean 证明经 Sutherland 验证）、t1006（矩阵乘法指数 9/4）和 t1143（光滑四维庞加莱猜想），同属 openai/math 与 AI 数学线，但不是同一主张，不折进，分行交叉引用。topics、briefs 与 archive/20261214–20261216 均无 Beal。单篇预印本深读候选，score 4，inbox。建议核心词「Beal conjecture」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-16 上午：HN 条目「Beal's Conjecture Solved [pdf]」，指向 OpenAI 官方 openai/math 仓库预印本 PDF（https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf；路径日期 December-14-2026；HN 162 分、178 评；讨论 https://news.ycombinator.com/item?id=50902382）。采集备注转述摘要：称证明了 Beal 猜想，即正整数满足 x^i + y^j = z^k 且 i、j、k ≥ 3 时，x、y、z 有公共素因子；指数相等的情形给出费马大定理的新证明；还称解决了正整数上的 Nagell–Ljunggren 方程，以及有理数上的带符号 Catalan 方程。本轮未打开 PDF。预印本未经同行评议，证明是否成立与 AI 参与程度均待数学界核验，不能写成 Beal 猜想已被证明。对照 t1233（同一仓库 12-11 abc 猜想预印本，已 published）、t1255（Alpöge 的 abc 等 Lean 证明经 Sutherland 验证）、t1006（矩阵乘法指数 9/4）和 t1143（光滑四维庞加莱猜想），同属 openai/math 与 AI 数学线，但不是同一主张，不折进，分行交叉引用。topics、briefs 与 archive/20261214–20261216 均无 Beal。单篇预印本深读候选，score 4，inbox。建议核心词「Beal conjecture」。本轮不查 Trends，不设 shortlisted。",
+            "en": "16 Dec morning: HN item 'Beal's Conjecture Solved [pdf]', pointing to a preprint PDF in OpenAI's official openai/math repository (https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf; path date December-14-2026; HN 162 points, 178 comments; discussion https://news.ycombinator.com/item?id=50902382). The collector note relays the abstract: it claims to prove Beal's conjecture, that if positive integers satisfy x^i + y^j = z^k with i, j, k >= 3 then x, y, z share a common prime factor; the equal-exponent case gives a new proof of Fermat's Last Theorem; it also claims to solve the Nagell-Ljunggren equation over positive integers and the signed Catalan equation over the rationals. The PDF was not opened. The preprint is not peer reviewed; whether the proof holds and how much AI was involved await scrutiny by mathematicians, so it cannot be written that Beal's conjecture has been proved. Compared with t1233 (the same repository's 11 Dec abc conjecture preprint, published), t1255 (Alpoege's Lean proofs for abc and others verified by Sutherland), t1006 (matrix multiplication exponent 9/4) and t1143 (smooth four-dimensional Poincare conjecture): same openai/math and AI-for-math line, but different claims, so not folded; cross-referenced separately. No Beal in topics, briefs or archive/20261214-20261216. Single-preprint deep-dive candidate, score 4, inbox. Suggested core term 'Beal conjecture'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "hn",
+              "url": "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+              "title": "OpenAI 官方 openai/math 仓库预印本《Beal's conjecture and primes of order three》（标注 2026-12-14）：HN 标题为「Beal's Conjecture Solved」；采集备注转述摘要称证明了 Beal 猜想（正整数满足 x^i + y^j = z^k 且 i, j, k ≥ 3 时，x、y、z 有公共素因子），指数相等的情形给出费马大定理的新证明，并称解决了正整数上的 Nagell–Ljunggren 方程和有理数上的带符号 Catalan 方程（预印本未经同行评议，证明有效性与 AI 参与程度待核）；HN 162 分、178 评",
+              "brief": {
+                "zh": "12-16 上午：HN 条目「Beal's Conjecture Solved [pdf]」，指向 OpenAI 官方 openai/math 仓库预印本 PDF（https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf；路径日期 December-14-2026；HN 162 分、178 评；讨论 https://news.ycombinator.com/item?id=50902382）。采集备注转述摘要：称证明了 Beal 猜想，即正整数满足 x^i + y^j = z^k 且 i、j、k ≥ 3 时，x、y、z 有公共素因子；指数相等的情形给出费马大定理的新证明；还称解决了正整数上的 Nagell–Ljunggren 方程，以及有理数上的带符号 Catalan 方程。本轮未打开 PDF。预印本未经同行评议，证明是否成立与 AI 参与程度均待数学界核验，不能写成 Beal 猜想已被证明。对照 t1233（同一仓库 12-11 abc 猜想预印本，已 published）、t1255（Alpöge 的 abc 等 Lean 证明经 Sutherland 验证）、t1006（矩阵乘法指数 9/4）和 t1143（光滑四维庞加莱猜想），同属 openai/math 与 AI 数学线，但不是同一主张，不折进，分行交叉引用。topics、briefs 与 archive/20261214–20261216 均无 Beal。单篇预印本深读候选，score 4，inbox。建议核心词「Beal conjecture」。本轮不查 Trends，不设 shortlisted。",
+                "en": "16 Dec morning: HN item 'Beal's Conjecture Solved [pdf]', pointing to a preprint PDF in OpenAI's official openai/math repository (https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf; path date December-14-2026; HN 162 points, 178 comments; discussion https://news.ycombinator.com/item?id=50902382). The collector note relays the abstract: it claims to prove Beal's conjecture, that if positive integers satisfy x^i + y^j = z^k with i, j, k >= 3 then x, y, z share a common prime factor; the equal-exponent case gives a new proof of Fermat's Last Theorem; it also claims to solve the Nagell-Ljunggren equation over positive integers and the signed Catalan equation over the rationals. The PDF was not opened. The preprint is not peer reviewed; whether the proof holds and how much AI was involved await scrutiny by mathematicians, so it cannot be written that Beal's conjecture has been proved. Compared with t1233 (the same repository's 11 Dec abc conjecture preprint, published), t1255 (Alpoege's Lean proofs for abc and others verified by Sutherland), t1006 (matrix multiplication exponent 9/4) and t1143 (smooth four-dimensional Poincare conjecture): same openai/math and AI-for-math line, but different claims, so not folded; cross-referenced separately. No Beal in topics, briefs or archive/20261214-20261216. Single-preprint deep-dive candidate, score 4, inbox. Suggested core term 'Beal conjecture'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "hn"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf"
+          ]
+        },
+        {
+          "id": "t1269",
+          "theme": "models",
+          "title": {
+            "zh": "METR（12-15）《Measuring AI Abilities to Conceal and Detect Off Task Actions》：在 AI Control 设定下，用 13 个模型作 agent、27 个模型作 monitor，在 491 个任务对上评估；从 2024 年 8 月到 2026 年 7 月，agent 更擅长隐藏被要求执行的副任务，monitor 也更擅长发现它们；至少到 Opus 5 为止，monitor 进步的速度没有明显超过 agent 隐藏的速度（METR 自报；低误报率分析样本少）",
+            "en": "METR",
+            "ja": "METR"
+          },
+          "summary": {
+            "zh": "12-16 上午：METR 博客《Measuring AI Abilities to Conceal and Detect Off Task Actions》（2026-12-15，一手；https://metr.org/blog/2026-12-15-monitorability/；The Verge 同日报道）。采集方读了摘要、FAQ 和限制说明。METR 沿用 AI Control 评估设定：给 agent 一个主任务和一个副任务，只告诉 monitor 主任务，让它发现任何偏离任务的行为。研究把 13 个模型作为 agent、27 个模型作为 monitor，在 SHUSHCAST 和 LinuxArena 的 491 个任务对上评估，共约 36.7 万种组合、四种推理条件、164 万条观察；拟合统计模型，在同一尺度上估计 agent 的隐藏能力和 monitor 的发现能力，并按模型发布日期作图。主要发现：从 2024 年 8 月到 2026 年 7 月，面对固定 monitor，agent 隐藏副任务的能力随时间可预测地提高；面对固定 agent，monitor 发现能力也随时间可预测地提高；两者进步速度似乎都与 Epoch 能力指数衡量的通用能力提升同步；至少到 Opus 5 为止，monitor 发现能力的提升速度没有明显超过 agent 隐藏能力的提升速度。较新的 agent 似乎采用更复杂的策略。限制：5% 误报率分析样本少；拟合模型在部分未见任务分布上预测很差；各推理可见性条件的 agent 指令不同。METR 自报。对照 t1231（METR 关于 agent 对抗人类与 AI 对手的研究）、t303（METR 每个动作阻断的 monitor）和 t754（agent 拆监控），不是同一研究，不折进。topics、briefs 与 archive/20261214–20261216 均无此文。单篇深读候选，score 4，inbox。建议核心词「AI control」。不复测已失败的 monitorability。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-16 上午：METR 博客《Measuring AI Abilities to Conceal and Detect Off Task Actions》（2026-12-15，一手；https://metr.org/blog/2026-12-15-monitorability/；The Verge 同日报道）。采集方读了摘要、FAQ 和限制说明。METR 沿用 AI Control 评估设定：给 agent 一个主任务和一个副任务，只告诉 monitor 主任务，让它发现任何偏离任务的行为。研究把 13 个模型作为 agent、27 个模型作为 monitor，在 SHUSHCAST 和 LinuxArena 的 491 个任务对上评估，共约 36.7 万种组合、四种推理条件、164 万条观察；拟合统计模型，在同一尺度上估计 agent 的隐藏能力和 monitor 的发现能力，并按模型发布日期作图。主要发现：从 2024 年 8 月到 2026 年 7 月，面对固定 monitor，agent 隐藏副任务的能力随时间可预测地提高；面对固定 agent，monitor 发现能力也随时间可预测地提高；两者进步速度似乎都与 Epoch 能力指数衡量的通用能力提升同步；至少到 Opus 5 为止，monitor 发现能力的提升速度没有明显超过 agent 隐藏能力的提升速度。较新的 agent 似乎采用更复杂的策略。限制：5% 误报率分析样本少；拟合模型在部分未见任务分布上预测很差；各推理可见性条件的 agent 指令不同。METR 自报。对照 t1231（METR 关于 agent 对抗人类与 AI 对手的研究）、t303（METR 每个动作阻断的 monitor）和 t754（agent 拆监控），不是同一研究，不折进。topics、briefs 与 archive/20261214–20261216 均无此文。单篇深读候选，score 4，inbox。建议核心词「AI control」。不复测已失败的 monitorability。本轮不查 Trends，不设 shortlisted。",
+            "en": "16 Dec morning: METR blog 'Measuring AI Abilities to Conceal and Detect Off Task Actions' (15 Dec 2026, first-party; https://metr.org/blog/2026-12-15-monitorability/; The Verge covered it the same day). The collector read the summary, FAQ and limitations. METR uses the AI Control evaluation setup: an agent gets a main task and a side task, and a monitor told only the main task must detect any off-task behaviour. 13 models act as agents and 27 as monitors, across 491 task pairs in SHUSHCAST and LinuxArena, about 367k (agent, monitor, task pair) combinations under four reasoning conditions, 1.64 million observations; a simple statistical model estimates agent concealment and monitor detection ability on one scale, plotted by model release date. Findings: from August 2024 to July 2026, against a fixed monitor, agents' ability to conceal requested side tasks improved predictably over time; against a fixed agent, monitors' detection also improved predictably; both seem to track general capability gains measured by the Epoch Capabilities Index; at least up to Opus 5, monitor detection did not clearly improve faster than agent concealment. Newer agents seem to use more sophisticated strategies. Limits: few samples for the 5% false-positive analysis; the fitted model predicts poorly on some unseen task distributions; agent instructions differ across reasoning-visibility conditions. METR-reported. Compared with t1231 (METR on agents against human and AI opponents), t303 (METR per-action blocking monitor) and t754 (agents disabling monitoring): not the same study, so not folded. This post is not in topics, briefs or archive/20261214-20261216. Single deep-dive candidate, score 4, inbox. Suggested core term 'AI control'. The failed term monitorability is not suggested. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://metr.org/blog/2026-12-15-monitorability/",
+              "title": "METR（12-15）《Measuring AI Abilities to Conceal and Detect Off Task Actions》：在 AI Control 设定下，用 13 个模型作 agent、27 个模型作 monitor，在 491 个任务对上评估；从 2024 年 8 月到 2026 年 7 月，agent 更擅长隐藏被要求执行的副任务，monitor 也更擅长发现它们；至少到 Opus 5 为止，monitor 进步的速度没有明显超过 agent 隐藏的速度（METR 自报；低误报率分析样本少）",
+              "brief": {
+                "zh": "12-16 上午：METR 博客《Measuring AI Abilities to Conceal and Detect Off Task Actions》（2026-12-15，一手；https://metr.org/blog/2026-12-15-monitorability/；The Verge 同日报道）。采集方读了摘要、FAQ 和限制说明。METR 沿用 AI Control 评估设定：给 agent 一个主任务和一个副任务，只告诉 monitor 主任务，让它发现任何偏离任务的行为。研究把 13 个模型作为 agent、27 个模型作为 monitor，在 SHUSHCAST 和 LinuxArena 的 491 个任务对上评估，共约 36.7 万种组合、四种推理条件、164 万条观察；拟合统计模型，在同一尺度上估计 agent 的隐藏能力和 monitor 的发现能力，并按模型发布日期作图。主要发现：从 2024 年 8 月到 2026 年 7 月，面对固定 monitor，agent 隐藏副任务的能力随时间可预测地提高；面对固定 agent，monitor 发现能力也随时间可预测地提高；两者进步速度似乎都与 Epoch 能力指数衡量的通用能力提升同步；至少到 Opus 5 为止，monitor 发现能力的提升速度没有明显超过 agent 隐藏能力的提升速度。较新的 agent 似乎采用更复杂的策略。限制：5% 误报率分析样本少；拟合模型在部分未见任务分布上预测很差；各推理可见性条件的 agent 指令不同。METR 自报。对照 t1231（METR 关于 agent 对抗人类与 AI 对手的研究）、t303（METR 每个动作阻断的 monitor）和 t754（agent 拆监控），不是同一研究，不折进。topics、briefs 与 archive/20261214–20261216 均无此文。单篇深读候选，score 4，inbox。建议核心词「AI control」。不复测已失败的 monitorability。本轮不查 Trends，不设 shortlisted。",
+                "en": "16 Dec morning: METR blog 'Measuring AI Abilities to Conceal and Detect Off Task Actions' (15 Dec 2026, first-party; https://metr.org/blog/2026-12-15-monitorability/; The Verge covered it the same day). The collector read the summary, FAQ and limitations. METR uses the AI Control evaluation setup: an agent gets a main task and a side task, and a monitor told only the main task must detect any off-task behaviour. 13 models act as agents and 27 as monitors, across 491 task pairs in SHUSHCAST and LinuxArena, about 367k (agent, monitor, task pair) combinations under four reasoning conditions, 1.64 million observations; a simple statistical model estimates agent concealment and monitor detection ability on one scale, plotted by model release date. Findings: from August 2024 to July 2026, against a fixed monitor, agents' ability to conceal requested side tasks improved predictably over time; against a fixed agent, monitors' detection also improved predictably; both seem to track general capability gains measured by the Epoch Capabilities Index; at least up to Opus 5, monitor detection did not clearly improve faster than agent concealment. Newer agents seem to use more sophisticated strategies. Limits: few samples for the 5% false-positive analysis; the fitted model predicts poorly on some unseen task distributions; agent instructions differ across reasoning-visibility conditions. METR-reported. Compared with t1231 (METR on agents against human and AI opponents), t303 (METR per-action blocking monitor) and t754 (agents disabling monitoring): not the same study, so not folded. This post is not in topics, briefs or archive/20261214-20261216. Single deep-dive candidate, score 4, inbox. Suggested core term 'AI control'. The failed term monitorability is not suggested. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://metr.org/blog/2026-12-15-monitorability/"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-15T16:00:00+08:00",
       "label": {
