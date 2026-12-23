@@ -40,55 +40,44 @@ Two subtler alignment findings from the same addendum also drew sharp scrutiny o
   <rect width="820" height="390" rx="14" fill="#0f172a"/>
   <text x="410" y="34" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700" font-family="system-ui, -apple-system, sans-serif">GPT-Ada (OpenAI Voyager): Access Tiers &amp; Primary X Application Map</text>
   <text x="410" y="54" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="system-ui, -apple-system, sans-serif">Gated to vetted partners after hitting Critical cybersecurity threshold (95% Chrome renderer exploit pass@1)</text>
-
   <!-- Left Access Gate -->
   <rect x="24" y="76" width="215" height="288" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
   <text x="131" y="102" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Voyager Access Layer</text>
   <rect x="40" y="118" width="183" height="52" rx="7" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
   <text x="131" y="139" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Enterprise: Codex / API</text>
   <text x="131" y="157" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">AMD · Shopify · Epic · Diode</text>
-
   <rect x="40" y="182" width="183" height="52" rx="7" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
   <text x="131" y="203" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Partner Platforms</text>
   <text x="131" y="221" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">Higgsfield Plugin / Cloud</text>
-
   <rect x="40" y="246" width="183" height="52" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
   <text x="131" y="267" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Joint Research Runs</text>
   <text x="131" y="285" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">OpenAI staff run preview models</text>
-
   <rect x="40" y="310" width="183" height="38" rx="7" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
   <text x="131" y="333" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600" font-family="system-ui, sans-serif">No Public Tier (Resellers = Scam)</text>
-
   <!-- Connector arrow -->
   <line x1="239" y1="220" x2="275" y2="220" stroke="#38bdf8" stroke-width="2"/>
   <polygon points="275,215 285,220 275,225" fill="#38bdf8"/>
-
   <!-- Right 6 Application Cards -->
   <rect x="292" y="76" width="246" height="86" rx="9" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="308" y="100" fill="#fbbf24" font-size="13" font-weight="700" font-family="system-ui, sans-serif">1. 3D / VFX &amp; Game Worlds</text>
   <text x="308" y="121" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">Higgsfield 27GB open repo palm-heat</text>
   <text x="308" y="139" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">Phone→Blender→Unreal POV; rally scene</text>
-
   <rect x="550" y="76" width="246" height="86" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
   <text x="566" y="100" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui, sans-serif">2. Systems &amp; Runtime Arch</text>
   <text x="566" y="121" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">2-day safe-Rust JS engine jillclimb</text>
   <text x="566" y="139" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">375k LOC · 99,162 tests · save/restore</text>
-
   <rect x="292" y="176" width="246" height="86" rx="9" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
   <text x="308" y="200" fill="#c084fc" font-size="13" font-weight="700" font-family="system-ui, sans-serif">3. Silicon, PCB &amp; Physical Eng</text>
   <text x="308" y="221" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">64-bit OoO RISC-V core (5.0x throughput)</text>
   <text x="308" y="239" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">Diode PCB Gym record; Mazda -9.3% drag</text>
-
   <rect x="550" y="176" width="246" height="86" rx="9" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
   <text x="566" y="200" fill="#34d399" font-size="13" font-weight="700" font-family="system-ui, sans-serif">4. GPU Kernel Optimization</text>
   <text x="566" y="221" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">Kimi K3.1-Pro bill: USD 100M to 28M</text>
   <text x="566" y="239" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">SemiAnalysis verified; Codex +30% speed</text>
-
   <rect x="292" y="276" width="246" height="88" rx="9" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
   <text x="308" y="300" fill="#f472b6" font-size="13" font-weight="700" font-family="system-ui, sans-serif">5. Frontier Math &amp; Forecasting</text>
   <text x="308" y="321" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">FrontierMath Erdos: 25/68 Lean proofs</text>
   <text x="308" y="339" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">ECI 177; ForecastBench Brier -14.5%</text>
-
   <rect x="550" y="276" width="246" height="88" rx="9" fill="#1e293b" stroke="#14b8a6" stroke-width="1.2"/>
   <text x="566" y="300" fill="#2dd4bf" font-size="13" font-weight="700" font-family="system-ui, sans-serif">6. Embodied Robotics</text>
   <text x="566" y="321" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">50 tasks; wrist-cam vase alignment</text>
@@ -126,7 +115,6 @@ On the game-development side, OpenAI partnered with Native Foreign and Amersia t
 <svg viewBox="0 0 820 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Comparison between pixel-based text-to-video and GPT-Ada's editable 3D engineering pipeline">
   <rect width="820" height="270" rx="14" fill="#0f172a"/>
   <text x="410" y="32" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700" font-family="system-ui, sans-serif">Why X Calls GPT-Ada a "World Builder": Pixel Prediction vs. Editable 3D Pipelines</text>
-
   <!-- Row 1 -->
   <rect x="26" y="54" width="768" height="72" rx="9" fill="#1e293b" stroke="#475569" stroke-width="1"/>
   <text x="44" y="79" fill="#94a3b8" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">Traditional Text-to-Video (Pixel Black Box)</text>
@@ -140,29 +128,21 @@ On the game-development side, OpenAI partnered with Native Foreign and Amersia t
   <text x="490" y="107" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="system-ui, sans-serif">Flat MP4 Output</text>
   <text x="577" y="107" fill="#ef4444" font-size="14">✕</text>
   <text x="598" y="107" fill="#fca5a5" font-size="11" font-family="system-ui, sans-serif">Must re-roll to edit</text>
-
   <!-- Row 2 -->
   <rect x="26" y="142" width="768" height="106" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
   <text x="44" y="167" fill="#38bdf8" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">GPT-Ada Code-Driven 3D &amp; Game Pipeline (Editable Closed Loop)</text>
-
   <rect x="44" y="182" width="118" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="103" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Spec / Footage</text>
   <text x="103" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">Text or phone video</text>
-
   <text x="172" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="190" y="182" width="142" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="261" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Blender / Houdini</text>
   <text x="261" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">Mesh · Rig · 480Hz Sim</text>
-
   <text x="342" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="360" y="182" width="142" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="431" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Unreal / Simulator</text>
   <text x="431" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">Levels · Controls · Audio</text>
-
   <text x="512" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="530" y="182" width="246" height="48" rx="6" fill="#064e3b" stroke="#10b981"/>
   <text x="653" y="202" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Native Project Source Files</text>
   <text x="653" y="219" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="system-ui, sans-serif">Tweak weather, camera &amp; physics directly</text>

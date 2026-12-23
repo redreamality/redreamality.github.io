@@ -40,55 +40,44 @@ OpenAI 之所以把这道门关得这么紧，核心原因是 GPT-Ada 在安全�
   <rect width="820" height="390" rx="14" fill="#0f172a"/>
   <text x="410" y="34" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700" font-family="system-ui, -apple-system, sans-serif">GPT-Ada（OpenAI Voyager）访问分层与 X 一手应用版图</text>
   <text x="410" y="54" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="system-ui, -apple-system, sans-serif">因系统卡触及网络安全 Critical 门槛（Chrome 渲染器 95% 利用率），当前仅限受邀企业与科研伙伴</text>
-
   <!-- Left Access Gate -->
   <rect x="24" y="76" width="215" height="288" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
   <text x="131" y="102" text-anchor="middle" fill="#38bdf8" font-size="13.5" font-weight="700" font-family="system-ui, sans-serif">Voyager 接入层</text>
   <rect x="40" y="118" width="183" height="52" rx="7" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
   <text x="131" y="139" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">企业直连：Codex / API</text>
   <text x="131" y="157" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">AMD · Shopify · Epic · Diode</text>
-
   <rect x="40" y="182" width="183" height="52" rx="7" fill="#0f172a" stroke="#8b5cf6" stroke-width="1"/>
   <text x="131" y="203" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">合作平台插件</text>
   <text x="131" y="221" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">Higgsfield Plugin / 云厂商</text>
-
   <rect x="40" y="246" width="183" height="52" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
   <text x="131" y="267" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600" font-family="system-ui, sans-serif">联合科研实验</text>
   <text x="131" y="285" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">OpenAI 研究员代跑内部候选模型</text>
-
   <rect x="40" y="310" width="183" height="38" rx="7" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
   <text x="131" y="333" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600" font-family="system-ui, sans-serif">无个人公测（代开皆为骗局）</text>
-
   <!-- Connector arrow -->
   <line x1="239" y1="220" x2="275" y2="220" stroke="#38bdf8" stroke-width="2"/>
   <polygon points="275,215 285,220 275,225" fill="#38bdf8"/>
-
   <!-- Right 6 Application Cards (2 cols x 3 rows) -->
   <rect x="292" y="76" width="246" height="86" rx="9" fill="#1e293b" stroke="#f59e0b" stroke-width="1.2"/>
   <text x="308" y="100" fill="#fbbf24" font-size="13" font-weight="700" font-family="system-ui, sans-serif">1. 3D / VFX 与游戏世界</text>
   <text x="308" y="121" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">Higgsfield 27GB 开源游戏 palm-heat</text>
   <text x="308" y="139" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">手机拍办公室→Blender→Unreal；雨林拉力赛</text>
-
   <rect x="550" y="76" width="246" height="86" rx="9" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
   <text x="566" y="100" fill="#38bdf8" font-size="13" font-weight="700" font-family="system-ui, sans-serif">2. 底层系统与运行时架构</text>
   <text x="566" y="121" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">2 天纯 Rust 手搓 37.5 万行 jillclimb</text>
   <text x="566" y="139" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">99,162 测试全通；支持任意挂起/恢复状态</text>
-
   <rect x="292" y="176" width="246" height="86" rx="9" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
   <text x="308" y="200" fill="#c084fc" font-size="13" font-weight="700" font-family="system-ui, sans-serif">3. 芯片、PCB 与物理工程</text>
   <text x="308" y="221" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">64 位乱序 RISC-V 核（5.0× 吞吐）</text>
   <text x="308" y="239" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">Diode PCB Gym 破纪录；Mazda CX-5 减阻 9.3%</text>
-
   <rect x="550" y="176" width="246" height="86" rx="9" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
   <text x="566" y="200" fill="#34d399" font-size="13" font-weight="700" font-family="system-ui, sans-serif">4. GPU Kernel 算力优化</text>
   <text x="566" y="221" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">Kimi K3.1-Pro 硬件账单 1亿→2,800万美元</text>
   <text x="566" y="239" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">SemiAnalysis 核验；Codex 内部提速 >30%</text>
-
   <rect x="292" y="276" width="246" height="88" rx="9" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
   <text x="308" y="300" fill="#f472b6" font-size="13" font-weight="700" font-family="system-ui, sans-serif">5. 前沿数学与概率预测</text>
   <text x="308" y="321" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">FrontierMath Erdős 25/68 Lean 证明</text>
   <text x="308" y="339" fill="#94a3b8" font-size="10.5" font-family="system-ui, sans-serif">ECI 177；ForecastBench Brier 误差 -14.5%</text>
-
   <rect x="550" y="276" width="246" height="88" rx="9" fill="#1e293b" stroke="#14b8a6" stroke-width="1.2"/>
   <text x="566" y="300" fill="#2dd4bf" font-size="13" font-weight="700" font-family="system-ui, sans-serif">6. 具身机器人与物理反馈</text>
   <text x="566" y="321" fill="#cbd5e1" font-size="11" font-family="system-ui, sans-serif">50 项家居/工厂任务；腕部相机纠偏取花瓶</text>
@@ -126,7 +115,6 @@ OpenAI 自己在 X 上放出的两个 3D/游戏演示把这条技术路线的上
 <svg viewBox="0 0 820 270" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从像素抽卡到可编辑 3D 工程管线的 GPT-Ada 工作流对比">
   <rect width="820" height="270" rx="14" fill="#0f172a"/>
   <text x="410" y="32" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700" font-family="system-ui, sans-serif">为什么 X 社区把 GPT-Ada 叫作「世界构建器」：两种生成范式对比</text>
-
   <!-- Row 1: Traditional T2V -->
   <rect x="26" y="54" width="768" height="72" rx="9" fill="#1e293b" stroke="#475569" stroke-width="1"/>
   <text x="44" y="79" fill="#94a3b8" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">传统文生视频（像素级黑盒）</text>
@@ -140,29 +128,21 @@ OpenAI 自己在 X 上放出的两个 3D/游戏演示把这条技术路线的上
   <text x="490" y="107" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="system-ui, sans-serif">扁平 MP4 成品</text>
   <text x="577" y="107" fill="#ef4444" font-size="14">✕</text>
   <text x="598" y="107" fill="#fca5a5" font-size="11" font-family="system-ui, sans-serif">改光影/物理只能重抽</text>
-
   <!-- Row 2: GPT-Ada Pipeline -->
   <rect x="26" y="142" width="768" height="106" rx="9" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/>
   <text x="44" y="167" fill="#38bdf8" font-size="12.5" font-weight="700" font-family="system-ui, sans-serif">GPT-Ada 代码驱动 3D / 工程管线（可编辑闭环）</text>
-
   <rect x="44" y="182" width="118" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="103" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">自然语言 / 实拍</text>
   <text x="103" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">手机视频或规格书</text>
-
   <text x="172" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="190" y="182" width="142" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="261" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Blender / Houdini</text>
   <text x="261" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">网格·绑定·480Hz物理</text>
-
   <text x="342" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="360" y="182" width="142" height="48" rx="6" fill="#0f172a" stroke="#0284c7"/>
   <text x="431" y="202" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="600" font-family="system-ui, sans-serif">Unreal / 仿真引擎</text>
   <text x="431" y="219" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="system-ui, sans-serif">可玩关卡·交互·12轨音频</text>
-
   <text x="512" y="210" fill="#38bdf8" font-size="15">→</text>
-
   <rect x="530" y="182" width="246" height="48" rx="6" fill="#064e3b" stroke="#10b981"/>
   <text x="653" y="202" text-anchor="middle" fill="#a7f3d0" font-size="11" font-weight="600" font-family="system-ui, sans-serif">完整工程源文件（可局部精修）</text>
   <text x="653" y="219" text-anchor="middle" fill="#6ee7b7" font-size="10" font-family="system-ui, sans-serif">独立改天气/碰撞/镜头，无缝进生产流</text>
