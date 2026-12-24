@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:00:34+08:00",
+  "updatedAt": "2026-12-24T10:00:30+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -14,12 +14,100 @@
     "models": 3,
     "coding-tools": 0,
     "agents-oss": 2,
-    "security": 3,
+    "security": 5,
     "research": 7,
     "product-news": 1,
     "other": 1
   },
   "hours": [
+    {
+      "hourStart": "2026-12-24T10:00:00+08:00",
+      "label": {
+        "zh": "12月24日 10:00",
+        "en": "Dec 24 10:00",
+        "ja": "12月24日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1347",
+          "theme": "security",
+          "title": {
+            "zh": "Google DeepMind（12-21/22）「Bringing real-time security oversight to AI agents」：内置安全监督采用「规则代码 + 数据溯源 + 选择性 AI 推理」混合架构，在 agent 动作执行前审查；多数决策由确定性代码完成，仅边界情形调用 AI 推理，并在会话内追踪文件与数据来源以捕获多步间接提示注入；已在 Google 内部保护数千万次开发者操作，近 99% 无感放行；面对对抗 agent 成功攻击比纯 AI 监控少 4 倍，Gray Swan 第三方测 Gemini 3.8 Flash 上成功提示注入少近 3 倍（DeepMind 自报，含一项第三方评测）",
+            "en": "Google DeepMind",
+            "ja": "Google DeepMind"
+          },
+          "summary": {
+            "zh": "12-24 上午：Google DeepMind 博客「Bringing real-time security oversight to AI agents」（Pushmeet Kohli、Raluca Ada Popa，2026-12-21/22，一手，附技术白皮书；https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/；经 TLDR AI 12-23 与 Latent Space AINews 12-23 收录，按例外补收）。采集方读了全文。架构：固定规则难以应对开放式任务，单一纯 AI 监控器容易在长任务中丢上下文或被隐藏指令欺骗；该监督在多步工作流中于动作执行前审查，大多数决策由确定性代码完成，仅在边界情形调用 AI 推理，按需接入 Open Source Insights 识别已知恶意代码，并在会话内追踪文件与数据来源；常规操作静默放行，已识别威胁自动阻断，高风险操作暂停待人工批准。部署：已在 Google 内部实时保护数千万次开发者操作，近 99% 的动作无中断放行；开始向个人用户的 Google Antigravity Auto 模式及 Gemini 应用代码执行功能灰度推出。评估：对抗 agent 下成功攻击比纯 AI 监控少 4 倍；Gray Swan AI 第三方评测中，运行 Gemini 3.8 Flash 的 agent 配合既有护栏，成功提示注入减少近 3 倍；针对多 agent 协作的间接提示注入自动红队，成功攻击减半。限制：以 DeepMind 自报为主。对照 t1336（METR 对 Anthropic 控制与监控评估）与 t1327。深耕候选，score 4，inbox。建议核心词「data provenance」。不建议禁测词 monitorability、AI control。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-24 上午：Google DeepMind 博客「Bringing real-time security oversight to AI agents」（Pushmeet Kohli、Raluca Ada Popa，2026-12-21/22，一手，附技术白皮书；https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/；经 TLDR AI 12-23 与 Latent Space AINews 12-23 收录，按例外补收）。采集方读了全文。架构：固定规则难以应对开放式任务，单一纯 AI 监控器容易在长任务中丢上下文或被隐藏指令欺骗；该监督在多步工作流中于动作执行前审查，大多数决策由确定性代码完成，仅在边界情形调用 AI 推理，按需接入 Open Source Insights 识别已知恶意代码，并在会话内追踪文件与数据来源；常规操作静默放行，已识别威胁自动阻断，高风险操作暂停待人工批准。部署：已在 Google 内部实时保护数千万次开发者操作，近 99% 的动作无中断放行；开始向个人用户的 Google Antigravity Auto 模式及 Gemini 应用代码执行功能灰度推出。评估：对抗 agent 下成功攻击比纯 AI 监控少 4 倍；Gray Swan AI 第三方评测中，运行 Gemini 3.8 Flash 的 agent 配合既有护栏，成功提示注入减少近 3 倍；针对多 agent 协作的间接提示注入自动红队，成功攻击减半。限制：以 DeepMind 自报为主。对照 t1336（METR 对 Anthropic 控制与监控评估）与 t1327。深耕候选，score 4，inbox。建议核心词「data provenance」。不建议禁测词 monitorability、AI control。本轮不查 Trends，不设 shortlisted。",
+            "en": "24 Dec morning: Google DeepMind blog 'Bringing real-time security oversight to AI agents' (Pushmeet Kohli, Raluca Ada Popa, 21/22 Dec 2026, first-party, with a technical white paper; https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/; seen via TLDR AI and Latent Space AINews of 23 Dec, included as an exception). The collector read the full text. Architecture: fixed rules struggle with open-ended tasks, and a single AI monitor can lose context over long tasks or be fooled by hidden instructions; the oversight reviews actions before execution in multi-step workflows, with most decisions made by deterministic code and AI reasoning called only for borderline cases, Open Source Insights used as needed to spot known malicious code, and file and data provenance tracked within the session; routine actions pass silently, identified threats are blocked, and high-risk actions pause for human approval. Deployment: protects tens of millions of developer actions inside Google in real time, with nearly 99% of actions passed without interruption; rolling out to Google Antigravity Auto mode for individual users and code execution in the Gemini app. Evaluation: against adversarial agents, successful attacks were 4x fewer than with AI-only monitoring; in Gray Swan's third-party evaluation, an agent running Gemini 3.8 Flash with existing guardrails saw nearly 3x fewer successful prompt injections; an automated red team of indirect prompt injection across collaborating agents halved successful attacks. Limits: mostly DeepMind-reported. Compared with t1336 (METR assessment of Anthropic control and monitoring) and t1327. Deep candidate, score 4, inbox. Suggested core term 'data provenance'. The never-retest terms monitorability and AI control are not suggested. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+              "title": "Google DeepMind（12-21/22）「Bringing real-time security oversight to AI agents」：内置安全监督采用「规则代码 + 数据溯源 + 选择性 AI 推理」混合架构，在 agent 动作执行前审查；多数决策由确定性代码完成，仅边界情形调用 AI 推理，并在会话内追踪文件与数据来源以捕获多步间接提示注入；已在 Google 内部保护数千万次开发者操作，近 99% 无感放行；面对对抗 agent 成功攻击比纯 AI 监控少 4 倍，Gray Swan 第三方测 Gemini 3.8 Flash 上成功提示注入少近 3 倍（DeepMind 自报，含一项第三方评测）",
+              "brief": {
+                "zh": "12-24 上午：Google DeepMind 博客「Bringing real-time security oversight to AI agents」（Pushmeet Kohli、Raluca Ada Popa，2026-12-21/22，一手，附技术白皮书；https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/；经 TLDR AI 12-23 与 Latent Space AINews 12-23 收录，按例外补收）。采集方读了全文。架构：固定规则难以应对开放式任务，单一纯 AI 监控器容易在长任务中丢上下文或被隐藏指令欺骗；该监督在多步工作流中于动作执行前审查，大多数决策由确定性代码完成，仅在边界情形调用 AI 推理，按需接入 Open Source Insights 识别已知恶意代码，并在会话内追踪文件与数据来源；常规操作静默放行，已识别威胁自动阻断，高风险操作暂停待人工批准。部署：已在 Google 内部实时保护数千万次开发者操作，近 99% 的动作无中断放行；开始向个人用户的 Google Antigravity Auto 模式及 Gemini 应用代码执行功能灰度推出。评估：对抗 agent 下成功攻击比纯 AI 监控少 4 倍；Gray Swan AI 第三方评测中，运行 Gemini 3.8 Flash 的 agent 配合既有护栏，成功提示注入减少近 3 倍；针对多 agent 协作的间接提示注入自动红队，成功攻击减半。限制：以 DeepMind 自报为主。对照 t1336（METR 对 Anthropic 控制与监控评估）与 t1327。深耕候选，score 4，inbox。建议核心词「data provenance」。不建议禁测词 monitorability、AI control。本轮不查 Trends，不设 shortlisted。",
+                "en": "24 Dec morning: Google DeepMind blog 'Bringing real-time security oversight to AI agents' (Pushmeet Kohli, Raluca Ada Popa, 21/22 Dec 2026, first-party, with a technical white paper; https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/; seen via TLDR AI and Latent Space AINews of 23 Dec, included as an exception). The collector read the full text. Architecture: fixed rules struggle with open-ended tasks, and a single AI monitor can lose context over long tasks or be fooled by hidden instructions; the oversight reviews actions before execution in multi-step workflows, with most decisions made by deterministic code and AI reasoning called only for borderline cases, Open Source Insights used as needed to spot known malicious code, and file and data provenance tracked within the session; routine actions pass silently, identified threats are blocked, and high-risk actions pause for human approval. Deployment: protects tens of millions of developer actions inside Google in real time, with nearly 99% of actions passed without interruption; rolling out to Google Antigravity Auto mode for individual users and code execution in the Gemini app. Evaluation: against adversarial agents, successful attacks were 4x fewer than with AI-only monitoring; in Gray Swan's third-party evaluation, an agent running Gemini 3.8 Flash with existing guardrails saw nearly 3x fewer successful prompt injections; an automated red team of indirect prompt injection across collaborating agents halved successful attacks. Limits: mostly DeepMind-reported. Compared with t1336 (METR assessment of Anthropic control and monitoring) and t1327. Deep candidate, score 4, inbox. Suggested core term 'data provenance'. The never-retest terms monitorability and AI control are not suggested. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+          ]
+        },
+        {
+          "id": "t1349",
+          "theme": "security",
+          "title": {
+            "zh": "Vals AI（12-21）「A Language Model Built by Hand」：200 个运行 GPT-Ada 的持久化 Codex agent 仅靠共享留言板协作，在 73 小时内零训练手工编写出约 1 亿参数、1,024 层的字节级可解释 Transformer；最佳模型「Loch Ericht」在 enwik8 最后 5 MB 取得 1.54 bits/byte，优于 7-Zip PPMd（1.85）、xz（2.17）等，接近 2013 年固定权重 LSTM（1.67）；模型正确完成长达 120 位的整数加法，并在运行后新构造的 40 道应用题中解出 32 道（Vals AI 自报）",
+            "en": "Vals AI",
+            "ja": "Vals AI"
+          },
+          "summary": {
+            "zh": "12-24 上午：Vals AI 研究博客「A Language Model Built by Hand」（Geby Jaff，2026-12-21，一手；https://www.vals.ai/research/hand-built-language-model；经 TLDR AI 2026-12-23 收录，按例外补收）。采集方读了问题、规则、结果、组织方式与结论段落。设置：200 个持久化 agent、共享留言板，无公网访问，独立隐藏沙箱只返回总体和分任务得分。启动第一分钟内 agent 自行分工出评测台、防训练审计员、编辑与合并者，5 分钟发出 318 条消息；审计 agent 标出 4 道疑似答案有误的练习题。人类作者三天内仅发送约十余条简短消息。73 小时后，最佳模型 Loch Ericht（1,024 层，4,096 字节分块、无跨块记忆）在 enwik8 最后 5 MB 取得 1.54 bits/byte。作者指出这类手工模型远不敌现代训练模型，但所有权重可追溯至具名源码与单元测试。限制：Vals AI 单个实验博客，自报。对照 t1313（Voyager 与 GPT-Ada）与 t1328（权重空间编程）。深耕候选，score 4，inbox。建议核心词「multi-agent collaboration」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-24 上午：Vals AI 研究博客「A Language Model Built by Hand」（Geby Jaff，2026-12-21，一手；https://www.vals.ai/research/hand-built-language-model；经 TLDR AI 2026-12-23 收录，按例外补收）。采集方读了问题、规则、结果、组织方式与结论段落。设置：200 个持久化 agent、共享留言板，无公网访问，独立隐藏沙箱只返回总体和分任务得分。启动第一分钟内 agent 自行分工出评测台、防训练审计员、编辑与合并者，5 分钟发出 318 条消息；审计 agent 标出 4 道疑似答案有误的练习题。人类作者三天内仅发送约十余条简短消息。73 小时后，最佳模型 Loch Ericht（1,024 层，4,096 字节分块、无跨块记忆）在 enwik8 最后 5 MB 取得 1.54 bits/byte。作者指出这类手工模型远不敌现代训练模型，但所有权重可追溯至具名源码与单元测试。限制：Vals AI 单个实验博客，自报。对照 t1313（Voyager 与 GPT-Ada）与 t1328（权重空间编程）。深耕候选，score 4，inbox。建议核心词「multi-agent collaboration」。本轮不查 Trends，不设 shortlisted。",
+            "en": "24 Dec morning: Vals AI research blog 'A Language Model Built by Hand' (Geby Jaff, 21 Dec 2026, first-party; https://www.vals.ai/research/hand-built-language-model; seen via TLDR AI of 23 Dec, included as an exception). The collector read the problem, rules, results, organisation and conclusion sections. Setup: 200 persistent agents and a shared message board, no public internet, with a separate hidden sandbox returning only overall and per-task scores. Within the first minute agents divided themselves into an evaluation harness, anti-training auditors, editors and mergers, sending 318 messages in 5 minutes; an auditor flagged 4 practice problems suspected of wrong answers. The human author sent only about a dozen short messages over three days. After 73 hours the best model, Loch Ericht (1,024 layers, 4,096-byte chunks, no cross-chunk memory), reached 1.54 bits/byte on the last 5 MB of enwik8. The author notes such hand-built models are far behind modern trained models, but every weight traces to named source code and unit tests. Limits: a single Vals AI experiment blog, self-reported. Compared with t1313 (Voyager and GPT-Ada) and t1328 (weight-space programming). Deep candidate, score 4, inbox. Suggested core term 'multi-agent collaboration'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://www.vals.ai/research/hand-built-language-model",
+              "title": "Vals AI（12-21）「A Language Model Built by Hand」：200 个运行 GPT-Ada 的持久化 Codex agent 仅靠共享留言板协作，在 73 小时内零训练手工编写出约 1 亿参数、1,024 层的字节级可解释 Transformer；最佳模型「Loch Ericht」在 enwik8 最后 5 MB 取得 1.54 bits/byte，优于 7-Zip PPMd（1.85）、xz（2.17）等，接近 2013 年固定权重 LSTM（1.67）；模型正确完成长达 120 位的整数加法，并在运行后新构造的 40 道应用题中解出 32 道（Vals AI 自报）",
+              "brief": {
+                "zh": "12-24 上午：Vals AI 研究博客「A Language Model Built by Hand」（Geby Jaff，2026-12-21，一手；https://www.vals.ai/research/hand-built-language-model；经 TLDR AI 2026-12-23 收录，按例外补收）。采集方读了问题、规则、结果、组织方式与结论段落。设置：200 个持久化 agent、共享留言板，无公网访问，独立隐藏沙箱只返回总体和分任务得分。启动第一分钟内 agent 自行分工出评测台、防训练审计员、编辑与合并者，5 分钟发出 318 条消息；审计 agent 标出 4 道疑似答案有误的练习题。人类作者三天内仅发送约十余条简短消息。73 小时后，最佳模型 Loch Ericht（1,024 层，4,096 字节分块、无跨块记忆）在 enwik8 最后 5 MB 取得 1.54 bits/byte。作者指出这类手工模型远不敌现代训练模型，但所有权重可追溯至具名源码与单元测试。限制：Vals AI 单个实验博客，自报。对照 t1313（Voyager 与 GPT-Ada）与 t1328（权重空间编程）。深耕候选，score 4，inbox。建议核心词「multi-agent collaboration」。本轮不查 Trends，不设 shortlisted。",
+                "en": "24 Dec morning: Vals AI research blog 'A Language Model Built by Hand' (Geby Jaff, 21 Dec 2026, first-party; https://www.vals.ai/research/hand-built-language-model; seen via TLDR AI of 23 Dec, included as an exception). The collector read the problem, rules, results, organisation and conclusion sections. Setup: 200 persistent agents and a shared message board, no public internet, with a separate hidden sandbox returning only overall and per-task scores. Within the first minute agents divided themselves into an evaluation harness, anti-training auditors, editors and mergers, sending 318 messages in 5 minutes; an auditor flagged 4 practice problems suspected of wrong answers. The human author sent only about a dozen short messages over three days. After 73 hours the best model, Loch Ericht (1,024 layers, 4,096-byte chunks, no cross-chunk memory), reached 1.54 bits/byte on the last 5 MB of enwik8. The author notes such hand-built models are far behind modern trained models, but every weight traces to named source code and unit tests. Limits: a single Vals AI experiment blog, self-reported. Compared with t1313 (Voyager and GPT-Ada) and t1328 (weight-space programming). Deep candidate, score 4, inbox. Suggested core term 'multi-agent collaboration'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://www.vals.ai/research/hand-built-language-model"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-23T16:00:00+08:00",
       "label": {
