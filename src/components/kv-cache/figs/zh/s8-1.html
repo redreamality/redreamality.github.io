@@ -1,0 +1,8 @@
+<div class="more">
+<div><h4>GQA / MQA / MLA</h4>多个提问头共用一组 K、V，或者把 K、V 压成更短的向量，每 token 存得更少。</div>
+<div><h4>混合 / 线性注意力</h4>大部分层不存 K、V，只存固定大小的「记忆表」（Qwen4 是 3/4 的层）。</div>
+<div><h4>KV 量化</h4>把缓存里的数字存成 8 位、4 位，占得更少。</div>
+<div><h4>PagedAttention</h4>像操作系统管内存那样分块存缓存，少浪费空间，前缀也能按块共享（vLLM 的起家技术）。</div>
+<div><h4>Prefix / Prompt Caching</h4>开头相同的请求直接复用那段缓存，跳过预填充。</div>
+<div><h4>KV 卸载</h4>暂时不用的 KV 放到内存、硬盘甚至别的机器上，要用时搬回来，比重算便宜。</div>
+</div>

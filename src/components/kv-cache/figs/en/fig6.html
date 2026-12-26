@@ -1,0 +1,21 @@
+<div class="figure" id="fig6">
+
+<div class="btns">
+<button class="btn" id="cPrev">← Back</button>
+<button class="btn primary" id="cNext">Next →</button>
+<button class="btn" id="cPlay">▶ Autoplay</button>
+<span class="status" id="cStatus"></span>
+</div>
+<div class="legend"><span style="--c: var(--new)">Must compute this step</span><span style="--c: var(--waste)">Wasted (same result as last time)</span><span style="--c: #dfe2e8">Read straight from cache</span></div>
+<div class="cmp">
+<div><h3>No cache</h3><div class="sub" id="subA"></div><div class="cgrid" id="gA"></div>
+<div class="meter">Total K, V computed: <b id="mA">3</b></div><div class="mbar"><div id="bA" style="background: var(--waste)"></div></div></div>
+<div><h3>With KV Cache</h3><div class="sub" id="subB"></div><div class="cgrid" id="gB"></div>
+<div class="meter">Total K, V computed: <b id="mB">3</b></div><div class="mbar"><div id="bB" style="background: var(--new)"></div></div></div>
+</div>
+<div class="chart-wrap">
+<svg id="chart" viewbox="0 0 560 230" width="100%"></svg>
+<div style="font-size:15px;color:var(--soft)">The longer the output, the bigger the gap.<br/>Without a cache, the n-th token recomputes n sets, so the total grows like the <b style="color:var(--waste)">area of a triangle</b> (about n²/2).<br/>With a cache, each token computes just 1 set, so the total is a <b style="color:var(--new)">straight line</b> (n).</div>
+</div>
+<div class="caption">Both sides end up writing exactly the same tokens; the only difference is how much they computed.</div>
+</div>

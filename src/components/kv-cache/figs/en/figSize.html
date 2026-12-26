@@ -1,0 +1,13 @@
+<div class="figure" id="figSize" style="padding:14px 10px 10px">
+
+<table class="sz">
+<tr><th>Item</th><th>Toy version</th><th>Qwen4 (per full-attention layer)</th><th>Notes</th></tr>
+<tr><td>One token's x</td><td>4 numbers</td><td>2,048 numbers</td><td></td></tr>
+<tr><td>W<sub>Q</sub></td><td>4 × 3</td><td>2,048 × 4,096 ≈ 8.39M numbers</td><td>16 groups of q, 256 numbers each</td></tr>
+<tr><td>W<sub>K</sub>, W<sub>V</sub></td><td>4 × 3</td><td>2,048 × 512 ≈ 1.05M numbers each</td><td>Only 2 groups of k, v (GQA, see the previous paragraph), 256 each</td></tr>
+<tr><td>One token's <span class="Q">q</span></td><td>3 numbers</td><td>4,096 numbers</td><td>Discarded after use</td></tr>
+<tr><td>One token's <span class="K">k</span>, <span class="V">v</span></td><td>3 numbers each</td><td>512 numbers each</td><td><b>These are what go into the cache</b></td></tr>
+<tr><td>Score table S</td><td>4 × 4</td><td>One “tokens × tokens” table per q group, 16 in all</td><td>Not stored; discarded after use</td></tr>
+<tr><td>K cache, V cache</td><td>4 × 3</td><td>Each “tokens × 512”, one per full-attention layer (10)</td><td>Drawn in 3D below</td></tr>
+</table>
+</div>

@@ -1,0 +1,46 @@
+<div class="figure" id="figTf">
+
+<div class="btns">
+<button class="btn primary" id="tfWalk">▶ 跟着「天」走一遍</button>
+<span class="status" id="tfStatus">或者直接点左边的零件</span>
+</div>
+<div class="tf-map">
+<div class="tf-dia">
+<div class="tb" data-k="pick">选出下一个字 →「安」</div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="head">输出层 lm_head<small>给词表里每个字打分</small></div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="normf">归一化</div>
+<div class="tf-up">↑</div>
+<div class="tf-layer"><span class="lab">同样的结构叠 40 层</span>
+<div class="tb sm" data-k="add2">⊕ 残差相加</div>
+<div class="tf-up">↑</div>
+<div class="tb ffn" data-k="ffn">前馈网络（MoE）<small>每个字各算各的</small></div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="norm2">归一化</div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="add1">⊕ 残差相加</div>
+<div class="tf-up">↑</div>
+<div class="tf-attnrow">
+<div class="tb attn" data-k="attn">注意力<small>softmax(q·Kᵀ/√d)·V</small><small><b style="color:var(--ink)">唯一让字和字交流的地方</b></small></div>
+<div class="tf-io">⇄</div>
+<div class="tf-kv" data-k="kv">KV Cache<small>这一层所有字的 K、V</small></div>
+</div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="norm1">归一化</div>
+</div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="emb">词向量表<small>查表得到 x</small></div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="tok">输入：「我 爱 北京 天」</div>
+</div>
+<div class="tf-side" id="tfSide"></div>
+</div>
+<div class="tf-eqs">
+<div><b>整台机器写成公式</b>（每写一个字跑一遍）
+        <div class="tf-f">x = 词向量表[字]<br/>重复 40 次：<br/> h = x + 注意力(Norm(x))<br/> x = h + 前馈(Norm(h))<br/>下一个字 = softmax(Norm(x)·W<sub>out</sub>)</div></div>
+<div><b>其中「注意力」这一块</b>（前 4 步讲的就是它）
+        <div class="tf-f">q = a·W<sub>Q</sub>，k = a·W<sub>K</sub>，v = a·W<sub>V</sub><br/>把 k、v 追加进本层的 KV Cache<br/>o = softmax(q·K<sup>T</sup>/√d)·V<br/>注意力(a) = o·W<sub>O</sub></div></div>
+</div>
+<div class="caption">40 层里每一层都有<b>自己的</b> W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub>、W<sub>O</sub>，也有自己的一份 KV Cache。严格地说，Qwen4 的 40 层里只有 10 层是这里画的注意力，另外 30 层换成了不存 K、V 的「线性注意力」（第 10 步），整体骨架不变。</div>
+</div>

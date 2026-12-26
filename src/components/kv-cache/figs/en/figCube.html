@@ -1,0 +1,19 @@
+<div class="figure" id="figCube">
+
+<div class="cb-ctrl"><span>Tokens</span><input id="cbN" max="5.69" min="0" step="0.01" type="range" value="4.78"/><span class="v" id="cbNv"></span></div>
+<div class="btns" id="cbBtns" style="margin-bottom:6px">
+<span class="note">Show a slice:</span>
+<button class="btn" data-h="one">1 number</button>
+<button class="btn" data-h="tk">One token's k in one layer</button>
+<button class="btn" data-h="tall">All K, V of one token</button>
+<button class="btn" data-h="layer">All K of one layer</button>
+<button class="btn on" data-h="all">Whole cache</button>
+</div>
+<svg id="cubeSvg" style="display:block" viewbox="0 70 980 690" width="100%"></svg>
+<div class="cb-read">
+<div>The selection holds <b id="cbCnt"></b> numbers</div>
+<div>Stored at 4 bits (NVFP4), about <b id="cbB"></b></div>
+<div>Share of this machine's 3.3 GiB cache pool: <b id="cbP"></b></div>
+</div>
+<div class="caption">Only the “length” grows as tokens are written; height and depth are fixed by the model. <b>Every new token adds one thin slice along the length</b>: 10 layers × 2 (K, V) × 512 = 10,240 numbers, about 5.6 KB. Length is drawn on a log scale; otherwise 480K tokens would run hundreds of screens off the edge. Bytes assume about 4.5 bits per number for NVFP4 and ignore vLLM's blocks and metadata.</div>
+</div>

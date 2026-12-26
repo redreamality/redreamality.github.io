@@ -1,0 +1,12 @@
+<div class="figure" id="figLedger">
+
+<div class="btns" id="lgBtns">
+<span class="note">max-num-batched-tokens:</span>
+<button class="btn" data-m="8192">8192 (before)</button>
+<button class="btn on" data-m="4096">4096 (after)</button>
+</div>
+<div class="lg-bar" id="lgBar"></div>
+<div class="lg-scale"><span>0</span><span>8</span><span>16</span><span>24</span><span>31.8 GiB</span></div>
+<div class="lg-list" id="lgList"></div>
+<div class="caption">While tuning, “the most tokens processed per step” went from 8192 down to 4096. Processing less per step means less VRAM reserved for intermediate results, and the roughly 1.2 GiB saved was automatically handed to KV: from 2.12 GiB (298K tokens) up to 3.3 GiB (488K tokens), <b>64% more tokens fit</b>. The cost is that long inputs get cut into more chunks, so prefill is slightly slower. The weight breakdown comes from the logs and stats on the weight files; the activation reserve at 4096 is back-calculated from the increase in KV.</div>
+</div>

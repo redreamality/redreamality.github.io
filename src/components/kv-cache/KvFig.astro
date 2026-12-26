@@ -1,0 +1,18 @@
+---
+// 《KV Cache 从零讲透》的交互图。图的 HTML 在 figs/<lang>/<name>.html，
+// 行为在 public/kv-cache/kv-cache.<lang>.js（由文末的 <KvScript> 加载）。
+import './kv-cache.css';
+
+interface Props {
+  name: string;
+  lang: 'zh' | 'en';
+  wide?: boolean;
+}
+
+const { name, lang, wide = false } = Astro.props;
+const files = import.meta.glob<string>('./figs/*/*.html', { query: '?raw', import: 'default', eager: true });
+const html = files[`./figs/${lang}/${name}.html`];
+if (!html) throw new Error(`KvFig: missing figs/${lang}/${name}.html`);
+---
+
+<div class:list={['kvc', 'not-prose', { 'kvc-wide': wide }]} lang={lang === 'zh' ? 'zh-CN' : 'en'} data-kvc={name} set:html={html} />

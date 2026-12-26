@@ -1,0 +1,15 @@
+<div class="figure" id="figStream">
+
+<div class="btns">
+<button class="btn primary" id="stNext">写下一个字 →</button>
+<button class="btn" id="stReset">重来</button>
+<div class="seg" id="stMode"><button class="on" data-m="1">用 KV Cache</button><button data-m="0">不用缓存</button></div>
+<span class="status" id="stStatus"></span>
+</div>
+<svg id="streamSvg" style="display:block" viewbox="0 0 960 560" width="100%"></svg>
+<div class="st-cnt">
+<span>这一步要从下到上穿过 40 层的字：<b id="stRun"></b></span>
+<span>旧字每一层的 K、V：<b id="stRead"></b></span>
+</div>
+<div class="caption">切到「用 KV Cache」：旧字的竖线全部变灰，只有新字那一条从下到上算一遍；旧字身上唯一被用到的，是它在每一层注意力里留下的 <span class="K">K</span>、<span class="V">V</span>（橙青色的格子），横向箭头就是新字在读它们。切到「不用缓存」：所有竖线都要从头再走一遍 40 层，可算出来的 K、V 和上次一模一样。第 6 步那张三角形的表，就是<b>某一层里所有横向箭头的账本</b>。</div>
+</div>

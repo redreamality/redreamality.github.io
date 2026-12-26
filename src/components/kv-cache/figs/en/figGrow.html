@@ -1,0 +1,26 @@
+<div class="figure" id="figGrow">
+
+<div class="btns">
+<button class="btn primary" id="gwNext">Next token →</button>
+<button class="btn" id="gwReset">Reset</button>
+<span class="status" id="gwStatus"></span>
+</div>
+<div class="gw-wrap">
+<div class="gw" id="gw"></div>
+<div>
+<div class="gw-cnt">
+<div>Cells newly computed this step<b id="gwNew"></b></div>
+<div>If the whole table were recomputed every step<b id="gwAll"></b></div>
+</div>
+<div class="note" style="margin-bottom:8px">Once “winter” is written, hover over each item below and the table marks where it shows up:</div>
+<div class="finds" id="finds">
+<div data-f="1"><span class="n">Finding 1</span>The table is always a <b>triangle</b>: each token can only see itself and the tokens before it.</div>
+<div data-f="2"><span class="n">Finding 2</span>When a new token is written, <b>not one cell in the rows above changes</b> (gray); only one new row appears at the bottom (blue).</div>
+<div data-f="3"><span class="n">Finding 3</span>Each token's <span class="Q">q</span> is <b>used once</b>: only in its own row. After that it can be thrown away.</div>
+<div data-f="4"><span class="n">Finding 4</span>Each token's <span class="K">k</span> and <span class="V">v</span> fill <b>a whole column</b> and are <b>reused by every later row</b>. The earlier the token, the more it is used.</div>
+</div>
+<div class="insight" style="margin:16px 0 0;font-size:16px">Put findings 2, 3 and 4 together: the rows above never need recomputing, q is thrown away after use, and k and v will be used again and again. So <b>store only K and V</b>. That is the KV Cache.</div>
+</div>
+</div>
+<div class="caption">Each row of the table is “the one question this token asked at the moment it was written”; each column is “how many times later tokens looked up this token's k and v”. <b>Rows are one-off; columns are long-lived</b>: that sentence is read straight off this triangle.</div>
+</div>

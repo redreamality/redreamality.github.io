@@ -1,0 +1,26 @@
+<div class="figure" id="figTier">
+
+<div class="tiers" id="tiers">
+<div class="tier gpu"><div class="nm">Compute cores</div><div class="sp">RTX 5090</div><div class="cap" style="font-size:16px">~1.7 PFLOPS</div><div class="sp">FP4 dense, spec</div></div>
+<div class="pipe"><div class="p" style="height:22px"></div><div class="bw">1.79 TB/s</div><div class="bn">VRAM bandwidth</div></div>
+<div class="tier gpu"><div class="nm">VRAM</div><div class="sp">GDDR7</div><div class="cap">32 GB</div></div>
+<div class="pipe"><div class="p" style="height:6px"></div><div class="bw">~16 GB/s</div><div class="bn">PCIe 3.0 ×16</div></div>
+<div class="tier"><div class="nm">System RAM</div><div class="sp">EPYC 7663 host</div><div class="cap">251 GB</div></div>
+<div class="pipe"><div class="p" style="height:4px"></div><div class="bw" style="font-size:11px">7 / 0.25 GB/s</div></div>
+<div class="tier-sub">
+<div class="tier"><div class="nm" style="font-size:14px">NVMe SSD</div><div class="sp">990 PRO · 1 TB · ~7 GB/s</div></div>
+<div class="tier"><div class="nm" style="font-size:14px">Hard disk</div><div class="sp">16 TB · ~0.25 GB/s</div></div>
+</div>
+</div>
+<div class="mv">
+<div class="btns" id="mvBtns" style="margin-bottom:10px">
+<span class="note">Time for one transfer:</span>
+<button class="btn on" data-gb="0.44" data-l="KV of one 60K-token request (about 0.44 GB)">One long request's KV</button>
+<button class="btn" data-gb="3.54" data-l="The whole KV cache (3.3 GiB)">Whole KV cache</button>
+<button class="btn" data-gb="27.3" data-l="All weights in VRAM (25.4 GiB)">All weights</button>
+</div>
+<div class="note" id="mvLabel" style="margin-bottom:6px"></div>
+<div id="mvRows"></div>
+</div>
+<div class="caption">Going from VRAM to system RAM, bandwidth drops by more than 100×. The 5090 in this machine currently runs on PCIe 3.0 (this generation of GPU supports 5.0, which is 4× faster), so that path is even narrower. <b>Recompute</b> in the last row means skipping the cache and prefilling from scratch; the number is measured on this machine and explained below.</div>
+</div>

@@ -1,0 +1,15 @@
+<div class="figure" id="figArgs" style="padding:12px 8px 8px">
+
+<table class="args">
+<tr><th>Flag</th><th>Value</th><th>What it does</th><th>Resource</th></tr>
+<tr><td>--quantization</td><td>modelopt_mixed</td><td>Weights are stored in mixed precision, mostly NVFP4, about 4 bits per number. That is how a 35B model fits on a 32 GB card, and it also cuts the bytes moved per step.</td><td><span class="rs cap">capacity</span><span class="rs bw">bandwidth</span></td></tr>
+<tr><td>--gpu-memory-utilization</td><td>0.95</td><td>vLLM uses at most 95% of VRAM; the rest is left for the driver and other programs. KV = this cap − weights − activation reserve − CUDA graphs.</td><td><span class="rs cap">capacity</span></td></tr>
+<tr><td>--max-num-batched-tokens</td><td>4096</td><td>The most tokens processed in one step. Long inputs are cut into chunks of this size and computed in the same step as requests that are decoding (chunked prefill), so decode isn't stalled by long inputs. It sets how much VRAM is reserved for activations.</td><td><span class="rs cap">capacity</span><span class="rs fl">compute</span></td></tr>
+<tr><td>--max-num-seqs</td><td>8</td><td>The most requests run at once. A bigger batch means each pass over the weights serves more users, but every request takes up KV.</td><td><span class="rs bw">bandwidth</span><span class="rs cap">capacity</span></td></tr>
+<tr><td>--kv-cache-dtype</td><td>nvfp4</td><td>KV is stored in 4 bits too. Compared with 8 bits, the same VRAM holds twice the tokens, at the cost of an extra conversion on each read and write.</td><td><span class="rs cap">capacity</span></td></tr>
+<tr><td>--max-model-len</td><td>auto</td><td>The model natively supports 1M tokens; vLLM automatically caps it at about 488K based on actual KV capacity, so at least one request of maximum length is guaranteed to fit.</td><td><span class="rs cap">capacity</span></td></tr>
+<tr><td>--enable-prefix-caching</td><td>on</td><td>When a request starts exactly like an earlier one, that stretch of KV is reused instead of recomputed. For agents, which resend the full history every turn, this is a lifeline. This model reuses in aligned blocks of 1152 tokens.</td><td><span class="rs fl">saves compute</span></td></tr>
+<tr><td>--mamba-ssm-cache-dtype</td><td>bfloat16</td><td>The linear-attention “memory table” is stored in 16 bits.</td><td><span class="rs cap">capacity</span></td></tr>
+<tr><td>--speculative-config</td><td>mtp, guess 3</td><td>Speculative decoding: a small prediction layer built into the model (MTP) guesses the next 3 tokens, then the big model verifies 4 positions in one step. Each pass over the weights yields 2.63 tokens on average.</td><td><span class="rs bw">squeezes bandwidth</span></td></tr>
+</table>
+</div>

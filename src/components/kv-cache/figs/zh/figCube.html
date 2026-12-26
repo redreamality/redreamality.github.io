@@ -1,0 +1,19 @@
+<div class="figure" id="figCube">
+
+<div class="cb-ctrl"><span>字数</span><input id="cbN" max="5.69" min="0" step="0.01" type="range" value="4.78"/><span class="v" id="cbNv"></span></div>
+<div class="btns" id="cbBtns" style="margin-bottom:6px">
+<span class="note">看一片：</span>
+<button class="btn" data-h="one">1 个数</button>
+<button class="btn" data-h="tk">一个字在一层的 k</button>
+<button class="btn" data-h="tall">一个字的全部 K、V</button>
+<button class="btn" data-h="layer">一层的全部 K</button>
+<button class="btn on" data-h="all">整块缓存</button>
+</div>
+<svg id="cubeSvg" style="display:block" viewbox="0 70 980 690" width="100%"></svg>
+<div class="cb-read">
+<div>选中的部分有<b id="cbCnt"></b>个数</div>
+<div>按 4 位（NVFP4）存，约占<b id="cbB"></b></div>
+<div>占这台机器 3.3 GiB 缓存池的<b id="cbP"></b></div>
+</div>
+<div class="caption">只有「长」会随着写字变长，高和厚都是模型定死的。<b>每写一个字，这块数字就沿着长的方向多出一片薄片</b>：10 层 × 2（K、V）× 512 = 10,240 个数，约 5.6 KB。长度按对数画，否则 48 万字会长出屏幕好几百倍。字节按 NVFP4 每个数约 4.5 位折算，没算 vLLM 的分块和附带数据。</div>
+</div>

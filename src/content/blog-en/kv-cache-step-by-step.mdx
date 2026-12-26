@@ -1,0 +1,257 @@
+---
+title: 'KV Cache from Scratch: From One Token at a Time to the Memory Budget of a Single RTX 5090'
+pubDate: 2026-12-26T00:00:00.000Z
+description: 'An interactive, hands-on explainer built on a single example, "I love New York → City in winter": from the attention formula to why only K and V get cached, then the VRAM, bandwidth and compute budget of a real RTX 5090 running vLLM.'
+author: 'Remy'
+tags: ['LLM', 'KV Cache', 'Transformer', 'Attention', 'vLLM', 'Inference', 'GPU']
+lang: 'en'
+translatedFrom: 'kv-cache-step-by-step'
+---
+
+import KvFig from '../../components/kv-cache/KvFig.astro';
+import KvScript from '../../components/kv-cache/KvScript.astro';
+
+Almost every article about LLM inference mentions the KV cache, yet few explain it from first principles: **why do we cache K and V — and not Q, or the output of the feed-forward network?** This post starts from how a model writes text at all, and uses a single running example throughout: we ask the model to continue "I love New York", and it writes "City", "in", "winter", one token at a time. At the end, a real RTX 5090 serving vLLM gives us concrete numbers for VRAM, bandwidth, and compute.
+
+**Every figure is interactive**: press the buttons to step through, drag the sliders to change parameters, and hover over cells to see exactly how each number is computed. It reads best on a computer.
+
+## Step 1 · The model writes one word at a time
+
+An LLM never produces a whole sentence in one go. Each time it appends just <b>one</b> word to the end, then uses the longer text to write the next one.
+
+To write the next word, it has to read <b>every word before it</b> from the start, every single time.
+
+<KvFig name="fig1" lang="en" />
+
+## Step 2 · Each word first becomes a list of numbers
+
+Computers only do arithmetic, so the first job is to turn words into numbers.
+
+The model chops text into small units called <span class="kv-term">tokens</span>. A token may be a word, a piece of a word, or several words; here, for example, "New York" is a single token.
+
+Inside the model there is a big table called the <span class="kv-term">embedding table</span>: each token has its own row, and each row is a list of numbers. Look up a token in the table, and the row you get back is its <span class="kv-term">vector</span>, which we'll call <b>x</b>.
+
+<KvFig name="fig2" lang="en" wide />
+
+This table is learned during training and stays <b>fixed</b> at inference time. So the same token always gets exactly the same x. Keep that in mind; we'll need it in Step 7.
+
+## Step 3 · One list of numbers becomes three: <span class="kv-q">Q</span>, <span class="kv-k">K</span>, <span class="kv-v">V</span>
+
+The model needs tokens to "ask around" about each other. To make that possible, each token's x is processed into three new lists of numbers, each with its own job.
+
+The processing is a multiplication by a <span class="kv-term">weight matrix</span>. Think of a matrix as a fixed "converter": one list of numbers goes in, another comes out. The model has three of these converters, called W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub>. Feed the same x into all three and out come <span class="kv-q">q</span>, <span class="kv-k">k</span> and <span class="kv-v">v</span>.
+
+<KvFig name="fig3" lang="en" wide />
+
+What is each of the three for? Here's an analogy: you walk into a library to look something up.
+
+<KvFig name="s3-1" lang="en" wide />
+
+## Step 4 · Attention: match <span class="kv-q">Q</span> against <span class="kv-k">K</span>, take <span class="kv-v">V</span> in proportion
+
+Now let's actually run the library analogy.
+
+Suppose the model has written "I love New York City" and is about to write the 5th token. <b>The newest token, "City", does the asking</b>: it compares its own <span class="kv-q">q</span> with every token's <span class="kv-k">k</span> to get match scores; turns those scores into shares that add up to 1 (this step is called <span class="kv-term">softmax</span>); and finally mixes every token's <span class="kv-v">v</span> according to those shares. The whole procedure is called <span class="kv-term">attention</span>, and its result helps the model decide that the next token is "in".
+
+<KvFig name="fig4" lang="en" wide />
+
+## Step 5 · Where attention lives inside the Transformer
+
+The first four steps took apart just one component: attention. A real LLM is a <span class="kv-term">Transformer</span>, and attention is only one part of each of its layers. Let's first look at the whole machine, then come back to what attention does inside it.
+
+The figure below is the skeleton of Qwen4-35B-A3B (Step 10 covers this model in detail). Data flows <b>from bottom to top</b>: a token is looked up and becomes x, passes through 40 identical layers, and a new token comes out at the top. Click any component and its formula and role appear on the right.
+
+<KvFig name="figTf" lang="en" wide />
+
+### Why only K and V need to be stored
+
+Turn the figure above on its side and draw each token as a vertical line: the token enters at the bottom and travels up through every layer. With several tokens, you get several vertical lines standing side by side.
+
+Now something crucial becomes visible: <b>normalization, the feed-forward network and the residual adds all compute only along their own vertical line and never look at other tokens</b>. The only horizontal connection between the lines is the attention cell in each layer: the new token uses its own q to read the K and V that every neighboring line left at that layer.
+
+<KvFig name="figStream" lang="en" wide />
+
+> For the "each token on its own" parts like the feed-forward network, the old tokens' results are never needed again and can be thrown away once computed. The K and V in attention are the only bridges between the lines, and every new token has to cross them. So <b>the only thing to cache is each layer's K and V</b>.
+
+## Step 6 · Where the formula comes from
+
+Step 4 did three things: compare, compute shares, mix contents. Written as math, that's the one line from the paper:
+
+<KvFig name="sf-1" lang="en" />
+
+<KvFig name="sf-2" lang="en" />
+
+Hover over a card and the matching part of the formula lights up.
+
+This line wasn't pulled out of thin air; every piece solves a specific problem. Let's start from the most naive idea and build it up one piece at a time.
+
+### 1. Starting point: a dictionary lookup
+
+The "find content by label" that programmers know best is a dictionary: take a <b>query</b>, find the <b>key</b> that is <b>exactly identical</b> to it, and pull out its <b>value</b>. The names Query, Key and Value are borrowed from exactly this.
+
+But a dictionary has two problems. First, only an exact match counts: "Big Apple" won't find "New York". Second, it's all or nothing; there's no "somewhat similar, so take a little". The second one is fatal for training: a model learns by nudging its parameters bit by bit, and if the result can only be 0 or 1, the nudges have no direction to go.
+
+The fix is a <b>soft lookup</b>: compare against <b>every</b> key, take more from the more similar ones, and mix all the values by those shares. That leaves just two questions: <b>how to measure "how similar"</b>, and <b>how to turn "how similar" into shares</b>.
+
+<KvFig name="figHard" lang="en" wide />
+
+### 2. Measuring similarity: the dot product
+
+The <span class="kv-term">dot product</span> of two lists of numbers is what you get by multiplying the numbers at matching positions and adding everything up: q·k = q<sub>1</sub>k<sub>1</sub> + q<sub>2</sub>k<sub>2</sub> + …. Geometrically, if you picture the vectors as arrows, <b>the more they point the same way, the bigger the dot product</b>; it's 0 when they're perpendicular, and negative when they point in opposite directions.
+
+Below, the vectors are simplified to arrows on a plane (the real ones have 256 numbers, but the idea is the same). Drag the purple <span class="kv-q">q</span> and watch how its dot product with each token's <span class="kv-k">k</span> changes.
+
+<KvFig name="figDot" lang="en" wide />
+
+Why the dot product in particular? The first attention paper in 2014 (Bahdanau et al., for machine translation) scored with a small neural network. People later found that a plain dot product works about as well and is much faster: when all tokens are computed together, the dot products are a single matrix multiplication, which is exactly what GPUs are best at. The 2017 Transformer paper, "Attention Is All You Need", adopted the dot product.
+
+### 3. From scores to shares: softmax
+
+We need a way to turn arbitrary scores s<sub>1</sub>, s<sub>2</sub>, … into shares, with three requirements: all positive, summing to 1, and bigger scores stay bigger. That's exactly what <span class="kv-term">softmax</span> does:
+
+<KvFig name="sf-3" lang="en" />
+
+e<sup>x</sup> is always positive, grows as x grows, and grows faster and faster, so the gaps between scores get stretched; dividing by the total then guarantees the shares add up to 1.
+
+It has another interesting property: scale all the scores up by a large factor, and the biggest one takes almost 100% while the rest go to nearly 0, turning it back into the hard lookup from subsection 1. So softmax can be thought of as <b>a "soft max"</b>. We'll need this property in a moment.
+
+### 4. Why divide by √d
+
+d is the length of q and k, i.e. how many numbers each list has (d = 256 in Qwen4's full-attention layers). A dot product is a sum of d products, and the larger d is, the more that sum fluctuates: mathematically, for two random lists, the size of the fluctuation (the standard deviation) of their dot product is about √d.
+
+With d = 256, scores easily land at ±16 or ±30. As we just saw, once scores get large, softmax degenerates into a hard lookup: almost the whole share goes to one token and the others get nothing; during training, the adjustment signal barely flows back, and the model can't learn. The fix is simple: <b>divide by √d first</b>, which brings the fluctuation back to around 1.
+
+<KvFig name="figSqrt" lang="en" wide />
+
+### 5. Why three different matrices
+
+Could we skip W<sub>Q</sub>, W<sub>K</sub> and W<sub>V</sub> and just use x directly as q, k and v? No; that causes three problems:
+
+<KvFig name="sf-4" lang="en" wide />
+
+The three matrices separate these three roles: <span class="kv-q">W<sub>Q</sub></span> learns "what am I looking for", <span class="kv-k">W<sub>K</sub></span> learns "what makes me findable", and <span class="kv-v">W<sub>V</sub></span> learns "what do I hand over once found". All three are learned in training.
+
+### 6. Laying the matrices out flat: computing number by number
+
+So far we've looked at one token at a time. In reality, <b>all the tokens are put into matrices and computed together</b>. Below, using a shrunken toy model, every number of every matrix is written out:
+
+<KvFig name="sf-5" lang="en" />
+
+To read a matrix, remember one rule: <b>shapes are written as "rows × columns"</b>. Each row is a token, and each column is one of that token's numbers. When two matrices are multiplied, <b>a row</b> of the left one and <b>a column</b> of the top one are multiplied position by position and summed, and the result lands in <b>the cell where they cross</b>. The figures below are laid out that way: the left matrix on the left, the right matrix on top, the result at the bottom right.
+
+<KvFig name="figEx" lang="en" wide />
+
+Where do these tables sit in the network? In the figure from Step 5, inside <b>the attention cell of a given layer</b>: the S and A above record all the horizontal arrows of that layer, where the row is who's asking and the column is whose K and V are being read. Each of the 40 layers has its own.
+
+A static table doesn't reveal much. There's a general trick for reading matrices: <b>make them move, and watch what changes and what doesn't</b>. Below, the model starts from the first token and writes one token after another; watch how the table grows.
+
+<KvFig name="figGrow" lang="en" wide />
+
+One last detail: a real model runs many sets of this attention side by side within a layer, called <span class="kv-term">multi-head attention</span>. Each set has its own W's and specializes in finding one kind of relation, for example one tracks grammar and another tracks what a pronoun refers to. Qwen4's full-attention layers have 16 sets of q but only 2 sets of k and v, with every 8 sets of q sharing one set (this is called <span class="kv-term">GQA</span>). That way the stored K and V shrink to 1/8 of the original, which Step 10 will make use of.
+
+### 7. Switching to real sizes: how big these matrices are
+
+Swap the toy version back for the full-attention layers of Qwen4-35B-A3B (numbers derived from its config.json):
+
+<KvFig name="figSize" lang="en" wide />
+
+Stack the K and V caches of the 10 layers together and you get a three-dimensional block of numbers: its <b>length</b> is the number of tokens, its <b>height</b> is the 512 numbers per token, and its <b>depth</b> is 10 layers. Drag the token count and click the buttons below to see how much each slice takes.
+
+<KvFig name="figCube" lang="en" wide />
+
+## Step 7 · The key insight: the <span class="kv-k">K</span> and <span class="kv-v">V</span> of old tokens never change
+
+Back to the question from Step 1: if every new token means rereading everything before it, is some of that work wasted?
+
+Let's connect the previous steps. Step 5 showed that the model stacks dozens of <span class="kv-term">layers</span>, each with its own three matrices; layer 1's x comes from the table lookup, and every layer above takes the output of the layer below as its x. Step 6 also showed a rule called the <span class="kv-term">causal mask</span>: each token can only ask <b>itself and the tokens before it</b>, never the ones after, because when it's being written, the later tokens don't exist yet.
+
+<KvFig name="fig5" lang="en" wide />
+
+<KvFig name="s5-1" lang="en" wide />
+
+> An old token's <span class="kv-k">K</span> and <span class="kv-v">V</span> in every layer <b>never change once computed</b>. Every time you recompute them, you are computing the same answer.
+
+## Step 8 · So store them: that's the KV Cache
+
+Since they never change once computed, compute them once, store them, and just read them from then on. The place where these <span class="kv-k">K</span>s and <span class="kv-v">V</span>s are stored is called the <b>KV Cache</b>.
+
+So generation splits into two phases. <span class="kv-term">Prefill</span>: compute the user's "I love New York" in one go and store it in the cache. <span class="kv-term">Decode</span>: from then on, for each new token, compute one <span class="kv-k">K</span> and <span class="kv-v">V</span> for just that token and append it; the old ones are read straight from the cache.
+
+<KvFig name="fig6" lang="en" wide />
+
+## Step 9 · Hardware: where the cache lives, how fast it moves, how fast it computes
+
+To get the "trade VRAM for compute" math right, we first need to know where a GPU and a computer can hold data, how big each place is, and how far it is from the compute cores.
+
+Everything below comes from one real machine: a server at home with an RTX 5090, running Qwen4-35B-A3B on vLLM, mostly for my own agents. Data as of 2026-12-16.
+
+<span class="kv-term">VRAM</span> is the GPU's own memory, sitting right next to the compute cores; <span class="kv-term">RAM</span> is the memory on the motherboard used by the CPU; the two are connected through the <span class="kv-term">PCIe</span> slot; further out is the disk. Each tier is measured by three numbers: <b>capacity</b> (how many bytes it holds), <b>bandwidth</b> (how many bytes per second it can move) and <b>compute</b> (how many operations per second the cores can do).
+
+<KvFig name="figTier" lang="en" wide />
+
+### 1. Three parameters, each in charge of one thing
+
+<KvFig name="shw-1" lang="en" wide />
+
+Whether you are "bandwidth-bound" or "compute-bound" comes down to one ratio: <span class="kv-term">arithmetic intensity</span> = operations ÷ bytes moved, i.e. how many operations you get to do for every byte you move. For the 5090, compute ÷ bandwidth ≈ 1.7×10<sup>15</sup> ÷ 1.79×10<sup>12</sup> ≈ 940. Below an arithmetic intensity of 940, the compute cores are waiting for data; above it, the data is waiting for the cores.
+
+The more tokens a step processes, the more times the same weights get reused, and the higher the arithmetic intensity. Drag the slider below to see.
+
+<KvFig name="figRoof" lang="en" wide />
+
+> Decoding is bandwidth-bound, so many inference-engine optimizations are about <b>moving once and using many times</b>: batching several requests to decode together (continuous batching), guessing several tokens in one step and verifying them together (speculative decoding), and storing weights and KV in 4 bits (quantization).
+
+The KV cache has a stake in all three parameters: it <b>takes up capacity</b>, decoding has to <b>read it through bandwidth</b>, and on a cache miss it has to be <b>recomputed with compute</b>. On this machine, the first wall KV hits is capacity; the next section looks at the measured data.
+
+## Step 10 · In practice: vLLM on a single 5090
+
+vLLM is currently the most widely used open-source inference engine. Below we take apart the service on this machine piece by piece: what the model looks like, how the 32 GB of VRAM is split, which resource each launch flag touches, and what happens once the KV cache is full.
+
+### 1. The model: Qwen4-35B-A3B
+
+The 35B in the name means 35 billion parameters in total; A3B means each token actually <b>activates</b> (uses) only 3 billion. It differs from the standard architecture described so far in three ways, and each of them has to do with KV.
+
+<KvFig name="figArch" lang="en" wide />
+
+### 2. KV per token, squeezed from 640 KB down to a few KB
+
+Stack up the compression tricks covered so far and work out how much KV this model stores per token (bytes per number, times how many numbers are stored):
+
+<KvFig name="figWater" lang="en" wide />
+
+### 3. The 32 GB VRAM ledger
+
+When vLLM starts, it first loads the weights, then does a trial run of the "worst case" computation to measure the most VRAM the intermediate results can need, reserves that, and <b>gives everything left over to the KV cache</b>. So the KV size isn't set directly; it's whatever gets "squeezed out" at the end.
+
+<KvFig name="figLedger" lang="en" wide />
+
+### 4. Launch flags, one by one: which resource each touches
+
+These are the real flags from this machine's launch script, <code>run.sh</code>:
+
+<KvFig name="figArgs" lang="en" wide />
+
+### 5. What happens when the KV cache is full
+
+The KV cache is a single pool shared by all requests. This machine mainly serves agents: each request carries about 60K tokens of history on average, and the ratio of input to output tokens is about 106 : 1. Every turn, the agent resends the full history, and only prefix-cache hits save it from being recomputed.
+
+When the pool runs short, two things happen. First, while an agent is off running a tool, the history it left in the pool gets <b>evicted</b> by other requests, so when it comes back for the next turn, the whole thing has to be recomputed. Second, running requests get <b>preempted</b>, meaning they are kicked out outright and recomputed later. Both trade compute for capacity. Here are the measurements from this machine:
+
+<KvFig name="figPool" lang="en" wide />
+
+### 6. Evicted KV: keep it in RAM, or recompute?
+
+Back to the question of whether KV really has to stay in VRAM. Let's do the math with this machine's numbers: a request of 60K tokens has about 0.44 GB of KV.
+
+<KvFig name="figBack" lang="en" wide />
+
+## Recap · The whole argument in one picture
+
+<KvFig name="fig8" lang="en" wide />
+
+Following this line of reasoning, the industry has come up with many ways to make the cache cheaper:
+
+<KvFig name="s8-1" lang="en" wide />
+
+
+<KvScript lang="en" />

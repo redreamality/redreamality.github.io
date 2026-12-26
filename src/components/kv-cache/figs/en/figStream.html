@@ -1,0 +1,15 @@
+<div class="figure" id="figStream">
+
+<div class="btns">
+<button class="btn primary" id="stNext">Next token →</button>
+<button class="btn" id="stReset">Reset</button>
+<div class="seg" id="stMode"><button class="on" data-m="1">With KV Cache</button><button data-m="0">No cache</button></div>
+<span class="status" id="stStatus"></span>
+</div>
+<svg id="streamSvg" style="display:block" viewbox="0 0 960 560" width="100%"></svg>
+<div class="st-cnt">
+<span>Tokens that pass up through all 40 layers this step: <b id="stRun"></b></span>
+<span>Old tokens' K, V per layer: <b id="stRead"></b></span>
+</div>
+<div class="caption">Switch to “With KV Cache”: every old token's column turns gray, and only the new token's column is computed from bottom to top. The only thing used from the old tokens is the <span class="K">K</span> and <span class="V">V</span> they left in each layer's attention (the orange and teal cells); the horizontal arrows are the new token reading them. Switch to “No cache”: every column runs through all 40 layers again, yet the K and V that come out are exactly the same as last time. The triangular table from Step 6 is <b>the ledger of all the horizontal arrows in one layer</b>.</div>
+</div>

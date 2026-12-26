@@ -1,0 +1,5 @@
+<div class="metaphor">
+<div style="--c: var(--x)"><h4>容量</h4><div class="role">显存 32 GB</div><p>决定<b>放得下多少</b>：权重占掉一大块，剩下的才是 KV 缓存。KV 有多大，就决定了能同时服务几个请求、每个请求的上下文能有多长。</p></div>
+<div style="--c: var(--k)"><h4>带宽</h4><div class="role">显存 1.79 TB/s</div><p>决定<b>解码多快</b>：每写一个字，都要把用到的权重和 KV 从显存里搬到计算核心一遍。数据量大、计算量小，时间几乎全花在搬运上。</p></div>
+<div style="--c: var(--q)"><h4>算力</h4><div class="role">FLOPS：每秒浮点运算次数</div><p>决定<b>预填充多快</b>：几千个字一次处理，权重搬一次可以给几千个字用，这时瓶颈变成了「算」。</p></div>
+</div>

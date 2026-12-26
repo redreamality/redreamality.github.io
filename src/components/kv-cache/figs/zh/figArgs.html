@@ -1,0 +1,15 @@
+<div class="figure" id="figArgs" style="padding:12px 8px 8px">
+
+<table class="args">
+<tr><th>参数</th><th>值</th><th>做什么</th><th>动的资源</th></tr>
+<tr><td>--quantization</td><td>modelopt_mixed</td><td>权重用 NVFP4 为主的混合精度存，一个数约 4 位。35B 的模型因此能塞进 32 GB 卡，每步要搬的字节也少了。</td><td><span class="rs cap">容量</span><span class="rs bw">带宽</span></td></tr>
+<tr><td>--gpu-memory-utilization</td><td>0.95</td><td>vLLM 最多用 95% 的显存，其余留给驱动和其他程序。KV = 这个上限 − 权重 − 激活预留 − CUDA graph。</td><td><span class="rs cap">容量</span></td></tr>
+<tr><td>--max-num-batched-tokens</td><td>4096</td><td>每一步最多处理多少个 token。长输入按这个大小切块，和正在解码的请求混在同一步里算（chunked prefill），解码就不会被长输入卡住。它决定了激活要预留多少显存。</td><td><span class="rs cap">容量</span><span class="rs fl">算力</span></td></tr>
+<tr><td>--max-num-seqs</td><td>8</td><td>最多同时跑几个请求。批越大，搬一次权重服务的人越多；但每个请求都要占 KV。</td><td><span class="rs bw">带宽</span><span class="rs cap">容量</span></td></tr>
+<tr><td>--kv-cache-dtype</td><td>nvfp4</td><td>KV 也用 4 位存。和 8 位比，同样显存能放两倍的 token，读写时要多一步换算。</td><td><span class="rs cap">容量</span></td></tr>
+<tr><td>--max-model-len</td><td>auto</td><td>模型原生支持 100 万 token，vLLM 按实际 KV 容量自动压到约 48.8 万，保证至少放得下一个最长的请求。</td><td><span class="rs cap">容量</span></td></tr>
+<tr><td>--enable-prefix-caching</td><td>开</td><td>请求的开头和之前某个请求一模一样时，直接复用那段 KV，不重算。对 agent 这种每轮都带着完整历史的场景是命脉。这个模型按 1152 个 token 一块对齐复用。</td><td><span class="rs fl">省算力</span></td></tr>
+<tr><td>--mamba-ssm-cache-dtype</td><td>bfloat16</td><td>线性注意力那张「记忆表」用 16 位存。</td><td><span class="rs cap">容量</span></td></tr>
+<tr><td>--speculative-config</td><td>mtp，猜 3 个</td><td>投机解码：用模型自带的一个小预测层（MTP）先猜后面 3 个 token，再让大模型一步验证 4 个位置。搬一次权重，平均产出 2.63 个 token。</td><td><span class="rs bw">榨带宽</span></td></tr>
+</table>
+</div>

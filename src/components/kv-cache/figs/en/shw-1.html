@@ -1,0 +1,5 @@
+<div class="metaphor">
+<div style="--c: var(--x)"><h4>Capacity</h4><div class="role">VRAM: 32 GB</div><p>Decides <b>how much fits</b>: the weights take a big chunk, and only what's left becomes KV cache. The size of the KV cache decides how many requests can be served at once and how long each request's context can be.</p></div>
+<div style="--c: var(--k)"><h4>Bandwidth</h4><div class="role">VRAM: 1.79 TB/s</div><p>Decides <b>how fast decode is</b>: for every token written, the weights and KV in use must be moved from VRAM to the compute cores once. Lots of data, little math, so nearly all the time goes to moving data.</p></div>
+<div style="--c: var(--q)"><h4>Compute</h4><div class="role">FLOPS: floating-point ops per second</div><p>Decides <b>how fast prefill is</b>: thousands of tokens are processed at once, so one pass over the weights serves thousands of tokens, and the bottleneck becomes the math.</p></div>
+</div>

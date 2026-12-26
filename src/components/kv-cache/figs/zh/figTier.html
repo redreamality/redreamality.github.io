@@ -1,0 +1,26 @@
+<div class="figure" id="figTier">
+
+<div class="tiers" id="tiers">
+<div class="tier gpu"><div class="nm">计算核心</div><div class="sp">RTX 5090</div><div class="cap" style="font-size:16px">约 1.7 PFLOPS</div><div class="sp">FP4 稠密，标称</div></div>
+<div class="pipe"><div class="p" style="height:22px"></div><div class="bw">1.79 TB/s</div><div class="bn">显存带宽</div></div>
+<div class="tier gpu"><div class="nm">显存</div><div class="sp">GDDR7</div><div class="cap">32 GB</div></div>
+<div class="pipe"><div class="p" style="height:6px"></div><div class="bw">约 16 GB/s</div><div class="bn">PCIe 3.0 ×16</div></div>
+<div class="tier"><div class="nm">内存</div><div class="sp">EPYC 7663 主机</div><div class="cap">251 GB</div></div>
+<div class="pipe"><div class="p" style="height:4px"></div><div class="bw" style="font-size:11px">7 / 0.25 GB/s</div></div>
+<div class="tier-sub">
+<div class="tier"><div class="nm" style="font-size:14px">固态 NVMe</div><div class="sp">990 PRO · 1 TB · 约 7 GB/s</div></div>
+<div class="tier"><div class="nm" style="font-size:14px">机械硬盘</div><div class="sp">16 TB · 约 0.25 GB/s</div></div>
+</div>
+</div>
+<div class="mv">
+<div class="btns" id="mvBtns" style="margin-bottom:10px">
+<span class="note">搬一次要多久：</span>
+<button class="btn on" data-gb="0.44" data-l="一个 6 万 token 请求的 KV（约 0.44 GB）">一个长请求的 KV</button>
+<button class="btn" data-gb="3.54" data-l="整个 KV 缓存（3.3 GiB）">整个 KV 缓存</button>
+<button class="btn" data-gb="27.3" data-l="显存里的全部权重（25.4 GiB）">全部权重</button>
+</div>
+<div class="note" id="mvLabel" style="margin-bottom:6px"></div>
+<div id="mvRows"></div>
+</div>
+<div class="caption">从显存到内存，带宽一下子掉了 100 多倍。这台机器的 5090 现在跑在 PCIe 3.0 上（这一代显卡支持 5.0，快 4 倍），这条路就更窄了。最后一行的<b>重算</b>是指不读缓存、从头预填充，数据来自这台机器的实测，下面会讲。</div>
+</div>

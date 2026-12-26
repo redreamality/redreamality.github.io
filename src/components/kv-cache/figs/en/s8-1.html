@@ -1,0 +1,8 @@
+<div class="more">
+<div><h4>GQA / MQA / MLA</h4>Several query heads share one set of K, V, or K and V are compressed into shorter vectors, so each token stores less.</div>
+<div><h4>Hybrid / linear attention</h4>Most layers store no K, V, just a fixed-size “memory table” (3/4 of the layers in Qwen4).</div>
+<div><h4>KV quantization</h4>Store the cached numbers in 8 or 4 bits so they take less space.</div>
+<div><h4>PagedAttention</h4>Store the cache in blocks, the way an operating system manages memory: less wasted space, and prefixes can be shared block by block (the technique vLLM was founded on).</div>
+<div><h4>Prefix / Prompt Caching</h4>Requests that start the same way reuse that stretch of cache and skip prefill.</div>
+<div><h4>KV offloading</h4>KV that isn't needed right now goes to system RAM, disk or even another machine, and is moved back when needed, which is cheaper than recomputing.</div>
+</div>

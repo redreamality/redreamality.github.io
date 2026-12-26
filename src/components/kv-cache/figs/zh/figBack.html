@@ -1,0 +1,4 @@
+<div class="figure" id="figBack">
+<div id="backRows"></div>
+<div class="caption">就算 PCIe 3.0 这么窄，从内存把 KV 搬回来也比重算<b>快约 100 倍</b>，连机械硬盘都比重算快。原因在上面第 2 小节：这个模型每 token 的 KV 只有几 KB，而重算一个 token 要做几十亿次运算。vLLM 本身支持把 KV 卸载到内存（这台机器的指标里 <code>kv_offloading_backend=native</code>，但容量没设，也就是没开），机器上还有约 70 GB 内存空闲。这是一个值得实测的方向，但混合注意力模型的「记忆表」能不能一起卸载、命中后的实际收益有多大，都还没验证。</div>
+</div>

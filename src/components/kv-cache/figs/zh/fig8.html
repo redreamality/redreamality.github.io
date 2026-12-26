@@ -1,0 +1,15 @@
+<div class="figure" id="fig8">
+
+<div class="chain">
+<div class="c"><div class="dot">1</div><div class="t">模型一次写一个字，每次都要读前面所有的字。</div></div>
+<div class="c"><div class="dot">2</div><div class="t">每个字查表变成一串数字 x。表是固定的。</div></div>
+<div class="c"><div class="dot">3</div><div class="t">x 乘三个固定的矩阵，变出 <span class="Q">q</span>、<span class="K">k</span>、<span class="V">v</span>。</div></div>
+<div class="c"><div class="dot">4</div><div class="t">最新的字用 <span class="Q">q</span> 去对所有字的 <span class="K">k</span>，按比例取它们的 <span class="V">v</span>。</div></div>
+<div class="c"><div class="dot">5</div><div class="t">Transformer 是 40 层一样的结构，每层「注意力 + 前馈」。只有注意力让字和字交流。</div></div>
+<div class="c"><div class="dot">6</div><div class="t">公式 softmax(<span class="Q">Q</span><span class="K">K</span><sup>T</sup>/√d)·<span class="V">V</span> 是一个能训练的软字典：点积量相似，softmax 变比例，√d 防止退化，掩码只许看前面。</div></div>
+<div class="c hl"><div class="dot">7</div><div class="t">每个字只看前面，所以旧字的 <span class="K">K</span>、<span class="V">V</span> 算出来就永远不变。</div></div>
+<div class="c hl"><div class="dot">8</div><div class="t">那就存起来，每次只为新字算一份。这就是 KV Cache。</div></div>
+<div class="c"><div class="dot">9</div><div class="t">代价是显存容量。解码被带宽卡住，预填充被算力卡住。</div></div>
+<div class="c"><div class="dot">10</div><div class="t">GQA、混合注意力、4 位存储把每 token 的 KV 压到几 KB；池子装不下时，就要拿算力来补。</div></div>
+</div>
+</div>

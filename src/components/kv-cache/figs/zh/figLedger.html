@@ -1,0 +1,12 @@
+<div class="figure" id="figLedger">
+
+<div class="btns" id="lgBtns">
+<span class="note">max-num-batched-tokens：</span>
+<button class="btn" data-m="8192">8192（调整前）</button>
+<button class="btn on" data-m="4096">4096（调整后）</button>
+</div>
+<div class="lg-bar" id="lgBar"></div>
+<div class="lg-scale"><span>0</span><span>8</span><span>16</span><span>24</span><span>31.8 GiB</span></div>
+<div class="lg-list" id="lgList"></div>
+<div class="caption">调优时把「每步最多处理的 token 数」从 8192 降到 4096。每步处理的少了，中间结果要预留的显存就少，省下的约 1.2 GiB 被自动挤给了 KV：从 2.12 GiB（29.8 万 token）涨到 3.3 GiB（48.8 万 token），<b>能放的 token 多了 64%</b>。代价是长输入要切成更多块，预填充会稍慢。权重的细分来自日志和权重文件的统计；4096 时的激活预留是按 KV 的增量反推的。</div>
+</div>

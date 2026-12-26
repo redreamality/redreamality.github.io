@@ -1,0 +1,26 @@
+<div class="figure" id="figGrow">
+
+<div class="btns">
+<button class="btn primary" id="gwNext">写下一个字 →</button>
+<button class="btn" id="gwReset">重来</button>
+<span class="status" id="gwStatus"></span>
+</div>
+<div class="gw-wrap">
+<div class="gw" id="gw"></div>
+<div>
+<div class="gw-cnt">
+<div>这一步新算的格子<b id="gwNew"></b></div>
+<div>如果每步都从头算整张表<b id="gwAll"></b></div>
+</div>
+<div class="note" style="margin-bottom:8px">写到「门」之后，把鼠标放在下面每一条上，表里会标出对应的位置：</div>
+<div class="finds" id="finds">
+<div data-f="1"><span class="n">发现 1</span>表永远是个<b>三角形</b>：每个字只能看自己和前面的字。</div>
+<div data-f="2"><span class="n">发现 2</span>写新字时，<b>上面的行一格都没变</b>（灰色），只多了最底下一行（蓝色）。</div>
+<div data-f="3"><span class="n">发现 3</span>每个字的 <span class="Q">q</span> <b>只用一次</b>：只在它自己那一行。用完就可以扔。</div>
+<div data-f="4"><span class="n">发现 4</span>每个字的 <span class="K">k</span>、<span class="V">v</span> 在一<b>整列</b>里<b>被后来的每一行反复用</b>。越早的字用得越多。</div>
+</div>
+<div class="insight" style="margin:16px 0 0;font-size:16px">把 2、3、4 合起来：上面的行不用重算，q 用完就扔，k、v 以后还要一次次用。所以<b>只存 K 和 V</b>，这就是 KV Cache。</div>
+</div>
+</div>
+<div class="caption">表的每一行是「这个字被写出来那一刻做的一次提问」，每一列是「这个字的 k、v 被后来的字查了几次」。<b>行是一次性的，列是长期要用的</b>：这句话就是从这张三角形里读出来的。</div>
+</div>

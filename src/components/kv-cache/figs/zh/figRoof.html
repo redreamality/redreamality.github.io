@@ -1,0 +1,25 @@
+<div class="figure" id="figRoof">
+
+<div class="btns" id="rfPre">
+<span class="note">典型场景：</span>
+<button class="btn" data-n="1">1 个请求在解码</button>
+<button class="btn" data-n="12">3 个请求 × 投机 4 个</button>
+<button class="btn" data-n="4096">预填充一块 4096</button>
+</div>
+<div class="rf-ctrl">
+<span>这一步处理 <b id="rfN">1</b> 个 token</span>
+<input id="rfSlider" max="13" min="0" step="0.01" type="range" value="0"/>
+<span></span>
+</div>
+<div class="rf-bars">
+<div class="rf-row"><span>搬权重用时</span><div class="tr"><div id="rfMemBar" style="background:var(--k)"></div></div><span class="t" id="rfMem"></span></div>
+<div class="rf-row"><span>计算用时</span><div class="tr"><div id="rfCmpBar" style="background:var(--q)"></div></div><span class="t" id="rfCmp"></span></div>
+</div>
+<div class="rf-verdict" id="rfVerdict"></div>
+<div class="rf-stats">
+<span>用到的专家 <b id="rfExp"></b></span>
+<span>算术强度 <b id="rfAI"></b> 次/字节</span>
+<span>理论上限 <b id="rfTps"></b> token/s</span>
+</div>
+<div class="caption">只处理 1 个 token 时，搬数据要 3 毫秒左右，计算只要几微秒，<b>99.9% 的时间在等数据</b>。这就是解码被带宽卡住。这是按标称参数算的理论值，实测会慢不少，比如这台机器预填充实测约 2–2.5 万 token/s，但「谁卡住」的规律不变。MoE 的细节见第 10 步。</div>
+</div>

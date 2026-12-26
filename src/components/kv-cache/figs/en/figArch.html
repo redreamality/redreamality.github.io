@@ -1,0 +1,15 @@
+<div class="figure" id="figArch">
+
+<div class="legend2"><span><i style="background:#d9dce3"></i>Linear-attention layers (30): no K, V stored</span><span><i style="background:linear-gradient(180deg,var(--k) 50%,var(--v) 50%)"></i>Full-attention layers (10): K, V stored</span></div>
+<div class="layers40" id="layers40"></div>
+<div class="l40lab"><span>Layer 1</span><span>In every 4 layers: 3 linear, 1 full attention</span><span>Layer 40</span></div>
+<div class="arch3">
+<div><h4>① Hybrid attention</h4><span class="term">Linear attention</span> does not keep each token's K and V. Instead it keeps compressing the history into a fixed-size “memory table” (about 1.1 MiB per layer per request) and updates that table whenever a new token arrives. The upside is that it does not grow with length; the cost is that compression loses detail, so 1 in every 4 layers keeps full attention as a backstop. <b>Only these 10 layers produce KV cache.</b></div>
+<div><h4>② Sparse full attention</h4>The config also has a set of <code>indexer</code> parameters: each full-attention layer carries a tiny “indexer” that first scores the whole history and picks only the 2048 most relevant tokens for the real attention. So the KV read during decode does not grow with context, and on this machine KV mostly costs <b>capacity</b>, not much bandwidth. <span class="note">(inferred from the config fields)</span></div>
+<div><h4>③ MoE: 256 experts</h4>Each layer's feed-forward part is split into 256 small “expert” networks. A router picks 8 for each token, plus 1 shared expert that every token uses:
+        <div class="experts" id="experts"></div>
+<span class="note">A new token every 1.2 seconds; purple marks the 8 experts it picked.</span><br/>
+        So it <b>computes like a 3B model but takes up space like a 35B model</b>: heavy on capacity, light on compute.</div>
+</div>
+<div class="caption">One more detail: the model ships a 20 GiB n-gram embedding table, and vLLM <b>keeps it in system RAM</b>, not VRAM. It can live in RAM while KV cannot because each token looks up only a few rows of the table, so very little data crosses PCIe; KV, by contrast, needs a large chunk read at every step.</div>
+</div>

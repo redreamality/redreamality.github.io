@@ -1,0 +1,46 @@
+<div class="figure" id="figTf">
+
+<div class="btns">
+<button class="btn primary" id="tfWalk">▶ Follow “City” through</button>
+<span class="status" id="tfStatus">or click any part on the left</span>
+</div>
+<div class="tf-map">
+<div class="tf-dia">
+<div class="tb" data-k="pick">Pick next token → “in”</div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="head">Output layer lm_head<small>scores every token in the vocab</small></div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="normf">Norm</div>
+<div class="tf-up">↑</div>
+<div class="tf-layer"><span class="lab">Same block stacked 40 times</span>
+<div class="tb sm" data-k="add2">⊕ Residual add</div>
+<div class="tf-up">↑</div>
+<div class="tb ffn" data-k="ffn">Feed-forward (MoE)<small>each token on its own</small></div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="norm2">Norm</div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="add1">⊕ Residual add</div>
+<div class="tf-up">↑</div>
+<div class="tf-attnrow">
+<div class="tb attn" data-k="attn">Attention<small>softmax(q·Kᵀ/√d)·V</small><small><b style="color:var(--ink)">The only place tokens talk to each other</b></small></div>
+<div class="tf-io">⇄</div>
+<div class="tf-kv" data-k="kv">KV Cache<small>K, V of every token in this layer</small></div>
+</div>
+<div class="tf-up">↑</div>
+<div class="tb sm" data-k="norm1">Norm</div>
+</div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="emb">Embedding table<small>look up x</small></div>
+<div class="tf-up">↑</div>
+<div class="tb" data-k="tok">Input: “I love New York City”</div>
+</div>
+<div class="tf-side" id="tfSide"></div>
+</div>
+<div class="tf-eqs">
+<div><b>The whole machine as formulas</b> (run once per token written)
+        <div class="tf-f">x = Embedding[token]<br/>Repeat 40 times:<br/> h = x + Attention(Norm(x))<br/> x = h + FFN(Norm(h))<br/>next token = softmax(Norm(x)·W<sub>out</sub>)</div></div>
+<div><b>And the “Attention” block</b> (what Steps 1–4 covered)
+        <div class="tf-f">q = a·W<sub>Q</sub>, k = a·W<sub>K</sub>, v = a·W<sub>V</sub><br/>Append k, v to this layer's KV Cache<br/>o = softmax(q·K<sup>T</sup>/√d)·V<br/>Attention(a) = o·W<sub>O</sub></div></div>
+</div>
+<div class="caption">Each of the 40 layers has <b>its own</b> W<sub>Q</sub>, W<sub>K</sub>, W<sub>V</sub>, W<sub>O</sub>, and its own KV Cache. Strictly speaking, only 10 of Qwen4's 40 layers use the attention drawn here; the other 30 swap in “linear attention”, which stores no K, V (Step 10). The overall skeleton is the same.</div>
+</div>

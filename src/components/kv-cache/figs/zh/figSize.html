@@ -1,0 +1,13 @@
+<div class="figure" id="figSize" style="padding:14px 10px 10px">
+
+<table class="sz">
+<tr><th>东西</th><th>缩小版</th><th>Qwen4（每个全注意力层）</th><th>说明</th></tr>
+<tr><td>一个字的 x</td><td>4 个数</td><td>2,048 个数</td><td></td></tr>
+<tr><td>W<sub>Q</sub></td><td>4 × 3</td><td>2,048 × 4,096 ≈ 839 万个数</td><td>16 组 q，每组 256 个数</td></tr>
+<tr><td>W<sub>K</sub>、W<sub>V</sub></td><td>4 × 3</td><td>各 2,048 × 512 ≈ 105 万个数</td><td>只有 2 组 k、v（GQA，见上一段），每组 256</td></tr>
+<tr><td>一个字的 <span class="Q">q</span></td><td>3 个数</td><td>4,096 个数</td><td>用完就扔</td></tr>
+<tr><td>一个字的 <span class="K">k</span>、<span class="V">v</span></td><td>各 3 个数</td><td>各 512 个数</td><td><b>要存进缓存的就是它们</b></td></tr>
+<tr><td>分数表 S</td><td>4 × 4</td><td>每组 q 一张「字数 × 字数」，共 16 张</td><td>不存，算完就扔</td></tr>
+<tr><td>K 缓存、V 缓存</td><td>4 × 3</td><td>各「字数 × 512」，10 个全注意力层各一份</td><td>下面画成 3D</td></tr>
+</table>
+</div>

@@ -1,0 +1,15 @@
+<div class="figure" id="figArch">
+
+<div class="legend2"><span><i style="background:#d9dce3"></i>线性注意力层（30 层）：不存 K、V</span><span><i style="background:linear-gradient(180deg,var(--k) 50%,var(--v) 50%)"></i>全注意力层（10 层）：存 K、V</span></div>
+<div class="layers40" id="layers40"></div>
+<div class="l40lab"><span>第 1 层</span><span>每 4 层里 3 层线性、1 层全注意力</span><span>第 40 层</span></div>
+<div class="arch3">
+<div><h4>① 混合注意力</h4><span class="term">线性注意力</span>不保留每个字的 K、V，而是把历史不断压进一张固定大小的「记忆表」（每层每个请求约 1.1 MiB），新字来了就更新这张表。好处是不随长度增长，代价是压缩会丢细节，所以每 4 层保留 1 层全注意力兜底。<b>只有这 10 层产生 KV 缓存。</b></div>
+<div><h4>② 稀疏的全注意力</h4>配置里还有一组 <code>indexer</code> 参数：全注意力层带一个很小的「索引器」，先给所有历史打分，只挑最相关的 2048 个 token 做真正的注意力。所以解码时要读的 KV 不随上下文增长，这台机器上 KV 主要占的是<b>容量</b>，不太占带宽。<span class="note">（从配置字段推断）</span></div>
+<div><h4>③ MoE：256 个专家</h4>每层的前馈部分拆成 256 个「专家」小网络，每个 token 由路由器挑 8 个，另有 1 个共享专家所有 token 都用：
+        <div class="experts" id="experts"></div>
+<span class="note">每 1.2 秒换一个 token，紫色是它挑中的 8 个专家。</span><br/>
+        所以它<b>算起来像 3B 模型，占地方像 35B 模型</b>：吃容量，不太吃算力。</div>
+</div>
+<div class="caption">还有一个细节：模型带一张 20 GiB 的 n-gram 嵌入表，vLLM 把它<b>放在内存里</b>，不占显存。它能放内存而 KV 不能，原因是每个 token 只查表里的几行，经过 PCIe 搬的数据很少；而 KV 每一步都要读一大片。</div>
+</div>

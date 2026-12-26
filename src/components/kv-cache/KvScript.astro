@@ -1,0 +1,9 @@
+---
+// 放在文章末尾：所有 <KvFig> 都已在 DOM 里，脚本一次性初始化全部交互图。
+interface Props {
+  lang: 'zh' | 'en';
+}
+const { lang } = Astro.props;
+---
+
+<script is:inline defer src={`/kv-cache/kv-cache.${lang}.js`}></script>

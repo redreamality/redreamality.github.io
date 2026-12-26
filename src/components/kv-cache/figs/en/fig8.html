@@ -1,0 +1,15 @@
+<div class="figure" id="fig8">
+
+<div class="chain">
+<div class="c"><div class="dot">1</div><div class="t">The model writes one token at a time, and each time it reads every token before it.</div></div>
+<div class="c"><div class="dot">2</div><div class="t">Each token is looked up in a table and becomes a string of numbers x. The table is fixed.</div></div>
+<div class="c"><div class="dot">3</div><div class="t">x is multiplied by three fixed matrices to produce <span class="Q">q</span>, <span class="K">k</span>, <span class="V">v</span>.</div></div>
+<div class="c"><div class="dot">4</div><div class="t">The newest token matches its <span class="Q">q</span> against every token's <span class="K">k</span> and takes their <span class="V">v</span> in proportion.</div></div>
+<div class="c"><div class="dot">5</div><div class="t">A Transformer is 40 identical layers, each “attention + feed-forward”. Only attention lets tokens talk to each other.</div></div>
+<div class="c"><div class="dot">6</div><div class="t">The formula softmax(<span class="Q">Q</span><span class="K">K</span><sup>T</sup>/√d)·<span class="V">V</span> is a trainable soft dictionary: the dot product measures similarity, softmax turns scores into weights, √d keeps it from degenerating, and the mask only allows looking back.</div></div>
+<div class="c hl"><div class="dot">7</div><div class="t">Each token only looks back, so once an old token's <span class="K">K</span> and <span class="V">V</span> are computed, they never change.</div></div>
+<div class="c hl"><div class="dot">8</div><div class="t">So store them, and compute just one new set for each new token. That is the KV Cache.</div></div>
+<div class="c"><div class="dot">9</div><div class="t">The price is VRAM capacity. Decode is bound by bandwidth; prefill is bound by compute.</div></div>
+<div class="c"><div class="dot">10</div><div class="t">GQA, hybrid attention and 4-bit storage squeeze the KV per token down to a few KB; when the pool still can't hold it all, compute has to make up the difference.</div></div>
+</div>
+</div>

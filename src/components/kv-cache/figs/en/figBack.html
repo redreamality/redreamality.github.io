@@ -1,0 +1,4 @@
+<div class="figure" id="figBack">
+<div id="backRows"></div>
+<div class="caption">Even over a link as narrow as PCIe 3.0, moving KV back from system RAM is <b>about 100× faster</b> than recomputing it, and even a spinning hard disk beats recomputation. The reason is in subsection 2 above: this model's KV is only a few KB per token, while recomputing one token takes billions of operations. vLLM itself supports offloading KV to system RAM (this machine's metrics show <code>kv_offloading_backend=native</code>, but no capacity is set, so it is effectively off), and the machine has about 70 GB of RAM free. It is a direction worth measuring, but whether the hybrid-attention model's “memory table” can be offloaded too, and how much a hit actually saves, are both still unverified.</div>
+</div>

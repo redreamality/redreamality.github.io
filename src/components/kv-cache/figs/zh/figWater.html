@@ -1,0 +1,5 @@
+<div class="figure" id="figWater">
+
+<div id="wf"></div>
+<div class="caption">从 640 KB 到 5.6 KB，<b>压了 100 多倍</b>（条的长度按对数画）。vLLM 实际按每 1152 个 token 一块来管理，还要存索引器的 key 和线性注意力的「记忆表」检查点，所以实际折算约 7.1 KB 一个 token：3.3 GiB 能放 48.8 万 token。同样的 3.3 GiB，如果是 Llama 2 7B 那种结构（每 token 512 KB），只能放约 6,700 个 token。</div>
+</div>
