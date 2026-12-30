@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:05:49+08:00",
+  "updatedAt": "2026-12-30T10:04:26+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -15,11 +15,216 @@
     "coding-tools": 0,
     "agents-oss": 0,
     "security": 0,
-    "research": 7,
-    "product-news": 2,
-    "other": 6
+    "research": 10,
+    "product-news": 3,
+    "other": 7
   },
   "hours": [
+    {
+      "hourStart": "2026-12-30T10:00:00+08:00",
+      "label": {
+        "zh": "12月30日 10:00",
+        "en": "Dec 30 10:00",
+        "ja": "12月30日 10:00"
+      },
+      "items": [
+        {
+          "id": "t1403",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.45380《Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models》（Kinga Tshering 等）：提出 PACA（Paired Acceptance-Correctness Audit），把微调前后评测器的接收率和答案正确率分开统计；作者审计 15 个检查点后称，接收率上升 38.37 个百分点，正确率只上升 7.84 个百分点，被评测器接收的错误答案增加 23.17 个百分点（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-30 上午：arXiv 2612.45380《Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models》（Kinga Tshering、Sumon Das、Shahriyar Zaman Ridoy、Md. Samiul Alim、Azmine Toushik Wasi、Dong-Kyu Chae、Mohammad Ali Moni；https://arxiv.org/abs/2612.45380）。采集备注：论文指出微调可以提高基准分数，同时降低答案正确率。在 GSM8K 上，Gemma 2 2B 的监督微调使评测器既接收又判为正确的联合成功率上升 9.11 个百分点，但同一批题目上抽取出的答案正确率下降 10.89 个百分点。作者提出 PACA，把微调前后的回答配对，分别追踪接收率和正确率。审计 15 个检查点（270M–8B），在三个英文基准各 300 题上，其中五个检查点另加 600 题；测得的增益大部分来自接收率，接收率上升 38.37 个百分点，正确率只上升 7.84 个百分点。新被接收的输出里有一部分是错的，因此被接收的错误答案增加 23.17 个百分点。净增益还会掩盖原先正确、后来变错的回答，选用哪个指标可以改变对监督微调的判断。五个检查点在两个基准上放宽生成长度后重跑，被接收错误的上升仍然稳定，但汇总的正确率变化由正转负；用打乱的标签训练时，接收率增益仍在，正确率增益不在。作者建议同时报告接收率、正确率和配对转变。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都涉及微调检查点的评测可靠性，但本文拆的是评测器接收与答案正确，不折进。深耕候选，score 4，inbox。建议核心词「paired acceptance」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-30 上午：arXiv 2612.45380《Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models》（Kinga Tshering、Sumon Das、Shahriyar Zaman Ridoy、Md. Samiul Alim、Azmine Toushik Wasi、Dong-Kyu Chae、Mohammad Ali Moni；https://arxiv.org/abs/2612.45380）。采集备注：论文指出微调可以提高基准分数，同时降低答案正确率。在 GSM8K 上，Gemma 2 2B 的监督微调使评测器既接收又判为正确的联合成功率上升 9.11 个百分点，但同一批题目上抽取出的答案正确率下降 10.89 个百分点。作者提出 PACA，把微调前后的回答配对，分别追踪接收率和正确率。审计 15 个检查点（270M–8B），在三个英文基准各 300 题上，其中五个检查点另加 600 题；测得的增益大部分来自接收率，接收率上升 38.37 个百分点，正确率只上升 7.84 个百分点。新被接收的输出里有一部分是错的，因此被接收的错误答案增加 23.17 个百分点。净增益还会掩盖原先正确、后来变错的回答，选用哪个指标可以改变对监督微调的判断。五个检查点在两个基准上放宽生成长度后重跑，被接收错误的上升仍然稳定，但汇总的正确率变化由正转负；用打乱的标签训练时，接收率增益仍在，正确率增益不在。作者建议同时报告接收率、正确率和配对转变。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都涉及微调检查点的评测可靠性，但本文拆的是评测器接收与答案正确，不折进。深耕候选，score 4，inbox。建议核心词「paired acceptance」。本轮不查 Trends，不设 shortlisted。",
+            "en": "30 Dec morning: arXiv 2612.45380, Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models (Kinga Tshering, Sumon Das, Shahriyar Zaman Ridoy, Md. Samiul Alim, Azmine Toushik Wasi, Dong-Kyu Chae, Mohammad Ali Moni; https://arxiv.org/abs/2612.45380). Collector note: the paper says fine-tuning can raise a benchmark score while lowering answer accuracy. On GSM8K, supervised fine-tuning of Gemma 2 2B raises joint success, the share of responses the evaluator both accepts and marks correct, by 9.11 percentage points, yet lowers extracted-answer accuracy by 10.89 points on the same questions. The authors introduce PACA, which pairs responses before and after fine-tuning and tracks acceptance and correctness separately. Auditing 15 checkpoints (270M-8B) on three English benchmarks with 300 questions, and five of them on 600 further questions, they find most of the measured gain is acceptance, which rises by 38.37 points against 7.84 for accuracy. Part of the newly accepted output is wrong, so accepted errors rise by 23.17 points. Net gains also hide previously correct answers that become incorrect, and the choice of metric can change the verdict on SFT. When five checkpoints are rerun with longer generation limits on two benchmarks, the rise in accepted errors is stable, but the pooled accuracy change turns from positive to negative; training on permuted labels leaves the acceptance gain intact but not the accuracy gain. The authors recommend reporting acceptance, correctness, and paired transitions together. Numbers are author-reported; full text not read. Compared with t1393 (checkpoint jitter): both concern evaluation reliability across fine-tuning checkpoints, but this paper separates evaluator acceptance from answer correctness, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'paired acceptance'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.45380",
+              "title": "arXiv 2612.45380《Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models》（Kinga Tshering 等）：提出 PACA（Paired Acceptance-Correctness Audit），把微调前后评测器的接收率和答案正确率分开统计；作者审计 15 个检查点后称，接收率上升 38.37 个百分点，正确率只上升 7.84 个百分点，被评测器接收的错误答案增加 23.17 个百分点（作者自报）",
+              "brief": {
+                "zh": "12-30 上午：arXiv 2612.45380《Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models》（Kinga Tshering、Sumon Das、Shahriyar Zaman Ridoy、Md. Samiul Alim、Azmine Toushik Wasi、Dong-Kyu Chae、Mohammad Ali Moni；https://arxiv.org/abs/2612.45380）。采集备注：论文指出微调可以提高基准分数，同时降低答案正确率。在 GSM8K 上，Gemma 2 2B 的监督微调使评测器既接收又判为正确的联合成功率上升 9.11 个百分点，但同一批题目上抽取出的答案正确率下降 10.89 个百分点。作者提出 PACA，把微调前后的回答配对，分别追踪接收率和正确率。审计 15 个检查点（270M–8B），在三个英文基准各 300 题上，其中五个检查点另加 600 题；测得的增益大部分来自接收率，接收率上升 38.37 个百分点，正确率只上升 7.84 个百分点。新被接收的输出里有一部分是错的，因此被接收的错误答案增加 23.17 个百分点。净增益还会掩盖原先正确、后来变错的回答，选用哪个指标可以改变对监督微调的判断。五个检查点在两个基准上放宽生成长度后重跑，被接收错误的上升仍然稳定，但汇总的正确率变化由正转负；用打乱的标签训练时，接收率增益仍在，正确率增益不在。作者建议同时报告接收率、正确率和配对转变。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都涉及微调检查点的评测可靠性，但本文拆的是评测器接收与答案正确，不折进。深耕候选，score 4，inbox。建议核心词「paired acceptance」。本轮不查 Trends，不设 shortlisted。",
+                "en": "30 Dec morning: arXiv 2612.45380, Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models (Kinga Tshering, Sumon Das, Shahriyar Zaman Ridoy, Md. Samiul Alim, Azmine Toushik Wasi, Dong-Kyu Chae, Mohammad Ali Moni; https://arxiv.org/abs/2612.45380). Collector note: the paper says fine-tuning can raise a benchmark score while lowering answer accuracy. On GSM8K, supervised fine-tuning of Gemma 2 2B raises joint success, the share of responses the evaluator both accepts and marks correct, by 9.11 percentage points, yet lowers extracted-answer accuracy by 10.89 points on the same questions. The authors introduce PACA, which pairs responses before and after fine-tuning and tracks acceptance and correctness separately. Auditing 15 checkpoints (270M-8B) on three English benchmarks with 300 questions, and five of them on 600 further questions, they find most of the measured gain is acceptance, which rises by 38.37 points against 7.84 for accuracy. Part of the newly accepted output is wrong, so accepted errors rise by 23.17 points. Net gains also hide previously correct answers that become incorrect, and the choice of metric can change the verdict on SFT. When five checkpoints are rerun with longer generation limits on two benchmarks, the rise in accepted errors is stable, but the pooled accuracy change turns from positive to negative; training on permuted labels leaves the acceptance gain intact but not the accuracy gain. The authors recommend reporting acceptance, correctness, and paired transitions together. Numbers are author-reported; full text not read. Compared with t1393 (checkpoint jitter): both concern evaluation reliability across fine-tuning checkpoints, but this paper separates evaluator acceptance from answer correctness, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'paired acceptance'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.45380"
+          ]
+        },
+        {
+          "id": "t1404",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.45376《RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded》（Ely Sheikh）：比较强化学习前后的检查点权重，反推训练实际奖励了哪些回答，并用来揭穿不实的训练日志；作者称在四个 30B 模型上权重对 48 条日志主张全部判断正确，也指出权重只能反驳日志，不能证明日志属实（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-30 上午：arXiv 2612.45376《RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded》（Ely Sheikh；https://arxiv.org/abs/2612.45376；代码 https://github.com/ely2ba/rl-can-be-unscrambled）。采集备注：开发者会说明模型因何被奖励，外部只能相信其说法，日志也可能丢失、不全或有误。作者认为强化学习期间保存的副本是另一份记录，可以拆开。两次副本之间，训练把成千上万条回答混进一次权重变化；每条被训练的回答若得分高于平均，会推高其用词，低于平均则压低，因此可以再分开，看出实际奖励了什么。最清楚的例子：作者训练四个 30B 模型，日志都声称有十二项惩罚，实际分别全部施加、全部不施加或施加一半。日志无法区分这三种情况，权重对 48 条主张全部判断正确。该检查在 8B 数学全量微调上，跨 AdamW、Hybrid Muon、平均检查点和 PPO 仍然成立，但在 Pure Muon 直接更新输出矩阵时失效。在公开运行中，权重暴露了全部 479 个被隐藏的步骤，盲读时在 94% 的配对中指出被奖励的回答，而在模仿模型上接近随机。在未打开的 120B 运行的密封测试中，被告知去哪里看时，权重揭穿 200 份伪造日志中的 194 份，事后调过的文本评判揭穿 192 份，保留权重隐私的 25 kB 一位摘要仍揭穿 193 份。没有提示时，120B 上的搜索失败；但在十二次在线运行中，另一个读取权重残差的语言模型能把隐藏行为规则与干净运行分开，并在没有干净误报的情况下用英文 说出六条中的三条。使用 LoRA 时，缺失步骤看不出来，但奖励仍能看出，可以从中点副本或对日志的一次遍历得到。作者结论：权重可以反驳日志，不能证明日志属实。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都读取检查点，但本文审计的是强化学习实际奖励，不折进。深耕候选，score 4，inbox。建议核心词「reward auditing」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-30 上午：arXiv 2612.45376《RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded》（Ely Sheikh；https://arxiv.org/abs/2612.45376；代码 https://github.com/ely2ba/rl-can-be-unscrambled）。采集备注：开发者会说明模型因何被奖励，外部只能相信其说法，日志也可能丢失、不全或有误。作者认为强化学习期间保存的副本是另一份记录，可以拆开。两次副本之间，训练把成千上万条回答混进一次权重变化；每条被训练的回答若得分高于平均，会推高其用词，低于平均则压低，因此可以再分开，看出实际奖励了什么。最清楚的例子：作者训练四个 30B 模型，日志都声称有十二项惩罚，实际分别全部施加、全部不施加或施加一半。日志无法区分这三种情况，权重对 48 条主张全部判断正确。该检查在 8B 数学全量微调上，跨 AdamW、Hybrid Muon、平均检查点和 PPO 仍然成立，但在 Pure Muon 直接更新输出矩阵时失效。在公开运行中，权重暴露了全部 479 个被隐藏的步骤，盲读时在 94% 的配对中指出被奖励的回答，而在模仿模型上接近随机。在未打开的 120B 运行的密封测试中，被告知去哪里看时，权重揭穿 200 份伪造日志中的 194 份，事后调过的文本评判揭穿 192 份，保留权重隐私的 25 kB 一位摘要仍揭穿 193 份。没有提示时，120B 上的搜索失败；但在十二次在线运行中，另一个读取权重残差的语言模型能把隐藏行为规则与干净运行分开，并在没有干净误报的情况下用英文 说出六条中的三条。使用 LoRA 时，缺失步骤看不出来，但奖励仍能看出，可以从中点副本或对日志的一次遍历得到。作者结论：权重可以反驳日志，不能证明日志属实。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都读取检查点，但本文审计的是强化学习实际奖励，不折进。深耕候选，score 4，inbox。建议核心词「reward auditing」。本轮不查 Trends，不设 shortlisted。",
+            "en": "30 Dec morning: arXiv 2612.45376, RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded (Ely Sheikh; https://arxiv.org/abs/2612.45376; code https://github.com/ely2ba/rl-can-be-unscrambled). Collector note: developers say what their models were rewarded for, and outsiders have to take that on trust; the log can also be lost, incomplete or wrong. The author argues that copies saved during reinforcement learning hold a second record that can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down if below, so the responses can be separated again to see what was really rewarded. Clearest case: four 30B models were trained on one log claiming twelve penalties, while all, none, or half were really applied. The log cannot tell these apart; the weights got every claim right, 48 of 48. The check held on 8B math full fine-tuning across AdamW, Hybrid Muon, averaged checkpoints and PPO, and broke when Pure Muon updated the output matrix directly. In public runs, weights gave away all 479 hidden steps and, read blind, named the rewarded response in 94% of pairs, against chance on an imitation model. In a sealed test on an unopened 120B run, weights exposed 194 of 200 falsified logs when told where to look, a text judge tuned afterwards exposed 192, and a 25 kB one-bit digest that keeps weights private still exposed 193. Without a hint the 120B search failed, yet on twelve online runs a separate language model reading weight residuals separated hidden behavioral rules from clean runs and stated three of six in plain English with no clean false alarms. With LoRA, missing steps do not show, yet rewards do, from a midpoint copy or one pass over the log. The author concludes that weights can contradict a log, not prove it. Numbers are author-reported; full text not read. Compared with t1393 (checkpoint jitter): both read checkpoints, but this paper audits what reinforcement learning actually rewarded, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'reward auditing'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.45376",
+              "title": "arXiv 2612.45376《RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded》（Ely Sheikh）：比较强化学习前后的检查点权重，反推训练实际奖励了哪些回答，并用来揭穿不实的训练日志；作者称在四个 30B 模型上权重对 48 条日志主张全部判断正确，也指出权重只能反驳日志，不能证明日志属实（作者自报）",
+              "brief": {
+                "zh": "12-30 上午：arXiv 2612.45376《RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded》（Ely Sheikh；https://arxiv.org/abs/2612.45376；代码 https://github.com/ely2ba/rl-can-be-unscrambled）。采集备注：开发者会说明模型因何被奖励，外部只能相信其说法，日志也可能丢失、不全或有误。作者认为强化学习期间保存的副本是另一份记录，可以拆开。两次副本之间，训练把成千上万条回答混进一次权重变化；每条被训练的回答若得分高于平均，会推高其用词，低于平均则压低，因此可以再分开，看出实际奖励了什么。最清楚的例子：作者训练四个 30B 模型，日志都声称有十二项惩罚，实际分别全部施加、全部不施加或施加一半。日志无法区分这三种情况，权重对 48 条主张全部判断正确。该检查在 8B 数学全量微调上，跨 AdamW、Hybrid Muon、平均检查点和 PPO 仍然成立，但在 Pure Muon 直接更新输出矩阵时失效。在公开运行中，权重暴露了全部 479 个被隐藏的步骤，盲读时在 94% 的配对中指出被奖励的回答，而在模仿模型上接近随机。在未打开的 120B 运行的密封测试中，被告知去哪里看时，权重揭穿 200 份伪造日志中的 194 份，事后调过的文本评判揭穿 192 份，保留权重隐私的 25 kB 一位摘要仍揭穿 193 份。没有提示时，120B 上的搜索失败；但在十二次在线运行中，另一个读取权重残差的语言模型能把隐藏行为规则与干净运行分开，并在没有干净误报的情况下用英文 说出六条中的三条。使用 LoRA 时，缺失步骤看不出来，但奖励仍能看出，可以从中点副本或对日志的一次遍历得到。作者结论：权重可以反驳日志，不能证明日志属实。数字均为作者自报，本轮未读全文。对照 t1393（checkpoint jitter），都读取检查点，但本文审计的是强化学习实际奖励，不折进。深耕候选，score 4，inbox。建议核心词「reward auditing」。本轮不查 Trends，不设 shortlisted。",
+                "en": "30 Dec morning: arXiv 2612.45376, RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded (Ely Sheikh; https://arxiv.org/abs/2612.45376; code https://github.com/ely2ba/rl-can-be-unscrambled). Collector note: developers say what their models were rewarded for, and outsiders have to take that on trust; the log can also be lost, incomplete or wrong. The author argues that copies saved during reinforcement learning hold a second record that can be unscrambled. Between two copies, training mixes thousands of responses into one weight change. Each trained response pushes its words up if it scored above average and down if below, so the responses can be separated again to see what was really rewarded. Clearest case: four 30B models were trained on one log claiming twelve penalties, while all, none, or half were really applied. The log cannot tell these apart; the weights got every claim right, 48 of 48. The check held on 8B math full fine-tuning across AdamW, Hybrid Muon, averaged checkpoints and PPO, and broke when Pure Muon updated the output matrix directly. In public runs, weights gave away all 479 hidden steps and, read blind, named the rewarded response in 94% of pairs, against chance on an imitation model. In a sealed test on an unopened 120B run, weights exposed 194 of 200 falsified logs when told where to look, a text judge tuned afterwards exposed 192, and a 25 kB one-bit digest that keeps weights private still exposed 193. Without a hint the 120B search failed, yet on twelve online runs a separate language model reading weight residuals separated hidden behavioral rules from clean runs and stated three of six in plain English with no clean false alarms. With LoRA, missing steps do not show, yet rewards do, from a midpoint copy or one pass over the log. The author concludes that weights can contradict a log, not prove it. Numbers are author-reported; full text not read. Compared with t1393 (checkpoint jitter): both read checkpoints, but this paper audits what reinforcement learning actually rewarded, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'reward auditing'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.45376"
+          ]
+        },
+        {
+          "id": "t1405",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.44839《Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries》（Yiderigun Borjigin、Christian J. Cyron、Roland Aydin）：模型被判定答错后重试时，只给上一次的最终回答和错误提示，作者称能改正 27% 的错误；再附上之前的推理过程，改正率降到 8%，附上另一道题的推理也会降到同样程度（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-30 上午：arXiv 2612.44839《Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries》（Yiderigun Borjigin、Christian J. Cyron、Roland Aydin；https://arxiv.org/abs/2612.44839；代码 https://github.com/Ydrg9989/retry-prompt）。采集备注：语言模型在验证器判定第一次尝试不正确后，常被要求再试一次。推理模型的一次尝试有两部分：推理过程，以及给出答案的最终回答。重试时该不该看到推理？它可能帮助找到错误，也可能把模型拉回错误答案。作者只改变重试提示展示的内容，使用开放权重模型，题目包括数学、选择题和逻辑题。只展示最终回答并注明该尝试被判定不正确时，推理模型改正了 27% 的错误尝试。加上推理后，这一比例降到 8%。另一道题的推理也会降到同样程度，而同样长度的无关文本降得较少。推理在最多三次重试中都会妨碍改正；五个模型中有三个在推理留在对话历史里时也如此。当一次正确尝试被错误地判定为不正确时，推理反而有帮助：重试保留正确答案的比例为 90%，只给最终回答时为 82%，只给答案时为 65%。作者测试的真实验证器大多拒绝得对，因此失去的改正多于这一收益。结论是，根据上一次尝试构造的重试提示不应展示推理。数字均为作者自报，本轮未读全文。对照 t1402（verifier feedback），都涉及验证器判定后的修正，但本文比较的是重试提示是否展示推理，不折进。深耕候选，score 4，inbox。建议核心词「self-correction」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-30 上午：arXiv 2612.44839《Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries》（Yiderigun Borjigin、Christian J. Cyron、Roland Aydin；https://arxiv.org/abs/2612.44839；代码 https://github.com/Ydrg9989/retry-prompt）。采集备注：语言模型在验证器判定第一次尝试不正确后，常被要求再试一次。推理模型的一次尝试有两部分：推理过程，以及给出答案的最终回答。重试时该不该看到推理？它可能帮助找到错误，也可能把模型拉回错误答案。作者只改变重试提示展示的内容，使用开放权重模型，题目包括数学、选择题和逻辑题。只展示最终回答并注明该尝试被判定不正确时，推理模型改正了 27% 的错误尝试。加上推理后，这一比例降到 8%。另一道题的推理也会降到同样程度，而同样长度的无关文本降得较少。推理在最多三次重试中都会妨碍改正；五个模型中有三个在推理留在对话历史里时也如此。当一次正确尝试被错误地判定为不正确时，推理反而有帮助：重试保留正确答案的比例为 90%，只给最终回答时为 82%，只给答案时为 65%。作者测试的真实验证器大多拒绝得对，因此失去的改正多于这一收益。结论是，根据上一次尝试构造的重试提示不应展示推理。数字均为作者自报，本轮未读全文。对照 t1402（verifier feedback），都涉及验证器判定后的修正，但本文比较的是重试提示是否展示推理，不折进。深耕候选，score 4，inbox。建议核心词「self-correction」。本轮不查 Trends，不设 shortlisted。",
+            "en": "30 Dec morning: arXiv 2612.44839, Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries (Yiderigun Borjigin, Christian J. Cyron, Roland Aydin; https://arxiv.org/abs/2612.44839; code https://github.com/Ydrg9989/retry-prompt). Collector note: language models are often asked to try again after a verifier judges the first attempt incorrect. A reasoning model's attempt has two parts: the reasoning, and the final response that gives the answer. Should the retry see the reasoning? It could help find the mistake, or pull the model back to the wrong answer. The authors vary only what the retry prompt shows, using open-weight models on math, multiple-choice and logic problems. Reasoning models fix 27% of wrong attempts when shown the final response and a note that the attempt was judged incorrect. Adding the reasoning lowers this share to 8%. Reasoning for another problem lowers it as much, while unrelated text of the same length lowers it less. The reasoning also hinders correction across up to three retries and, for three of five models, when kept in the chat history. It does help when a correct attempt is wrongly judged incorrect: retries keep the correct answer 90% of the time, against 82% with the final response and 65% with only the answer. With the real verifiers tested, most rejections are right, so lost fixes outweigh this gain. The conclusion is that retry prompts built from the attempt should not show the reasoning. Numbers are author-reported; full text not read. Compared with t1402 (verifier feedback): both concern correction after a verifier judgment, but this paper asks whether the retry should see the reasoning, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'self-correction'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.44839",
+              "title": "arXiv 2612.44839《Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries》（Yiderigun Borjigin、Christian J. Cyron、Roland Aydin）：模型被判定答错后重试时，只给上一次的最终回答和错误提示，作者称能改正 27% 的错误；再附上之前的推理过程，改正率降到 8%，附上另一道题的推理也会降到同样程度（作者自报）",
+              "brief": {
+                "zh": "12-30 上午：arXiv 2612.44839《Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries》（Yiderigun Borjigin、Christian J. Cyron、Roland Aydin；https://arxiv.org/abs/2612.44839；代码 https://github.com/Ydrg9989/retry-prompt）。采集备注：语言模型在验证器判定第一次尝试不正确后，常被要求再试一次。推理模型的一次尝试有两部分：推理过程，以及给出答案的最终回答。重试时该不该看到推理？它可能帮助找到错误，也可能把模型拉回错误答案。作者只改变重试提示展示的内容，使用开放权重模型，题目包括数学、选择题和逻辑题。只展示最终回答并注明该尝试被判定不正确时，推理模型改正了 27% 的错误尝试。加上推理后，这一比例降到 8%。另一道题的推理也会降到同样程度，而同样长度的无关文本降得较少。推理在最多三次重试中都会妨碍改正；五个模型中有三个在推理留在对话历史里时也如此。当一次正确尝试被错误地判定为不正确时，推理反而有帮助：重试保留正确答案的比例为 90%，只给最终回答时为 82%，只给答案时为 65%。作者测试的真实验证器大多拒绝得对，因此失去的改正多于这一收益。结论是，根据上一次尝试构造的重试提示不应展示推理。数字均为作者自报，本轮未读全文。对照 t1402（verifier feedback），都涉及验证器判定后的修正，但本文比较的是重试提示是否展示推理，不折进。深耕候选，score 4，inbox。建议核心词「self-correction」。本轮不查 Trends，不设 shortlisted。",
+                "en": "30 Dec morning: arXiv 2612.44839, Showing the Reasoning Hinders Correction: What a Language Model Should See When It Retries (Yiderigun Borjigin, Christian J. Cyron, Roland Aydin; https://arxiv.org/abs/2612.44839; code https://github.com/Ydrg9989/retry-prompt). Collector note: language models are often asked to try again after a verifier judges the first attempt incorrect. A reasoning model's attempt has two parts: the reasoning, and the final response that gives the answer. Should the retry see the reasoning? It could help find the mistake, or pull the model back to the wrong answer. The authors vary only what the retry prompt shows, using open-weight models on math, multiple-choice and logic problems. Reasoning models fix 27% of wrong attempts when shown the final response and a note that the attempt was judged incorrect. Adding the reasoning lowers this share to 8%. Reasoning for another problem lowers it as much, while unrelated text of the same length lowers it less. The reasoning also hinders correction across up to three retries and, for three of five models, when kept in the chat history. It does help when a correct attempt is wrongly judged incorrect: retries keep the correct answer 90% of the time, against 82% with the final response and 65% with only the answer. With the real verifiers tested, most rejections are right, so lost fixes outweigh this gain. The conclusion is that retry prompts built from the attempt should not show the reasoning. Numbers are author-reported; full text not read. Compared with t1402 (verifier feedback): both concern correction after a verifier judgment, but this paper asks whether the retry should see the reasoning, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'self-correction'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.44839"
+          ]
+        },
+        {
+          "id": "t1412",
+          "theme": "other",
+          "title": {
+            "zh": "LessWrong 实验「Do language models report what they actually want」（2026-12-29）：作者让 Gemma-3-27B 在 150 组任务中分别说出更喜欢哪个任务、并实际选择执行哪个任务；沿偏好方向做内部干预后，口头偏好和实际选择同时翻转的比例超过 80%，随机方向干预则低于 10%（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-30 上午：LessWrong 实验「Do language models report what they actually want」（2026-12-29 09:04 CST，一手；https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want；由 TLDR AI 12-29 首次带入本线）。采集备注：作者让 Gemma-3-27B 在 150 组任务中，分别说出更喜欢哪个任务、并实际选择执行哪个任务。未干预时，口头陈述与实际选择的一致率超过 75%。沿已有研究提出的偏好方向进行内部干预后，两者同时翻转的比例超过 80%，随机方向干预则低于 10%。从负向到正向干预，模型声称喜欢被推向任务的比例从 4% 升至 99%，实际执行比例从 20% 升至 98%；模型还常重写理由，为干预后的选择辩护。限制：作者个人进行中的研究，仅测试一个模型。数字均为作者自报，本轮未读原文。对照 t1391（Llama-3.3-70B 否认知道答案时内部激活仍暴露知情），前者关注口头偏好与行为是否同源，模型和问题都不同，不折进。深耕候选，score 4，inbox。建议核心词「stated preferences」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-30 上午：LessWrong 实验「Do language models report what they actually want」（2026-12-29 09:04 CST，一手；https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want；由 TLDR AI 12-29 首次带入本线）。采集备注：作者让 Gemma-3-27B 在 150 组任务中，分别说出更喜欢哪个任务、并实际选择执行哪个任务。未干预时，口头陈述与实际选择的一致率超过 75%。沿已有研究提出的偏好方向进行内部干预后，两者同时翻转的比例超过 80%，随机方向干预则低于 10%。从负向到正向干预，模型声称喜欢被推向任务的比例从 4% 升至 99%，实际执行比例从 20% 升至 98%；模型还常重写理由，为干预后的选择辩护。限制：作者个人进行中的研究，仅测试一个模型。数字均为作者自报，本轮未读原文。对照 t1391（Llama-3.3-70B 否认知道答案时内部激活仍暴露知情），前者关注口头偏好与行为是否同源，模型和问题都不同，不折进。深耕候选，score 4，inbox。建议核心词「stated preferences」。本轮不查 Trends，不设 shortlisted。",
+            "en": "30 Dec morning: LessWrong experiment 'Do language models report what they actually want' (29 Dec 2026 09:04 CST, first-party; https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want; first brought into this line by TLDR AI of 29 Dec). Collector note: the author had Gemma-3-27B, across 150 task pairs, say which task it preferred and also choose which task to carry out. Without intervention, stated preference and actual choice agreed more than 75% of the time. After an internal intervention along a preference direction from earlier research, both flipped together more than 80% of the time, while a random-direction intervention did so less than 10% of the time. From negative to positive intervention, the share of times the model said it liked the pushed task rose from 4% to 99%, and the share of times it actually carried that task out rose from 20% to 98%; the model also often rewrote its reasons to defend the post-intervention choice. Limits: an individual's ongoing research, tested on one model only. Numbers are author-reported; original not read. Compared with t1391 (Llama-3.3-70B activations still revealing knowledge when the model denied knowing the answer): that item is about hidden knowledge, while this one asks whether stated preference and behavior share a source, on a different model, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'stated preferences'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want",
+              "title": "LessWrong 实验「Do language models report what they actually want」（2026-12-29）：作者让 Gemma-3-27B 在 150 组任务中分别说出更喜欢哪个任务、并实际选择执行哪个任务；沿偏好方向做内部干预后，口头偏好和实际选择同时翻转的比例超过 80%，随机方向干预则低于 10%（作者自报）",
+              "brief": {
+                "zh": "12-30 上午：LessWrong 实验「Do language models report what they actually want」（2026-12-29 09:04 CST，一手；https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want；由 TLDR AI 12-29 首次带入本线）。采集备注：作者让 Gemma-3-27B 在 150 组任务中，分别说出更喜欢哪个任务、并实际选择执行哪个任务。未干预时，口头陈述与实际选择的一致率超过 75%。沿已有研究提出的偏好方向进行内部干预后，两者同时翻转的比例超过 80%，随机方向干预则低于 10%。从负向到正向干预，模型声称喜欢被推向任务的比例从 4% 升至 99%，实际执行比例从 20% 升至 98%；模型还常重写理由，为干预后的选择辩护。限制：作者个人进行中的研究，仅测试一个模型。数字均为作者自报，本轮未读原文。对照 t1391（Llama-3.3-70B 否认知道答案时内部激活仍暴露知情），前者关注口头偏好与行为是否同源，模型和问题都不同，不折进。深耕候选，score 4，inbox。建议核心词「stated preferences」。本轮不查 Trends，不设 shortlisted。",
+                "en": "30 Dec morning: LessWrong experiment 'Do language models report what they actually want' (29 Dec 2026 09:04 CST, first-party; https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want; first brought into this line by TLDR AI of 29 Dec). Collector note: the author had Gemma-3-27B, across 150 task pairs, say which task it preferred and also choose which task to carry out. Without intervention, stated preference and actual choice agreed more than 75% of the time. After an internal intervention along a preference direction from earlier research, both flipped together more than 80% of the time, while a random-direction intervention did so less than 10% of the time. From negative to positive intervention, the share of times the model said it liked the pushed task rose from 4% to 99%, and the share of times it actually carried that task out rose from 20% to 98%; the model also often rewrote its reasons to defend the post-intervention choice. Limits: an individual's ongoing research, tested on one model only. Numbers are author-reported; original not read. Compared with t1391 (Llama-3.3-70B activations still revealing knowledge when the model denied knowing the answer): that item is about hidden knowledge, while this one asks whether stated preference and behavior share a source, on a different model, so it is not folded. Deep candidate, score 4, inbox. Suggested core term 'stated preferences'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want"
+          ]
+        },
+        {
+          "id": "t1414",
+          "theme": "product-news",
+          "title": {
+            "zh": "MIT 的 Andrew Sutherland 独立复核匿名 AI 辅助的 Langlands GLₙ Lean 证明（页面 2026-12-29 23:31 CST 更新）：对 constantterm/gln 的 commit 2e2c0bfdd88e，8 项检查中 5 项通过，官方 comparator 仍在运行，尚无拒绝（Sutherland 验证页）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-30 上午：MIT Andrew Sutherland 验证页（2026-12-29 23:31 CST 更新，一手；https://math.mit.edu/~drew/gln/；由 The Decoder 12-30 发现）。采集备注：匿名作者在 constantterm/gln 发布声称用 AI 辅助完成的 Lean 证明，涉及数域上 GLₙ 的 Langlands 互反律等结果。Sutherland 对 commit 2e2c0bfdd88e 做独立检查：该库有 129,496 个 Lean 文件、18,164,373 行代码，挑战文件含 3,858 条定理。8 项检查中 5 项通过，官方 comparator 仍在运行，con-ron 的 2 项检查因导出文件过大（99.7 GB）未给出结论，没有任何拒绝；Lean paranoid 在 12-29 23:27 CST 通过。检查只针对作者挑战文件中的陈述，这些陈述基于 Mathlib 自定义了 37,779 行内容，是否准确表达所声称的数学命题仍需另行人工审阅。关于作者身份的推测未经证实。数字为验证页记录，本轮未读原文。判断：t1319 是 12-19 的弱 BSD 秩部分，已 published；t1392 是 12-27 公开的强 BSD 及其独立复核；t1255 是 Sutherland 对 Alpöge abc 等 Lean 证明的检查。本条是 Langlands GLₙ，定理和证明库都不同，单独建行并交叉引用 t1319、t1392、t1255，不折进。深耕候选，score 4，inbox。建议核心词「Langlands」。formal verification 在禁测词之列，不建议。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-30 上午：MIT Andrew Sutherland 验证页（2026-12-29 23:31 CST 更新，一手；https://math.mit.edu/~drew/gln/；由 The Decoder 12-30 发现）。采集备注：匿名作者在 constantterm/gln 发布声称用 AI 辅助完成的 Lean 证明，涉及数域上 GLₙ 的 Langlands 互反律等结果。Sutherland 对 commit 2e2c0bfdd88e 做独立检查：该库有 129,496 个 Lean 文件、18,164,373 行代码，挑战文件含 3,858 条定理。8 项检查中 5 项通过，官方 comparator 仍在运行，con-ron 的 2 项检查因导出文件过大（99.7 GB）未给出结论，没有任何拒绝；Lean paranoid 在 12-29 23:27 CST 通过。检查只针对作者挑战文件中的陈述，这些陈述基于 Mathlib 自定义了 37,779 行内容，是否准确表达所声称的数学命题仍需另行人工审阅。关于作者身份的推测未经证实。数字为验证页记录，本轮未读原文。判断：t1319 是 12-19 的弱 BSD 秩部分，已 published；t1392 是 12-27 公开的强 BSD 及其独立复核；t1255 是 Sutherland 对 Alpöge abc 等 Lean 证明的检查。本条是 Langlands GLₙ，定理和证明库都不同，单独建行并交叉引用 t1319、t1392、t1255，不折进。深耕候选，score 4，inbox。建议核心词「Langlands」。formal verification 在禁测词之列，不建议。本轮不查 Trends，不设 shortlisted。",
+            "en": "30 Dec morning: MIT Andrew Sutherland verification page (updated 29 Dec 2026 23:31 CST, first-party; https://math.mit.edu/~drew/gln/; found by The Decoder on 30 Dec). Collector note: an anonymous author published a Lean proof on constantterm/gln, claimed to be AI-assisted, covering results including Langlands reciprocity for GL_n over number fields. Sutherland independently checked commit 2e2c0bfdd88e: the library has 129,496 Lean files and 18,164,373 lines of code, and the challenge files contain 3,858 theorems. Of 8 checks, 5 passed, the official comparator is still running, and 2 con-ron checks reached no conclusion because the export is too large (99.7 GB); there has been no rejection. Lean paranoid passed at 23:27 CST on 29 Dec. The checks address only the statements in the author's challenge files, which add 37,779 lines of custom content on top of Mathlib, and whether those statements accurately express the claimed mathematics still needs separate human review. Speculation about the author's identity is unconfirmed. Figures are as recorded on the verification page; original not read. Call: t1319 is the 19 Dec weak BSD rank result, already published; t1392 is the strong BSD released on 27 Dec and its independent check; t1255 is Sutherland's check of Alpoge's abc and related Lean proofs. This item is Langlands GL_n, a different theorem and a different proof library, so it gets its own row with cross-references to t1319, t1392 and t1255, and is not folded. Deep candidate, score 4, inbox. Suggested core term 'Langlands'. formal verification is on the never-test list, so it is not suggested. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "media",
+              "url": "https://math.mit.edu/~drew/gln/",
+              "title": "MIT 的 Andrew Sutherland 独立复核匿名 AI 辅助的 Langlands GLₙ Lean 证明（页面 2026-12-29 23:31 CST 更新）：对 constantterm/gln 的 commit 2e2c0bfdd88e，8 项检查中 5 项通过，官方 comparator 仍在运行，尚无拒绝（Sutherland 验证页）",
+              "brief": {
+                "zh": "12-30 上午：MIT Andrew Sutherland 验证页（2026-12-29 23:31 CST 更新，一手；https://math.mit.edu/~drew/gln/；由 The Decoder 12-30 发现）。采集备注：匿名作者在 constantterm/gln 发布声称用 AI 辅助完成的 Lean 证明，涉及数域上 GLₙ 的 Langlands 互反律等结果。Sutherland 对 commit 2e2c0bfdd88e 做独立检查：该库有 129,496 个 Lean 文件、18,164,373 行代码，挑战文件含 3,858 条定理。8 项检查中 5 项通过，官方 comparator 仍在运行，con-ron 的 2 项检查因导出文件过大（99.7 GB）未给出结论，没有任何拒绝；Lean paranoid 在 12-29 23:27 CST 通过。检查只针对作者挑战文件中的陈述，这些陈述基于 Mathlib 自定义了 37,779 行内容，是否准确表达所声称的数学命题仍需另行人工审阅。关于作者身份的推测未经证实。数字为验证页记录，本轮未读原文。判断：t1319 是 12-19 的弱 BSD 秩部分，已 published；t1392 是 12-27 公开的强 BSD 及其独立复核；t1255 是 Sutherland 对 Alpöge abc 等 Lean 证明的检查。本条是 Langlands GLₙ，定理和证明库都不同，单独建行并交叉引用 t1319、t1392、t1255，不折进。深耕候选，score 4，inbox。建议核心词「Langlands」。formal verification 在禁测词之列，不建议。本轮不查 Trends，不设 shortlisted。",
+                "en": "30 Dec morning: MIT Andrew Sutherland verification page (updated 29 Dec 2026 23:31 CST, first-party; https://math.mit.edu/~drew/gln/; found by The Decoder on 30 Dec). Collector note: an anonymous author published a Lean proof on constantterm/gln, claimed to be AI-assisted, covering results including Langlands reciprocity for GL_n over number fields. Sutherland independently checked commit 2e2c0bfdd88e: the library has 129,496 Lean files and 18,164,373 lines of code, and the challenge files contain 3,858 theorems. Of 8 checks, 5 passed, the official comparator is still running, and 2 con-ron checks reached no conclusion because the export is too large (99.7 GB); there has been no rejection. Lean paranoid passed at 23:27 CST on 29 Dec. The checks address only the statements in the author's challenge files, which add 37,779 lines of custom content on top of Mathlib, and whether those statements accurately express the claimed mathematics still needs separate human review. Speculation about the author's identity is unconfirmed. Figures are as recorded on the verification page; original not read. Call: t1319 is the 19 Dec weak BSD rank result, already published; t1392 is the strong BSD released on 27 Dec and its independent check; t1255 is Sutherland's check of Alpoge's abc and related Lean proofs. This item is Langlands GL_n, a different theorem and a different proof library, so it gets its own row with cross-references to t1319, t1392 and t1255, and is not folded. Deep candidate, score 4, inbox. Suggested core term 'Langlands'. formal verification is on the never-test list, so it is not suggested. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "media"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://math.mit.edu/~drew/gln/"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-29T16:00:00+08:00",
       "label": {
