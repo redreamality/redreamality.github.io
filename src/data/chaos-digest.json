@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:04:13+08:00",
+  "updatedAt": "2026-12-31T16:04:34+08:00",
   "timezone": "Asia/Shanghai",
   "themes": [
     "models",
@@ -15,11 +15,255 @@
     "coding-tools": 0,
     "agents-oss": 0,
     "security": 0,
-    "research": 15,
+    "research": 21,
     "product-news": 3,
     "other": 5
   },
   "hours": [
+    {
+      "hourStart": "2026-12-31T16:00:00+08:00",
+      "label": {
+        "zh": "12月31日 16:00",
+        "en": "Dec 31 16:00",
+        "ja": "12月31日 16:00"
+      },
+      "items": [
+        {
+          "id": "t1430",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.47381《Causal Mask in One Neuron》（Bin Hu）：去掉预训练语言模型的因果掩码会显著增加下一 token 损失；作者发现，只要在任意一个内部位置固定单个前馈神经元，在注意力仍完全双向的情况下，就能找回大部分损失增幅，14 个预训练模型上恢复超出部分损失的中位数超过 85%（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.47381《Causal Mask in One Neuron》（Bin Hu；https://arxiv.org/abs/2612.47381）。采集备注：去掉预训练语言模型的因果掩码，即使最后一个位置已经能看到整个前缀，也可能显著增加下一 token 损失。作者发现，让任意一个内部 token 在每一层只注意自己，甚至只编辑该位置的单个前馈神经元，就能逆转其中大部分增幅。这个神经元及其激活值只用单 token 输入即可确定。在同一位置把该神经元设为这个固定值，在不加 BOS token、注意力仍完全双向的情况下，14 个预训练模型上恢复超出部分损失的中位数超过 85%。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「causal mask」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.47381《Causal Mask in One Neuron》（Bin Hu；https://arxiv.org/abs/2612.47381）。采集备注：去掉预训练语言模型的因果掩码，即使最后一个位置已经能看到整个前缀，也可能显著增加下一 token 损失。作者发现，让任意一个内部 token 在每一层只注意自己，甚至只编辑该位置的单个前馈神经元，就能逆转其中大部分增幅。这个神经元及其激活值只用单 token 输入即可确定。在同一位置把该神经元设为这个固定值，在不加 BOS token、注意力仍完全双向的情况下，14 个预训练模型上恢复超出部分损失的中位数超过 85%。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「causal mask」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.47381, Causal Mask in One Neuron (Bin Hu; https://arxiv.org/abs/2612.47381). Collector note: removing the causal mask from a pre-trained language model can sharply increase next-token loss even though the last position already sees the entire prefix. The author finds that much of this increase can be reversed by letting one arbitrarily chosen interior token attend only to itself in every layer, or even by editing a single feedforward neuron at that position. This neuron and its activation value can be identified using only single-token inputs. Setting the neuron to this fixed value at the same position recovers a median of over 85% of the excess loss across 14 pre-trained models without an added BOS token, while attention remains fully bidirectional. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'causal mask'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.47381",
+              "title": "arXiv 2612.47381《Causal Mask in One Neuron》（Bin Hu）：去掉预训练语言模型的因果掩码会显著增加下一 token 损失；作者发现，只要在任意一个内部位置固定单个前馈神经元，在注意力仍完全双向的情况下，就能找回大部分损失增幅，14 个预训练模型上恢复超出部分损失的中位数超过 85%（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.47381《Causal Mask in One Neuron》（Bin Hu；https://arxiv.org/abs/2612.47381）。采集备注：去掉预训练语言模型的因果掩码，即使最后一个位置已经能看到整个前缀，也可能显著增加下一 token 损失。作者发现，让任意一个内部 token 在每一层只注意自己，甚至只编辑该位置的单个前馈神经元，就能逆转其中大部分增幅。这个神经元及其激活值只用单 token 输入即可确定。在同一位置把该神经元设为这个固定值，在不加 BOS token、注意力仍完全双向的情况下，14 个预训练模型上恢复超出部分损失的中位数超过 85%。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「causal mask」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.47381, Causal Mask in One Neuron (Bin Hu; https://arxiv.org/abs/2612.47381). Collector note: removing the causal mask from a pre-trained language model can sharply increase next-token loss even though the last position already sees the entire prefix. The author finds that much of this increase can be reversed by letting one arbitrarily chosen interior token attend only to itself in every layer, or even by editing a single feedforward neuron at that position. This neuron and its activation value can be identified using only single-token inputs. Setting the neuron to this fixed value at the same position recovers a median of over 85% of the excess loss across 14 pre-trained models without an added BOS token, while attention remains fully bidirectional. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'causal mask'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.47381"
+          ]
+        },
+        {
+          "id": "t1431",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.47326《LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction》（Yuefei Chen 等）：论文提出 protagonist bias，发现 LLM 抽取知识图谱时会系统性漏掉配角实体之间的关系，而更偏好与文档中出现最多的「主角」相关的关系；按频率或置信度采样、投票反而会放大这种偏差（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.47326《LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction》（Yuefei Chen、Tao Jiang、Eric Chen、Bryan Tor、Xiaodong Lin、Ruixiang Tang；https://arxiv.org/abs/2612.47326）。采集备注：大语言模型已成为从科学文献构建知识图谱的常用工具，但得到的图仍远非完整和准确，采样和投票等常见补救默认把抽取错误当作独立噪声。作者通过跨语料错误分析、反事实实验和机制分析表明，这些错误是有结构的：文档中配角实体之间的关系，抽取效果系统性地差于涉及出现最多的实体、即主角的关系。作者把原因追溯到实体在文档中的角色，包括它是否出现在标题、提及频率和上下文。这个角色而不只是陈述关系的那句话，会影响模型是否为它打开一条关系，并抬高模型置信度，因此按频率或置信度做选择会强化这种偏差。作者因此把提出关系和选择关系分开：一个以证据为锚的抽取器逐句重读文档并提出候选，选择器只保留有局部证据支持的候选。在 BioRED 上，这使 Qwen3.5-27B 比标准微调高 0.07 F1，并把配角实体的精确率从 0.54 提高到 0.68。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「protagonist bias」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.47326《LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction》（Yuefei Chen、Tao Jiang、Eric Chen、Bryan Tor、Xiaodong Lin、Ruixiang Tang；https://arxiv.org/abs/2612.47326）。采集备注：大语言模型已成为从科学文献构建知识图谱的常用工具，但得到的图仍远非完整和准确，采样和投票等常见补救默认把抽取错误当作独立噪声。作者通过跨语料错误分析、反事实实验和机制分析表明，这些错误是有结构的：文档中配角实体之间的关系，抽取效果系统性地差于涉及出现最多的实体、即主角的关系。作者把原因追溯到实体在文档中的角色，包括它是否出现在标题、提及频率和上下文。这个角色而不只是陈述关系的那句话，会影响模型是否为它打开一条关系，并抬高模型置信度，因此按频率或置信度做选择会强化这种偏差。作者因此把提出关系和选择关系分开：一个以证据为锚的抽取器逐句重读文档并提出候选，选择器只保留有局部证据支持的候选。在 BioRED 上，这使 Qwen3.5-27B 比标准微调高 0.07 F1，并把配角实体的精确率从 0.54 提高到 0.68。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「protagonist bias」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.47326, LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction (Yuefei Chen, Tao Jiang, Eric Chen, Bryan Tor, Xiaodong Lin, Ruixiang Tang; https://arxiv.org/abs/2612.47326). Collector note: large language models have become a common tool for building knowledge graphs from scientific literature, but the resulting graphs remain far from complete and accurate, and common remedies such as sampling and voting implicitly treat extraction errors as independent noise. Through cross-corpus error analyses, counterfactual experiments and mechanistic analyses, the authors show that these errors are structured: relations between a document's supporting entities are extracted systematically worse than those involving its most-mentioned entity, its protagonist. They trace this to the entity's document role, including its title identity, mention frequency and context. This role, not just the sentence that states the relation, shapes whether the model opens a relation with it and inflates the model's confidence, so frequency- or confidence-based selection reinforces the bias. They therefore separate proposing relations from selecting them: an evidence-anchored extractor re-reads each document sentence by sentence to propose candidates, and a selector keeps only those supported by local evidence. On BioRED, this improves Qwen3.5-27B by 0.07 F1 over standard fine-tuning and raises supporting-entity precision from 0.54 to 0.68. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'protagonist bias'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.47326",
+              "title": "arXiv 2612.47326《LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction》（Yuefei Chen 等）：论文提出 protagonist bias，发现 LLM 抽取知识图谱时会系统性漏掉配角实体之间的关系，而更偏好与文档中出现最多的「主角」相关的关系；按频率或置信度采样、投票反而会放大这种偏差（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.47326《LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction》（Yuefei Chen、Tao Jiang、Eric Chen、Bryan Tor、Xiaodong Lin、Ruixiang Tang；https://arxiv.org/abs/2612.47326）。采集备注：大语言模型已成为从科学文献构建知识图谱的常用工具，但得到的图仍远非完整和准确，采样和投票等常见补救默认把抽取错误当作独立噪声。作者通过跨语料错误分析、反事实实验和机制分析表明，这些错误是有结构的：文档中配角实体之间的关系，抽取效果系统性地差于涉及出现最多的实体、即主角的关系。作者把原因追溯到实体在文档中的角色，包括它是否出现在标题、提及频率和上下文。这个角色而不只是陈述关系的那句话，会影响模型是否为它打开一条关系，并抬高模型置信度，因此按频率或置信度做选择会强化这种偏差。作者因此把提出关系和选择关系分开：一个以证据为锚的抽取器逐句重读文档并提出候选，选择器只保留有局部证据支持的候选。在 BioRED 上，这使 Qwen3.5-27B 比标准微调高 0.07 F1，并把配角实体的精确率从 0.54 提高到 0.68。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「protagonist bias」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.47326, LLM Extractor Errors Are Not Random: Protagonist Bias in Knowledge Graph Extraction (Yuefei Chen, Tao Jiang, Eric Chen, Bryan Tor, Xiaodong Lin, Ruixiang Tang; https://arxiv.org/abs/2612.47326). Collector note: large language models have become a common tool for building knowledge graphs from scientific literature, but the resulting graphs remain far from complete and accurate, and common remedies such as sampling and voting implicitly treat extraction errors as independent noise. Through cross-corpus error analyses, counterfactual experiments and mechanistic analyses, the authors show that these errors are structured: relations between a document's supporting entities are extracted systematically worse than those involving its most-mentioned entity, its protagonist. They trace this to the entity's document role, including its title identity, mention frequency and context. This role, not just the sentence that states the relation, shapes whether the model opens a relation with it and inflates the model's confidence, so frequency- or confidence-based selection reinforces the bias. They therefore separate proposing relations from selecting them: an evidence-anchored extractor re-reads each document sentence by sentence to propose candidates, and a selector keeps only those supported by local evidence. On BioRED, this improves Qwen3.5-27B by 0.07 F1 over standard fine-tuning and raises supporting-entity precision from 0.54 to 0.68. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'protagonist bias'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.47326"
+          ]
+        },
+        {
+          "id": "t1432",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.47955《Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection》（Yuxin Zhang）：论文区分预训练数据的评分方法与实际采样区间；分数分布相对于温度的宽窄，决定采样器表现得像均匀采样、倾斜采样还是 top-k。作者称多个公开实现所采用的采样区间与论文描述不同，固定分数、只改变采样区间也会改变训练结果（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.47955《Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection》（Yuxin Zhang；https://arxiv.org/abs/2612.47955）。采集备注：基于分数的数据选择方法先给样本打分，再按温度采样或取 top-k。论文通常用分数描述这些方法，用训练出的模型评估它们。两者之间，分数分布相对于温度的宽窄，决定采样器表现得像均匀采样、倾斜采样还是 top-k，而论文并不报告属于哪一种。作者测量了四种方法公开实现的这一区间：OPUS、DSIR、QuRating 和 ODM。OPUS 几乎均匀采样，DSIR 的重要性重采样接近 top-k，QuRating 仓库文档中的命令选择精确 top-k，而其论文中的采样是中等倾斜。在 124M 参数上，固定分数、只改变采样区间会改变训练出的模型：QuRating 文档中的命令在 SlimPajama 上比论文的采样差 0.16 nats，在 FineWeb-Edu 上好 0.12 nats。处于同一均匀或 top-k 区间的规则，训练出的模型留出损失相同：DSIR 重采样与 top-k 相当，公开的 OPUS 与均匀采样相当。经典顺序采样公式给出每个留出配置所属的区间。作者因此认为，为基于分数的选择器报告的收益，应当同时报告其采样器所处的区间。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「sampling regimes」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.47955《Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection》（Yuxin Zhang；https://arxiv.org/abs/2612.47955）。采集备注：基于分数的数据选择方法先给样本打分，再按温度采样或取 top-k。论文通常用分数描述这些方法，用训练出的模型评估它们。两者之间，分数分布相对于温度的宽窄，决定采样器表现得像均匀采样、倾斜采样还是 top-k，而论文并不报告属于哪一种。作者测量了四种方法公开实现的这一区间：OPUS、DSIR、QuRating 和 ODM。OPUS 几乎均匀采样，DSIR 的重要性重采样接近 top-k，QuRating 仓库文档中的命令选择精确 top-k，而其论文中的采样是中等倾斜。在 124M 参数上，固定分数、只改变采样区间会改变训练出的模型：QuRating 文档中的命令在 SlimPajama 上比论文的采样差 0.16 nats，在 FineWeb-Edu 上好 0.12 nats。处于同一均匀或 top-k 区间的规则，训练出的模型留出损失相同：DSIR 重采样与 top-k 相当，公开的 OPUS 与均匀采样相当。经典顺序采样公式给出每个留出配置所属的区间。作者因此认为，为基于分数的选择器报告的收益，应当同时报告其采样器所处的区间。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「sampling regimes」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.47955, Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection (Yuxin Zhang; https://arxiv.org/abs/2612.47955). Collector note: score-based data selection methods choose pretraining data by scoring examples and then sampling with a temperature or taking the top k. Papers describe these methods by their scores and evaluate them by the trained models. Between the two, the score spread relative to the temperature decides whether the sampler behaves like uniform sampling, a tilt or top-k, and the papers do not report which. The author measures this regime for the released implementations of four methods: OPUS, DSIR, QuRating and ODM. OPUS samples almost uniformly, DSIR's importance resampling is close to top-k, and the command documented in QuRating's repository selects exact top-k, whereas the sampling in its paper is a moderate tilt. At 124M parameters, changing the regime with the scores held fixed changes the trained model: QuRating's documented command trains a model 0.16 nats worse than the paper's sampling on SlimPajama and 0.12 nats better on FineWeb-Edu. Rules that share the uniform or the top-k regime train models of equal held-out loss: DSIR resampling matches top-k, and released OPUS matches uniform sampling. Classical order-sampling formulas give the regime of every held-out configuration. The author concludes that a gain reported for a score-based selector should be reported together with the regime of its sampler. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'sampling regimes'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.47955",
+              "title": "arXiv 2612.47955《Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection》（Yuxin Zhang）：论文区分预训练数据的评分方法与实际采样区间；分数分布相对于温度的宽窄，决定采样器表现得像均匀采样、倾斜采样还是 top-k。作者称多个公开实现所采用的采样区间与论文描述不同，固定分数、只改变采样区间也会改变训练结果（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.47955《Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection》（Yuxin Zhang；https://arxiv.org/abs/2612.47955）。采集备注：基于分数的数据选择方法先给样本打分，再按温度采样或取 top-k。论文通常用分数描述这些方法，用训练出的模型评估它们。两者之间，分数分布相对于温度的宽窄，决定采样器表现得像均匀采样、倾斜采样还是 top-k，而论文并不报告属于哪一种。作者测量了四种方法公开实现的这一区间：OPUS、DSIR、QuRating 和 ODM。OPUS 几乎均匀采样，DSIR 的重要性重采样接近 top-k，QuRating 仓库文档中的命令选择精确 top-k，而其论文中的采样是中等倾斜。在 124M 参数上，固定分数、只改变采样区间会改变训练出的模型：QuRating 文档中的命令在 SlimPajama 上比论文的采样差 0.16 nats，在 FineWeb-Edu 上好 0.12 nats。处于同一均匀或 top-k 区间的规则，训练出的模型留出损失相同：DSIR 重采样与 top-k 相当，公开的 OPUS 与均匀采样相当。经典顺序采样公式给出每个留出配置所属的区间。作者因此认为，为基于分数的选择器报告的收益，应当同时报告其采样器所处的区间。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「sampling regimes」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.47955, Scores Are Not Selections: Sampling Regimes of Score-Based Data Selection (Yuxin Zhang; https://arxiv.org/abs/2612.47955). Collector note: score-based data selection methods choose pretraining data by scoring examples and then sampling with a temperature or taking the top k. Papers describe these methods by their scores and evaluate them by the trained models. Between the two, the score spread relative to the temperature decides whether the sampler behaves like uniform sampling, a tilt or top-k, and the papers do not report which. The author measures this regime for the released implementations of four methods: OPUS, DSIR, QuRating and ODM. OPUS samples almost uniformly, DSIR's importance resampling is close to top-k, and the command documented in QuRating's repository selects exact top-k, whereas the sampling in its paper is a moderate tilt. At 124M parameters, changing the regime with the scores held fixed changes the trained model: QuRating's documented command trains a model 0.16 nats worse than the paper's sampling on SlimPajama and 0.12 nats better on FineWeb-Edu. Rules that share the uniform or the top-k regime train models of equal held-out loss: DSIR resampling matches top-k, and released OPUS matches uniform sampling. Classical order-sampling formulas give the regime of every held-out configuration. The author concludes that a gain reported for a score-based selector should be reported together with the regime of its sampler. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'sampling regimes'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.47955"
+          ]
+        },
+        {
+          "id": "t1433",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.47999《Unsure or Undecided?》（Rian Atri）：两个来源相互矛盾时，推理模型消耗的 token 可达来源一致时的 2 到数十倍；论文区分「不确定哪个来源正确」与「没决定报告哪个值」。作者称只需指定依据哪一段作答、并不说明哪个来源正确，额外消耗就基本消失，因此主要原因是后者（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.47999《Unsure or Undecided?》（Rian Atri；https://arxiv.org/abs/2612.47999）。采集备注：推理模型在两个来源不一致时为什么思考那么久？它们可能不确定哪个来源正确，也可能还没决定报告哪个值。作者先测量冲突的代价，再只改一句提示，看什么能去掉这个代价。两段相互矛盾的 Wikipedia 段落，完成 token 是两段一致时的 2.0 到 17.9 倍。相互矛盾的构造笔记是 4.4 到 57 倍，其中一个 7B 模型经常循环直到 token 上限，倍数更高。额外消耗几乎都是推理。在 47 篇 Wikipedia 文章和四个开放模型上，指定依据哪一段作答，把冲突的代价从同一提示下一致情形的 2.9 到 17.9 倍降到 1.04 到 1.22 倍，尽管这句话并没有说哪个来源正确。再补一句称被指定的来源正确，在这些设置上并没有更好；在三个 Claude 模型上，允许报告任一值节省的量差不多。证据更支持「没决定」。但固定选择会覆盖其他本可解决冲突的文档。作者的停止规则让模型先检查这些文档，如果它们仍留下未决问题就回答 CONFLICT。在生成文档上，六个开放模型中有三个受益：它把无法解决的冲突的代价降低 46% 到 88%，在可以解决的冲突上与未加辅助的模型准确率相差不超过 7 个百分点。它在这类冲突常见时才划算；在另外三个模型上，或当第三段 Wikipedia 重复其中一个值时，并不划算。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「undecided」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.47999《Unsure or Undecided?》（Rian Atri；https://arxiv.org/abs/2612.47999）。采集备注：推理模型在两个来源不一致时为什么思考那么久？它们可能不确定哪个来源正确，也可能还没决定报告哪个值。作者先测量冲突的代价，再只改一句提示，看什么能去掉这个代价。两段相互矛盾的 Wikipedia 段落，完成 token 是两段一致时的 2.0 到 17.9 倍。相互矛盾的构造笔记是 4.4 到 57 倍，其中一个 7B 模型经常循环直到 token 上限，倍数更高。额外消耗几乎都是推理。在 47 篇 Wikipedia 文章和四个开放模型上，指定依据哪一段作答，把冲突的代价从同一提示下一致情形的 2.9 到 17.9 倍降到 1.04 到 1.22 倍，尽管这句话并没有说哪个来源正确。再补一句称被指定的来源正确，在这些设置上并没有更好；在三个 Claude 模型上，允许报告任一值节省的量差不多。证据更支持「没决定」。但固定选择会覆盖其他本可解决冲突的文档。作者的停止规则让模型先检查这些文档，如果它们仍留下未决问题就回答 CONFLICT。在生成文档上，六个开放模型中有三个受益：它把无法解决的冲突的代价降低 46% 到 88%，在可以解决的冲突上与未加辅助的模型准确率相差不超过 7 个百分点。它在这类冲突常见时才划算；在另外三个模型上，或当第三段 Wikipedia 重复其中一个值时，并不划算。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「undecided」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.47999, Unsure or Undecided? (Rian Atri; https://arxiv.org/abs/2612.47999). Collector note: why do reasoning models think for so long when two sources disagree? They may be unsure which source is right, or undecided about which value to report. The author measures what a conflict costs, then changes one prompt sentence to see what removes the cost. Two conflicting Wikipedia passages cost 2.0-17.9 times the completion tokens of two that agree. Conflicting constructed notes cost 4.4-57 times as much, and more on one 7B model that often loops until its token cap. Almost all of the extra is reasoning. On 47 Wikipedia articles and four open models, naming the passage to answer from cuts the cost of a conflict from 2.9-17.9 times that of agreement under the same prompt to 1.04-1.22 times, even though the sentence says nothing about which source is right. A sentence that also calls the named source right does no better there, and on three Claude models, allowing either value saves about as much. The evidence favors undecided. A fixed choice, however, overrides other documents that could settle the conflict. The author's stopping rule tells the model to check those documents first and to answer CONFLICT if they leave the question open. On generated documents, three of six open models gain. There, it cuts the cost of conflicts that cannot be settled by 46-88% and stays within 7 points of the unaided model's accuracy on those that can. It pays where such conflicts are common. It does not pay on the other three models, or when a third Wikipedia passage repeats one of the values. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'undecided'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.47999",
+              "title": "arXiv 2612.47999《Unsure or Undecided?》（Rian Atri）：两个来源相互矛盾时，推理模型消耗的 token 可达来源一致时的 2 到数十倍；论文区分「不确定哪个来源正确」与「没决定报告哪个值」。作者称只需指定依据哪一段作答、并不说明哪个来源正确，额外消耗就基本消失，因此主要原因是后者（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.47999《Unsure or Undecided?》（Rian Atri；https://arxiv.org/abs/2612.47999）。采集备注：推理模型在两个来源不一致时为什么思考那么久？它们可能不确定哪个来源正确，也可能还没决定报告哪个值。作者先测量冲突的代价，再只改一句提示，看什么能去掉这个代价。两段相互矛盾的 Wikipedia 段落，完成 token 是两段一致时的 2.0 到 17.9 倍。相互矛盾的构造笔记是 4.4 到 57 倍，其中一个 7B 模型经常循环直到 token 上限，倍数更高。额外消耗几乎都是推理。在 47 篇 Wikipedia 文章和四个开放模型上，指定依据哪一段作答，把冲突的代价从同一提示下一致情形的 2.9 到 17.9 倍降到 1.04 到 1.22 倍，尽管这句话并没有说哪个来源正确。再补一句称被指定的来源正确，在这些设置上并没有更好；在三个 Claude 模型上，允许报告任一值节省的量差不多。证据更支持「没决定」。但固定选择会覆盖其他本可解决冲突的文档。作者的停止规则让模型先检查这些文档，如果它们仍留下未决问题就回答 CONFLICT。在生成文档上，六个开放模型中有三个受益：它把无法解决的冲突的代价降低 46% 到 88%，在可以解决的冲突上与未加辅助的模型准确率相差不超过 7 个百分点。它在这类冲突常见时才划算；在另外三个模型上，或当第三段 Wikipedia 重复其中一个值时，并不划算。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「undecided」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.47999, Unsure or Undecided? (Rian Atri; https://arxiv.org/abs/2612.47999). Collector note: why do reasoning models think for so long when two sources disagree? They may be unsure which source is right, or undecided about which value to report. The author measures what a conflict costs, then changes one prompt sentence to see what removes the cost. Two conflicting Wikipedia passages cost 2.0-17.9 times the completion tokens of two that agree. Conflicting constructed notes cost 4.4-57 times as much, and more on one 7B model that often loops until its token cap. Almost all of the extra is reasoning. On 47 Wikipedia articles and four open models, naming the passage to answer from cuts the cost of a conflict from 2.9-17.9 times that of agreement under the same prompt to 1.04-1.22 times, even though the sentence says nothing about which source is right. A sentence that also calls the named source right does no better there, and on three Claude models, allowing either value saves about as much. The evidence favors undecided. A fixed choice, however, overrides other documents that could settle the conflict. The author's stopping rule tells the model to check those documents first and to answer CONFLICT if they leave the question open. On generated documents, three of six open models gain. There, it cuts the cost of conflicts that cannot be settled by 46-88% and stays within 7 points of the unaided model's accuracy on those that can. It pays where such conflicts are common. It does not pay on the other three models, or when a third Wikipedia passage repeats one of the values. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'undecided'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.47999"
+          ]
+        },
+        {
+          "id": "t1436",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.45484，AWS 免训练三级路由：论文提出依次使用语义检索、交叉编码器重排和 LLM 选择的三阶段流程；在来自 AWS Support 生产流量、含 1,200 多个子 agent 的内部数据集上，作者称较小的 Haiku 4.5 达到与 Opus 4.8 相当的路由表现，成本约为 Opus 的 10%（作者自报）",
+            "en": "",
+            "ja": ""
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.45484，AWS（2026-12-29 03:44 CST，一手；https://arxiv.org/abs/2612.45484；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究多 agent 系统中的大规模路由问题：子 agent、工具或技能很多时，全部列入函数调用接口或提示词会受上下文长度、注意力和延迟、成本限制。作者提出免训练的三阶段流程，依次使用语义检索、交叉编码器重排和 LLM 选择，均采用现成模型。在来自 AWS Support 生产流量的内部数据集（1,200 多个子 agent）上，较小的 Haiku 4.5 达到与 Opus 4.8 相当的路由表现，成本仅为 Opus 的 10%。在包含 9,700 多个子 agent 的公开基准上，该方法与微调模型表现相当。AINews 补充称，候选名单宜保持在 100–200 个；扩展到 1,000 个打乱顺序的候选时，Haiku 的召回率降至 65%。数字均为作者或转述自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「agent routing」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.45484，AWS（2026-12-29 03:44 CST，一手；https://arxiv.org/abs/2612.45484；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究多 agent 系统中的大规模路由问题：子 agent、工具或技能很多时，全部列入函数调用接口或提示词会受上下文长度、注意力和延迟、成本限制。作者提出免训练的三阶段流程，依次使用语义检索、交叉编码器重排和 LLM 选择，均采用现成模型。在来自 AWS Support 生产流量的内部数据集（1,200 多个子 agent）上，较小的 Haiku 4.5 达到与 Opus 4.8 相当的路由表现，成本仅为 Opus 的 10%。在包含 9,700 多个子 agent 的公开基准上，该方法与微调模型表现相当。AINews 补充称，候选名单宜保持在 100–200 个；扩展到 1,000 个打乱顺序的候选时，Haiku 的召回率降至 65%。数字均为作者或转述自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「agent routing」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.45484, AWS (29 Dec 2026 03:44 CST, first-party; https://arxiv.org/abs/2612.45484; first brought into this line by Latent Space AINews of 31 Dec). Collector note: the paper studies large-scale routing in multi-agent systems. When there are many sub-agents, tools or skills, listing all of them in a function-calling interface or prompt runs into context length, attention, latency and cost limits. The authors propose a training-free three-stage pipeline that uses semantic retrieval, cross-encoder reranking and LLM selection, all with off-the-shelf models. On an internal dataset from AWS Support production traffic, with more than 1,200 sub-agents, the smaller Haiku 4.5 reaches routing performance comparable to Opus 4.8 at about 10% of Opus cost. On a public benchmark with more than 9,700 sub-agents, the method matches fine-tuned models. AINews adds that the candidate list is best kept at 100-200; when expanded to 1,000 shuffled candidates, Haiku recall falls to 65%. Numbers are author- or retelling-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'agent routing'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.45484",
+              "title": "arXiv 2612.45484，AWS 免训练三级路由：论文提出依次使用语义检索、交叉编码器重排和 LLM 选择的三阶段流程；在来自 AWS Support 生产流量、含 1,200 多个子 agent 的内部数据集上，作者称较小的 Haiku 4.5 达到与 Opus 4.8 相当的路由表现，成本约为 Opus 的 10%（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.45484，AWS（2026-12-29 03:44 CST，一手；https://arxiv.org/abs/2612.45484；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究多 agent 系统中的大规模路由问题：子 agent、工具或技能很多时，全部列入函数调用接口或提示词会受上下文长度、注意力和延迟、成本限制。作者提出免训练的三阶段流程，依次使用语义检索、交叉编码器重排和 LLM 选择，均采用现成模型。在来自 AWS Support 生产流量的内部数据集（1,200 多个子 agent）上，较小的 Haiku 4.5 达到与 Opus 4.8 相当的路由表现，成本仅为 Opus 的 10%。在包含 9,700 多个子 agent 的公开基准上，该方法与微调模型表现相当。AINews 补充称，候选名单宜保持在 100–200 个；扩展到 1,000 个打乱顺序的候选时，Haiku 的召回率降至 65%。数字均为作者或转述自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「agent routing」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.45484, AWS (29 Dec 2026 03:44 CST, first-party; https://arxiv.org/abs/2612.45484; first brought into this line by Latent Space AINews of 31 Dec). Collector note: the paper studies large-scale routing in multi-agent systems. When there are many sub-agents, tools or skills, listing all of them in a function-calling interface or prompt runs into context length, attention, latency and cost limits. The authors propose a training-free three-stage pipeline that uses semantic retrieval, cross-encoder reranking and LLM selection, all with off-the-shelf models. On an internal dataset from AWS Support production traffic, with more than 1,200 sub-agents, the smaller Haiku 4.5 reaches routing performance comparable to Opus 4.8 at about 10% of Opus cost. On a public benchmark with more than 9,700 sub-agents, the method matches fine-tuned models. AINews adds that the candidate list is best kept at 100-200; when expanded to 1,000 shuffled candidates, Haiku recall falls to 65%. Numbers are author- or retelling-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'agent routing'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.45484"
+          ]
+        },
+        {
+          "id": "t1437",
+          "theme": "research",
+          "title": {
+            "zh": "arXiv 2612.46686：论文测试 15 款编码 agent harness（16 个版本）在停止、崩溃或超时打断工具调用后如何向模型报告状态；226 个场景中有 144 个错误报告状态。作者称改为保留调用记录并报告「结果未知」后，在 5 款 harness 和 5 个模型系列上，重复操作从 203/315 次运行降至 11/314 次（作者自报）",
+            "en": "arXiv 2612.46686",
+            "ja": "arXiv 2612.46686"
+          },
+          "summary": {
+            "zh": "12-31 下午：arXiv 2612.46686（2026-12-29 22:28 CST，一手；https://arxiv.org/abs/2612.46686；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究停止、崩溃或超时打断工具调用后，编码 agent 的 harness 如何向模型报告状态。被打断的调用，例如部署、付费 API、发邮件，可能已完成或仍在运行，错误报告会让模型重复执行。作者用自动测试工具 HarnessCheck 测试 15 款 harness（16 个版本），226 个场景中有 144 个违反「保留所有已开始的调用、只报告已知信息」的原则，最常见的是声称知道超出实际掌握的信息。修复方法是在恢复时保留调用记录，并提示结果未知、建议先检查状态。在 5 款 harness 和 5 个模型系列上，重复操作从 203/315 次运行降至 11/314 次。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「interrupted tool calls」。本轮不查 Trends，不设 shortlisted。",
+            "en": "",
+            "ja": ""
+          },
+          "judgment": {
+            "zh": "12-31 下午：arXiv 2612.46686（2026-12-29 22:28 CST，一手；https://arxiv.org/abs/2612.46686；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究停止、崩溃或超时打断工具调用后，编码 agent 的 harness 如何向模型报告状态。被打断的调用，例如部署、付费 API、发邮件，可能已完成或仍在运行，错误报告会让模型重复执行。作者用自动测试工具 HarnessCheck 测试 15 款 harness（16 个版本），226 个场景中有 144 个违反「保留所有已开始的调用、只报告已知信息」的原则，最常见的是声称知道超出实际掌握的信息。修复方法是在恢复时保留调用记录，并提示结果未知、建议先检查状态。在 5 款 harness 和 5 个模型系列上，重复操作从 203/315 次运行降至 11/314 次。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「interrupted tool calls」。本轮不查 Trends，不设 shortlisted。",
+            "en": "31 Dec afternoon: arXiv 2612.46686 (29 Dec 2026 22:28 CST, first-party; https://arxiv.org/abs/2612.46686; first brought into this line by Latent Space AINews of 31 Dec). Collector note: the paper studies how a coding agent's harness reports status to the model after a stop, crash or timeout interrupts a tool call. An interrupted call, such as a deployment, a paid API or sending email, may already have finished or may still be running, and a wrong report can make the model repeat it. Using an automated test tool, HarnessCheck, the authors tested 15 harnesses (16 versions). Of 226 scenarios, 144 violated the principle of keeping every started call and reporting only what is known; the most common failure was claiming to know more than was actually known. The fix is to keep the call record on recovery and to say the result is unknown, suggesting a status check first. Across 5 harnesses and 5 model families, repeated operations fell from 203/315 runs to 11/314. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'interrupted tool calls'. Trends not queried and not shortlisted this turn.",
+            "ja": ""
+          },
+          "sourceBriefs": [
+            {
+              "source": "arxiv",
+              "url": "https://arxiv.org/abs/2612.46686",
+              "title": "arXiv 2612.46686：论文测试 15 款编码 agent harness（16 个版本）在停止、崩溃或超时打断工具调用后如何向模型报告状态；226 个场景中有 144 个错误报告状态。作者称改为保留调用记录并报告「结果未知」后，在 5 款 harness 和 5 个模型系列上，重复操作从 203/315 次运行降至 11/314 次（作者自报）",
+              "brief": {
+                "zh": "12-31 下午：arXiv 2612.46686（2026-12-29 22:28 CST，一手；https://arxiv.org/abs/2612.46686；由 Latent Space AINews 12-31 首次带入本线）。采集备注：论文研究停止、崩溃或超时打断工具调用后，编码 agent 的 harness 如何向模型报告状态。被打断的调用，例如部署、付费 API、发邮件，可能已完成或仍在运行，错误报告会让模型重复执行。作者用自动测试工具 HarnessCheck 测试 15 款 harness（16 个版本），226 个场景中有 144 个违反「保留所有已开始的调用、只报告已知信息」的原则，最常见的是声称知道超出实际掌握的信息。修复方法是在恢复时保留调用记录，并提示结果未知、建议先检查状态。在 5 款 harness 和 5 个模型系列上，重复操作从 203/315 次运行降至 11/314 次。数字均为作者自报，本轮未读全文。深耕候选，score 4，inbox。建议核心词「interrupted tool calls」。本轮不查 Trends，不设 shortlisted。",
+                "en": "31 Dec afternoon: arXiv 2612.46686 (29 Dec 2026 22:28 CST, first-party; https://arxiv.org/abs/2612.46686; first brought into this line by Latent Space AINews of 31 Dec). Collector note: the paper studies how a coding agent's harness reports status to the model after a stop, crash or timeout interrupts a tool call. An interrupted call, such as a deployment, a paid API or sending email, may already have finished or may still be running, and a wrong report can make the model repeat it. Using an automated test tool, HarnessCheck, the authors tested 15 harnesses (16 versions). Of 226 scenarios, 144 violated the principle of keeping every started call and reporting only what is known; the most common failure was claiming to know more than was actually known. The fix is to keep the call record on recovery and to say the result is unknown, suggesting a status check first. Across 5 harnesses and 5 model families, repeated operations fell from 203/315 runs to 11/314. Numbers are author-reported; full text not read. Deep candidate, score 4, inbox. Suggested core term 'interrupted tool calls'. Trends not queried and not shortlisted this turn.",
+                "ja": ""
+              }
+            }
+          ],
+          "sources": [
+            "arxiv"
+          ],
+          "score": 4,
+          "status": "inbox",
+          "externalUrls": [
+            "https://arxiv.org/abs/2612.46686"
+          ]
+        }
+      ]
+    },
     {
       "hourStart": "2026-12-31T10:00:00+08:00",
       "label": {
